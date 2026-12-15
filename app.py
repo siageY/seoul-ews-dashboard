@@ -843,3 +843,13 @@ else:
         </div>
         """
     )
+
+# ── Global Footer (Visible on ALL 3 Tabs) ──
+render_html(
+    """
+    <div style="margin-top:18px;padding-top:10px;border-top:1px solid #CBD5E1;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:11.5px;color:#64748B;">
+      <span><strong>데이터 출처:</strong> 서울열린데이터광장 「서울시 상권분석서비스」 (서울특별시, 2021Q1~2025Q4)</span>
+      <span>ABA6 1차 프로젝트 · 서울시 오프라인 유통 쇠퇴 조기 경보(EWS v2.2)</span>
+    </div>
+    """
+)
