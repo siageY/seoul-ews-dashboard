@@ -693,11 +693,20 @@ else:
     )
 
     # STEP 2: 증거 확인 ("어떻게 증명했고, 왜 더 정확해졌나?")
+    render_html(
+        """
+        <div style="margin:4px 0 8px 0;">
+          <span style="display:inline-block;background:#0F172A;color:#C6F66F;font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:999px;">
+            STEP 2 · 증거 확인 (어떻게 검증했고, 왜 더 정확해졌나?)
+          </span>
+        </div>
+        """
+    )
     v1, v2 = st.columns([1.22, 1.0])
     with v1:
         with st.container(border=True, height=390):
             st.markdown(
-                '<div class="sec-head">STEP 2-① · 2025년 실제 검증 성적표 <span class="sec-tag">안정 1.0% vs 위험 29.0%</span></div>',
+                '<div class="sec-head">① 2025년 실제 검증 성적표 <span class="sec-tag">안정 1.0% vs 위험 29.0%</span></div>',
                 unsafe_allow_html=True,
             )
             cal_df = pd.DataFrame(summary["scorecard_calibration"])
@@ -725,7 +734,7 @@ else:
     with v2:
         with st.container(border=True, height=390):
             st.markdown(
-                '<div class="sec-head">STEP 2-② · 가설을 정직하게 고쳐 성능을 올린 과정 <span class="sec-tag">3단계 개선</span></div>',
+                '<div class="sec-head">② 가설을 정직하게 고쳐 성능을 올린 과정 <span class="sec-tag">3단계 개선</span></div>',
                 unsafe_allow_html=True,
             )
             render_html(
@@ -821,8 +830,13 @@ else:
     # STEP 4: 정직한 한계 ("이 분석이 말할 수 없는 것은?")
     render_html(
         """
-        <div style="background:#FFFBEB;border:1px solid #FDE68A;border-radius:10px;padding:12px 16px;margin-top:10px;font-size:12.5px;color:#78350F;line-height:1.55;">
-          <strong>STEP 4 · 정직한 해석의 한계 (상관관계 ≠ 인과관계):</strong>
+        <div style="margin:8px 0 6px 0;">
+          <span style="display:inline-block;background:#0F172A;color:#C6F66F;font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:999px;">
+            STEP 4 · 정직한 해석의 한계 (이 분석이 말할 수 없는 것은?)
+          </span>
+        </div>
+        <div style="background:#FFFBEB;border:1px solid #FDE68A;border-radius:10px;padding:12px 16px;font-size:12.5px;color:#78350F;line-height:1.55;">
+          <strong>상관관계 ≠ 인과관계:</strong>
           본 모델은 과거 데이터에서 포착한 <strong>통계적 선행 신호</strong>를 예측한 것이며 인과관계로 단정하지 않습니다.
           실제 점포별 <strong>월세 · 권리금 · 배달 앱 매출 · 매장 운영 역량</strong>은 공공 데이터에 없으므로, 최종 계약 전 반드시 현장 검증을 병행해야 합니다.
           <span style="color:#92400E;margin-left:8px;">(출처: 서울열린데이터광장 「서울시 상권분석서비스」)</span>
