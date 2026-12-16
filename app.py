@@ -504,7 +504,7 @@ if mode == "🎯 1. 위험 상권 TOP 5 & 서울 지도":
     with r2_l:
         with st.container(border=True, height=720):
             st.markdown(
-                f'<div class="sec-head">🗺️ 서울 주요 상권 {len(sc_elig):,}개 위험 지도 <span class="sec-tag">자치구 클릭 시 줌인 · 동별 비교</span></div>',
+                f'<div class="sec-head">🗺️ 서울 주요 상권 {len(sc_elig):,}개 위험 지도 <span class="sec-tag">자치구 클릭 시 위험 상권 비교</span></div>',
                 unsafe_allow_html=True,
             )
             mf1, mf2, mf3 = st.columns([0.92, 0.85, 2.03])
@@ -549,13 +549,8 @@ if mode == "🎯 1. 위험 상권 TOP 5 & 서울 지도":
             )
 
             if len(mdf) > 0:
-                if m_gu == "서울 전체":
-                    center_lat, center_lon, zoom_lv = 37.564, 126.985, 9.8
-                else:
-                    gu_pts = mdf[mdf["자치구_명"] == m_gu]
-                    center_lat = float(gu_pts["lat"].mean()) if len(gu_pts) else 37.564
-                    center_lon = float(gu_pts["lon"].mean()) if len(gu_pts) else 126.985
-                    zoom_lv = 11.4
+                # Keep steady initial Seoul view (user controls zoom/pan manually via scroll)
+                center_lat, center_lon, zoom_lv = 37.564, 126.985, 9.8
 
                 layers_list = []
                 if len(gu_poly_df) > 0:
@@ -608,7 +603,6 @@ if mode == "🎯 1. 위험 상권 TOP 5 & 서울 지도":
                     min_zoom=8.8,
                     max_zoom=13.5,
                     pitch=0,
-                    transition_duration=700,
                 )
                 deck = pdk.Deck(
                     layers=layers_list,
@@ -641,8 +635,7 @@ if mode == "🎯 1. 위험 상권 TOP 5 & 서울 지도":
                     """
                     <div style="font-size:12.2px;color:#4A6357;background:#F5F8F6;border:1px solid #DCE7E1;border-radius:8px;padding:9px 12px;margin-top:8px;line-height:1.5;">
                       <strong>💡 지도 사용 팁:</strong>
-                      원하는 <strong>자치구를 클릭</strong>하면 해당 구로 부드럽게 확대되며, 오른쪽 아래에 <strong>위험 상권 TOP 7</strong>이 표시됩니다.
-                      원(점)은 AI가 31개 지표로 계산한 <strong>3~6개월 뒤 위험 단계</strong>입니다.
+                      원하는 <strong>자치구를 클릭</strong>하면 노란색으로 강조되며, 오른쪽 아래에 <strong>위험 상권 TOP 7</strong>이 표시됩니다. (확대·축소는 마우스 스크롤로 자유롭게 조절하세요)
                     </div>
                     """
                 )
