@@ -49,12 +49,55 @@ st.markdown(
         background: #C6F66F; color: #0F172A; font-weight: 800;
         font-size: 14px; padding: 8px 17px; border-radius: 999px;
     }
-    [data-testid="stSegmentedControl"] button,
-    [data-baseweb="button-group"] button {
-        font-size: 16px !important;
+    /* Chunky Elevated 3-Tab Navigation Bar */
+    div[data-testid="stButtonGroup"],
+    div[data-baseweb="button-group"] {
+        background: #E2E8F0 !important;
+        padding: 6px !important;
+        border-radius: 14px !important;
+        gap: 8px !important;
+        box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.10) !important;
+        margin-bottom: 10px !important;
+    }
+    button[data-testid*="segmented_control"],
+    div[data-baseweb="button-group"] button {
+        min-height: 54px !important;
+        padding: 10px 18px !important;
+        border-radius: 10px !important;
+        background: #FFFFFF !important;
+        color: #1E293B !important;
+        border: 1.5px solid #CBD5E1 !important;
+        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08) !important;
+        transition: all 0.15s ease !important;
+    }
+    button[data-testid*="segmented_control"] p,
+    div[data-baseweb="button-group"] button p {
+        font-size: 17px !important;
         font-weight: 800 !important;
-        padding-top: 9px !important;
-        padding-bottom: 9px !important;
+        color: #1E293B !important;
+        margin: 0 !important;
+    }
+    button[data-testid*="segmented_control"]:hover,
+    div[data-baseweb="button-group"] button:hover {
+        background: #F8FAFC !important;
+        border-color: #64748B !important;
+        transform: translateY(-1px) !important;
+        box-shadow: 0 4px 10px rgba(15, 23, 42, 0.14) !important;
+    }
+    button[data-testid="stBaseButton-segmented_controlActive"],
+    button[data-testid*="segmented_control"][aria-pressed="true"],
+    div[data-baseweb="button-group"] button[aria-pressed="true"] {
+        background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%) !important;
+        color: #C6F66F !important;
+        border: 2px solid #0F172A !important;
+        box-shadow: 0 5px 14px rgba(15, 23, 42, 0.30) !important;
+    }
+    button[data-testid="stBaseButton-segmented_controlActive"] p,
+    button[data-testid*="segmented_control"][aria-pressed="true"] p,
+    div[data-baseweb="button-group"] button[aria-pressed="true"] p {
+        color: #C6F66F !important;
+        font-size: 17.5px !important;
+        font-weight: 900 !important;
     }
     .kpi-wrap {
         display: flex; justify-content: space-between; align-items: center;
@@ -203,6 +246,9 @@ render_html(
 )
 
 # ── Top Navigation Pills ──
+render_html(
+    '<div style="font-size:13px;font-weight:700;color:#475569;margin:0 0 6px 4px;">👇 아래 3개 메뉴 버튼을 눌러 화면을 전환해 보세요</div>'
+)
 mode = st.segmented_control(
     "메뉴",
     options=[
