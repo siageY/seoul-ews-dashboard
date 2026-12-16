@@ -43,27 +43,36 @@ st.markdown(
         flex-wrap: wrap;
         gap: 14px;
     }
-    .nav-title { font-size: 25px; font-weight: 800; letter-spacing: -0.4px; margin: 0; line-height: 1.3; }
-    .nav-sub { font-size: 14.5px; color: #CBD5E1; margin: 7px 0 0 0; line-height: 1.45; }
+    .nav-title { font-size: 30px; font-weight: 900; letter-spacing: -0.5px; margin: 0; line-height: 1.28; }
+    .nav-sub { font-size: 16px; color: #CBD5E1; margin: 8px 0 0 0; line-height: 1.48; }
     .nav-pill {
         background: #C6F66F; color: #0F172A; font-weight: 800;
-        font-size: 13px; padding: 7px 16px; border-radius: 999px;
+        font-size: 14px; padding: 8px 17px; border-radius: 999px;
+    }
+    [data-testid="stSegmentedControl"] button,
+    [data-baseweb="button-group"] button {
+        font-size: 16px !important;
+        font-weight: 800 !important;
+        padding-top: 9px !important;
+        padding-bottom: 9px !important;
     }
     .kpi-wrap {
         display: flex; justify-content: space-between; align-items: center;
         gap: 8px;
     }
-    .kpi-k { font-size: 11.5px; font-weight: 700; color: #64748B; text-transform: uppercase; letter-spacing: 0.3px; }
-    .kpi-v { font-size: 25px; font-weight: 900; color: #0F172A; line-height: 1.15; margin: 3px 0; }
-    .kpi-s { font-size: 11.8px; color: #475569; }
+    .kpi-k { font-size: 13px; font-weight: 800; color: #475569; letter-spacing: 0.2px; }
+    .kpi-v { font-size: 28px; font-weight: 900; color: #0F172A; line-height: 1.15; margin: 4px 0; }
+    .kpi-s { font-size: 12.6px; color: #475569; }
     .sec-head {
-        font-size: 14px; font-weight: 800; color: #0F172A;
+        font-size: 17.5px; font-weight: 900; color: #0F172A;
         display: flex; justify-content: space-between; align-items: center;
-        border-bottom: 1.5px solid #E2E8F0; padding-bottom: 7px; margin-bottom: 10px;
+        border-bottom: 2px solid #E2E8F0; padding-bottom: 8px; margin-bottom: 11px;
+        letter-spacing: -0.3px;
     }
     .sec-tag {
-        font-size: 11.5px; font-weight: 700; color: #475569;
-        background: #F1F5F9; padding: 2px 9px; border-radius: 999px;
+        font-size: 12.2px; font-weight: 700; color: #475569;
+        background: #F1F5F9; padding: 3px 10px; border-radius: 999px;
+        white-space: nowrap;
     }
     .cmp-tbl { width: 100%; border-collapse: collapse; font-size: 12.6px; }
     .cmp-tbl th {
@@ -173,7 +182,7 @@ def make_donut_gauge(pct: float, color: str, label: str = "") -> alt.Chart:
             order=alt.Order("part:N", sort="ascending"),
         )
     )
-    txt = alt.Chart(pd.DataFrame({"t": [f"{val:.1f}%"]})).mark_text(fontSize=19, fontWeight="bold", color=color).encode(text="t:N")
+    txt = alt.Chart(pd.DataFrame({"t": [f"{val:.1f}점"]})).mark_text(fontSize=18.5, fontWeight="bold", color=color).encode(text="t:N")
     layers = [arc, txt]
     if label:
         layers.append(alt.Chart(pd.DataFrame({"t": [label]})).mark_text(dy=18, fontSize=10.5, color="#64748B", fontWeight="bold").encode(text="t:N"))
@@ -220,7 +229,7 @@ if mode == "🎯 1. 핵심 결론 & 서울 위험 지도":
     # ── ROW 1: 4 VERDANT KPI Cards with Inline SVG Mini Rings (Exact Matching Height) ──
     k1, k2, k3, k4 = st.columns(4)
     with k1:
-        with st.container(border=True, height=118):
+        with st.container(border=True, height=128):
             render_html(
                 f"""<div class="kpi-wrap">
                   <div>
@@ -232,19 +241,19 @@ if mode == "🎯 1. 핵심 결론 & 서울 위험 지도":
                 </div>"""
             )
     with k2:
-        with st.container(border=True, height=118):
+        with st.container(border=True, height=128):
             render_html(
                 f"""<div class="kpi-wrap">
                   <div>
                     <div class="kpi-k">가장 속병이 심한 곳 (매출 버팀 1위)</div>
                     <div class="kpi-v" style="color:#EA580C">발산역(마곡)</div>
-                    <div class="kpi-s">매출 <strong>+0.9%p 버팀</strong> · 위험 64.9%</div>
+                    <div class="kpi-s">매출 <strong>+0.9%p 버팀</strong> · 위험 지수 64.9점</div>
                   </div>
-                  {svg_ring(64.9, "#EA580C", "65%")}
+                  {svg_ring(64.9, "#EA580C", "65점")}
                 </div>"""
             )
     with k3:
-        with st.container(border=True, height=118):
+        with st.container(border=True, height=128):
             render_html(
                 f"""<div class="kpi-wrap">
                   <div>
@@ -256,7 +265,7 @@ if mode == "🎯 1. 핵심 결론 & 서울 위험 지도":
                 </div>"""
             )
     with k4:
-        with st.container(border=True, height=118):
+        with st.container(border=True, height=128):
             render_html(
                 f"""<div class="kpi-wrap">
                   <div>
@@ -293,15 +302,15 @@ if mode == "🎯 1. 핵심 결론 & 서울 위험 지도":
                         <span style="font-size:11.2px;color:#64748B">{r['자치구_명']} · {r['상권_구분_코드_명']} · {r['아파트시가_억']:.1f}억</span>
                       </td>
                       <td style="width:20%">
-                        <strong style="color:#DC2626">{p_risk:.1f}%</strong> <span class="pill p-위험">위험</span>
+                        <strong style="color:#DC2626">{p_risk:.1f}점</strong> <span class="pill p-위험">위험</span>
                         <div class="bar-bg"><div class="bar-fill-red" style="width:{min(100, p_risk):.0f}%"></div></div>
                       </td>
                       <td style="font-size:11.5px;color:#334155">
-                        <strong>{r['주범업종(위험확률)'].split(',')[0]}</strong><br>
+                        <strong>{r['주범업종(위험확률)'].split(',')[0].replace('%', '점')}</strong><br>
                         <span style="color:#64748B">{r['SHAP_핵심원인'].split(',')[0]}</span>
                       </td>
                       <td style="width:28%">
-                        <strong style="color:#065F46">{alt_short}</strong> <span class="pill p-안정">안정 {p_alt:.1f}%</span><br>
+                        <strong style="color:#065F46">{alt_short}</strong> <span class="pill p-안정">안정 {p_alt:.1f}점</span><br>
                         <span style="font-size:11px;color:#64748B">{alt_gu}</span>
                         <div class="bar-bg"><div class="bar-fill-green" style="width:{min(100, p_alt):.0f}%"></div></div>
                       </td>
@@ -314,15 +323,16 @@ if mode == "🎯 1. 핵심 결론 & 서울 위험 지도":
                   <thead>
                     <tr>
                       <th>피해야 할 상권 (TOP 5)</th>
-                      <th>위험 확률</th>
+                      <th>위험 지수 (0~100)</th>
                       <th>주범 업종 · 원인</th>
                       <th>🌱 1:1 추천 안전 대안</th>
                     </tr>
                   </thead>
                   <tbody>{''.join(rows_html)}</tbody>
                 </table>
-                <div style="font-size:11.5px;color:#64748B;margin-top:8px;">
-                  <span class="pill p-경계">속병 1위</span> <strong>발산역(마곡)</strong>: 전체 위험 3위이자, <strong>매출이 플러스(+)로 버티는 상권 중 위험 1위</strong> (양식 94.8% · 스포츠강습 94.1% 3분기 누적 폐업)
+                <div style="font-size:11.3px;color:#64748B;margin-top:8px;line-height:1.45;">
+                  <span class="pill p-경계">속병 1위</span> <strong>발산역(마곡)</strong>: 매출이 플러스(+0.9%p)인 상권 중 위험 지수 1위 ·
+                  ※ 위험 지수는 AI 상대 점수(0~100점)이며, 상업 밀집지(예: 명동)는 아파트 시가 외 현장 임대료 확인 필수
                 </div>
                 """
             )
@@ -356,7 +366,7 @@ if mode == "🎯 1. 핵심 결론 & 서울 위험 지도":
             rad_map = {"안정": 115, "주의": 145, "경계": 185, "위험": 265}
             mdf["color"] = [color_map.get(str(x), [100, 116, 139, 160]) for x in mdf["지도_위험등급"]]
             mdf["radius"] = [rad_map.get(str(x), 120) for x in mdf["지도_위험등급"]]
-            mdf["위험_str"] = mdf["종합위험확률_%"].map(lambda x: f"{x:.1f}%")
+            mdf["위험_str"] = mdf["종합위험확률_%"].map(lambda x: f"{x:.1f}점")
             mdf["매출_str"] = mdf["가중_초과점포당매출_yoy"].map(lambda x: f"{x:+.1f}%p" if pd.notna(x) else "-")
 
             if len(mdf) > 0:
@@ -380,7 +390,7 @@ if mode == "🎯 1. 핵심 결론 & 서울 위험 지도":
                     map_style="https://basemaps.cartocdn.com/gl/positron-gl-style/style.json",
                     tooltip={
                         "html": "<b>{상권_코드_명}</b> ({자치구_명} · {상권_구분_코드_명})<br/>"
-                                "AI 등급: <b>{지도_위험등급}</b> (위험 {위험_str})<br/>"
+                                "AI 등급: <b>{지도_위험등급}</b> (위험 지수 {위험_str})<br/>"
                                 "초과 매출: {매출_str} | 주범: {주범업종}",
                         "style": {"backgroundColor": "#0F172A", "color": "white", "fontSize": "12px", "borderRadius": "8px"},
                     },
@@ -402,16 +412,16 @@ if mode == "🎯 1. 핵심 결론 & 서울 위험 지도":
     b1, b2, b3 = st.columns([1.25, 0.9, 1.0])
 
     with b1:
-        with st.container(border=True, height=340):
+        with st.container(border=True, height=350):
             st.markdown(
-                '<div class="sec-head">📊 자치구별 평균 위험 확률 TOP 7 <span class="sec-tag">어느 구가 위험한가?</span></div>',
+                '<div class="sec-head">📊 자치구별 평균 위험 지수 TOP 7 <span class="sec-tag">신뢰 상권 955곳 기준</span></div>',
                 unsafe_allow_html=True,
             )
             gu_agg = (
-                sc.groupby("자치구_명", as_index=False)
+                sc_elig.groupby("자치구_명", as_index=False)
                 .agg(
                     평균위험=("종합위험확률_%", "mean"),
-                    경계위험수=("상권_위험등급", lambda s: int(s.isin(["경계", "위험"]).sum())),
+                    위험상권수=("지도_위험등급", lambda s: int((s == "위험").sum())),
                     초과매출=("가중_초과점포당매출_yoy", "mean"),
                 )
                 .sort_values("평균위험", ascending=False)
@@ -424,14 +434,14 @@ if mode == "🎯 1. 핵심 결론 & 서울 위험 지도":
                     title=None,
                     axis=alt.Axis(labelAngle=0, labelFontSize=12, labelOverlap=False),
                 ),
-                y=alt.Y("평균위험:Q", title="평균 위험 확률(%)", scale=alt.Scale(domain=[0, float(gu_top["평균위험"].max()) * 1.2])),
+                y=alt.Y("평균위험:Q", title="평균 위험 지수(점)", scale=alt.Scale(domain=[0, float(gu_top["평균위험"].max()) * 1.2])),
             )
             bars_g = base_g.mark_bar(cornerRadiusTopLeft=5, cornerRadiusTopRight=5).encode(
                 color=alt.Color("평균위험:Q", scale=alt.Scale(scheme="orangered"), legend=None),
                 tooltip=[
                     "자치구_명",
-                    alt.Tooltip("평균위험:Q", format=".1f", title="평균위험(%)"),
-                    alt.Tooltip("경계위험수:Q", title="경계·위험 상권수"),
+                    alt.Tooltip("평균위험:Q", format=".1f", title="평균 위험 지수(점)"),
+                    alt.Tooltip("위험상권수:Q", title="위험 등급 상권수"),
                     alt.Tooltip("초과매출:Q", format="+.1f", title="평균 초과매출(%p)"),
                 ],
             )
@@ -441,9 +451,11 @@ if mode == "🎯 1. 핵심 결론 & 서울 위험 지도":
             st.altair_chart((bars_g + txt_g).properties(height=235), width="stretch")
 
     with b2:
-        with st.container(border=True, height=340):
+        with st.container(border=True, height=350):
+            n_ind_tot = len(ind)
+            n_ind_risk = int((ind["위험등급"] == "위험").sum())
             st.markdown(
-                '<div class="sec-head">🍩 4단계 등급 분포 <span class="sec-tag">14,425건</span></div>',
+                f'<div class="sec-head">🍩 4단계 등급 분포 <span class="sec-tag">상권×업종 {n_ind_tot:,}건</span></div>',
                 unsafe_allow_html=True,
             )
             dist_t = ind["위험등급"].value_counts().reindex(["안정", "주의", "경계", "위험"], fill_value=0).reset_index()
@@ -464,7 +476,7 @@ if mode == "🎯 1. 핵심 결론 & 서울 위험 지도":
                 )
             )
             center_txt = (
-                alt.Chart(pd.DataFrame({"t": ["위험 487건"]}))
+                alt.Chart(pd.DataFrame({"t": [f"위험 {n_ind_risk:,}건"]}))
                 .mark_text(fontSize=11.5, fontWeight="bold", color="#DC2626")
                 .encode(text="t:N")
             )
@@ -476,32 +488,32 @@ if mode == "🎯 1. 핵심 결론 & 서울 위험 지도":
             st.altair_chart(donut, width="stretch")
 
     with b3:
-        with st.container(border=True, height=340):
+        with st.container(border=True, height=350):
             st.markdown(
-                '<div class="sec-head">🔍 AI 핵심 경고등 Top 4 <span class="sec-tag">SHAP 중요도</span></div>',
+                '<div class="sec-head">🔍 AI 핵심 경고등 Top 4 <span class="sec-tag">글로벌 SHAP</span></div>',
                 unsafe_allow_html=True,
             )
             render_html(
                 """
-                <div style="padding-top:10px;">
-                  <div style="margin-bottom:15px;">
+                <div style="padding-top:8px;">
+                  <div style="margin-bottom:13px;">
                     <div style="display:flex;justify-content:space-between;font-size:12.5px;"><span><strong>1. 동종업종 대비 초과 폐업</strong></span><strong style="color:#0F172A">0.650</strong></div>
-                    <div class="bar-bg" style="height:9px"><div class="bar-fill-red" style="width:100%;background:#0F172A"></div></div>
+                    <div class="bar-bg" style="height:8px"><div class="bar-fill-red" style="width:100%;background:#0F172A"></div></div>
                   </div>
-                  <div style="margin-bottom:15px;">
+                  <div style="margin-bottom:13px;">
                     <div style="display:flex;justify-content:space-between;font-size:12.5px;"><span><strong>2. 3분기 누적 초과폐업 ✨</strong></span><strong style="color:#1E293B">0.295</strong></div>
-                    <div class="bar-bg" style="height:9px"><div class="bar-fill-red" style="width:46%;background:#334155"></div></div>
+                    <div class="bar-bg" style="height:8px"><div class="bar-fill-red" style="width:46%;background:#334155"></div></div>
                   </div>
-                  <div style="margin-bottom:15px;">
+                  <div style="margin-bottom:13px;">
                     <div style="display:flex;justify-content:space-between;font-size:12.5px;"><span><strong>3. 동종업종 대비 매출 급락</strong></span><strong style="color:#334155">0.270</strong></div>
-                    <div class="bar-bg" style="height:9px"><div class="bar-fill-red" style="width:42%;background:#475569"></div></div>
+                    <div class="bar-bg" style="height:8px"><div class="bar-fill-red" style="width:42%;background:#475569"></div></div>
                   </div>
-                  <div style="margin-bottom:12px;">
-                    <div style="display:flex;justify-content:space-between;font-size:12.5px;"><span><strong>4. 손님 발길(결제건수) 급감 ✨</strong></span><strong style="color:#475569">기여 3위</strong></div>
-                    <div class="bar-bg" style="height:9px"><div class="bar-fill-red" style="width:30%;background:#64748B"></div></div>
+                  <div style="margin-bottom:10px;">
+                    <div style="display:flex;justify-content:space-between;font-size:12.5px;"><span><strong>4. 2분기 전 매출 부진 ✨</strong></span><strong style="color:#475569">0.178</strong></div>
+                    <div class="bar-bg" style="height:8px"><div class="bar-fill-red" style="width:28%;background:#64748B"></div></div>
                   </div>
-                  <div style="font-size:11.5px;color:#64748B;margin-top:10px;">
-                    ✨ 1차 점검 후 보완·추가한 핵심 선행 신호
+                  <div style="font-size:11.3px;color:#475569;margin-top:8px;line-height:1.45;">
+                    ✨ H2 보완 <strong>손님 발길(점포당 건수 YoY)</strong>은 전체 6위(0.166) · <strong>실제 쇠퇴군 위험 기여 3위(+0.062)</strong>
                   </div>
                 </div>
                 """
@@ -512,7 +524,7 @@ if mode == "🎯 1. 핵심 결론 & 서울 위험 지도":
 # MODE 2: Instant A vs B Side-by-Side Comparison ("비교가 확확 되게!")
 # ==============================================================================
 elif mode == "⚡ 2. A vs B 상권 1:1 직관 비교기":
-    st.markdown("##### ⚡ 원클릭 대표 사례 비교 (버튼을 누르면 A vs B가 즉시 비교됩니다)")
+    render_html('<div style="font-size:19px;font-weight:900;color:#0F172A;margin:6px 0 10px 0;">⚡ 원클릭 대표 사례 비교 <span style="font-size:13.5px;font-weight:600;color:#64748B;">(버튼을 누르면 A vs B가 즉시 비교됩니다)</span></div>')
     p1, p2, p3 = st.columns(3)
     if "cmp_a" not in st.session_state:
         st.session_state.cmp_a = "발산역(마곡)"
@@ -531,19 +543,19 @@ elif mode == "⚡ 2. A vs B 상권 1:1 직관 비교기":
     gu_map = dict(zip(sc["상권_코드_명"], sc["자치구_명"]))
     elig_tier_map = dict(zip(sc_elig["상권_코드_명"], sc_elig["지도_위험등급"]))
 
-    # Order dropdown A: 위험 1~20위 먼저, 그다음 가나다순
+    # Order dropdown A & B: unified reliable districts (955) so tier standard is 100% consistent
     top20_names = elig_ranked["상권_코드_명"].head(20).tolist()
-    rest_names = sorted([n for n in sc["상권_코드_명"].dropna().unique().tolist() if n not in top20_names])
+    rest_names = sorted([n for n in sc_elig["상권_코드_명"].dropna().unique().tolist() if n not in top20_names])
     trds_a_ordered = top20_names + rest_names
-    trds_b_ordered = sorted(sc["상권_코드_명"].dropna().unique().tolist())
+    trds_b_ordered = sorted(sc_elig["상권_코드_명"].dropna().unique().tolist())
 
     def fmt_trd(name: str) -> str:
         rk = rank_map.get(name)
         pr = prob_map.get(name, 0.0)
         gu = gu_map.get(name, "")
         if rk is not None and rk <= 20:
-            return f"🚨 [쇠퇴위험 {rk}위] {name} ({gu} · {pr:.1f}%)"
-        return f"{name} ({gu} · 위험 {pr:.1f}%)"
+            return f"🚨 [쇠퇴위험 {rk}위] {name} ({gu} · {pr:.1f}점)"
+        return f"{name} ({gu} · 위험 지수 {pr:.1f}점)"
 
     sel_col1, sel_col2 = st.columns(2)
     idx_a = trds_a_ordered.index(st.session_state.cmp_a) if st.session_state.cmp_a in trds_a_ordered else 0
@@ -552,27 +564,27 @@ elif mode == "⚡ 2. A vs B 상권 1:1 직관 비교기":
     trd_b = sel_col2.selectbox("🟢 비교 상권 B (안전/대안 상권)", trds_b_ordered, index=idx_b, format_func=fmt_trd)
     st.session_state.cmp_a, st.session_state.cmp_b = trd_a, trd_b
 
-    row_a = sc[sc["상권_코드_명"] == trd_a].iloc[0]
-    row_b = sc[sc["상권_코드_명"] == trd_b].iloc[0]
+    row_a = sc_elig[sc_elig["상권_코드_명"] == trd_a].iloc[0]
+    row_b = sc_elig[sc_elig["상권_코드_명"] == trd_b].iloc[0]
     sub_a = ind[ind["상권_코드"] == row_a["상권_코드"]].sort_values("위험확률_%", ascending=False)
     sub_b = ind[ind["상권_코드"] == row_b["상권_코드"]].sort_values("위험확률_%", ascending=False)
 
-    culprit_a = f"{sub_a.iloc[0]['서비스_업종_코드_명']} ({sub_a.iloc[0]['위험확률_%']:.1f}%)" if len(sub_a) else "-"
+    culprit_a = f"{sub_a.iloc[0]['서비스_업종_코드_명']} ({sub_a.iloc[0]['위험확률_%']:.1f}점)" if len(sub_a) else "-"
     reason_a = sub_a.iloc[0]["SHAP_주요원인"] if len(sub_a) else "-"
-    culprit_b = f"{sub_b.iloc[0]['서비스_업종_코드_명']} ({sub_b.iloc[0]['위험확률_%']:.1f}%)" if len(sub_b) else "-"
+    culprit_b = f"{sub_b.iloc[0]['서비스_업종_코드_명']} ({sub_b.iloc[0]['위험확률_%']:.1f}점)" if len(sub_b) else "-"
     reason_b = sub_b.iloc[0]["SHAP_주요원인"] if len(sub_b) else "-"
 
     diff_p = row_a["종합위험확률_%"] - row_b["종합위험확률_%"]
-    diff_txt = f"A가 B보다 위험 확률 {abs(diff_p):.1f}%p 높음" if diff_p >= 0 else f"B가 A보다 위험 확률 {abs(diff_p):.1f}%p 높음"
+    diff_txt = f"A가 B보다 위험 지수 {abs(diff_p):.1f}점 높음" if diff_p >= 0 else f"B가 A보다 위험 지수 {abs(diff_p):.1f}점 높음"
     render_html(
         f"""
-        <div style="background:linear-gradient(90deg, #FEF2F2 0%, #FFFFFF 35%, #FFFFFF 65%, #ECFDF5 100%);border:1.5px solid #CBD5E1;border-radius:12px;padding:12px 24px;margin:4px 0 12px 0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;">
-          <div style="font-size:17px;font-weight:900;color:#DC2626;">🔴 {trd_a} <span style="font-size:19px;">{row_a['종합위험확률_%']:.1f}%</span></div>
+        <div style="background:linear-gradient(90deg, #FEF2F2 0%, #FFFFFF 35%, #FFFFFF 65%, #ECFDF5 100%);border:1.5px solid #CBD5E1;border-radius:12px;padding:14px 24px;margin:4px 0 12px 0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;">
+          <div style="font-size:20px;font-weight:900;color:#DC2626;">🔴 {trd_a} <span style="font-size:22px;">{row_a['종합위험확률_%']:.1f}점</span></div>
           <div style="text-align:center;">
-            <div style="display:inline-block;background:#0F172A;color:#C6F66F;font-size:18px;font-weight:900;padding:4px 18px;border-radius:999px;letter-spacing:1.5px;">VS</div>
-            <div style="font-size:12px;font-weight:800;color:#334155;margin-top:3px;">{diff_txt}</div>
+            <div style="display:inline-block;background:#0F172A;color:#C6F66F;font-size:20px;font-weight:900;padding:4px 20px;border-radius:999px;letter-spacing:1.5px;">VS</div>
+            <div style="font-size:13px;font-weight:800;color:#334155;margin-top:4px;">{diff_txt}</div>
           </div>
-          <div style="font-size:17px;font-weight:900;color:#059669;text-align:right;">🟢 {trd_b} <span style="font-size:19px;">{row_b['종합위험확률_%']:.1f}%</span></div>
+          <div style="font-size:20px;font-weight:900;color:#059669;text-align:right;">🟢 {trd_b} <span style="font-size:22px;">{row_b['종합위험확률_%']:.1f}점</span></div>
         </div>
         """
     )
@@ -580,7 +592,7 @@ elif mode == "⚡ 2. A vs B 상권 1:1 직관 비교기":
     c_a, c_b = st.columns(2)
     with c_a:
         with st.container(border=True, height=280):
-            ta = str(elig_tier_map.get(trd_a, row_a["상권_위험등급"]))
+            ta = str(row_a["지도_위험등급"])
             rk_a_tag = f" · 위험 {rank_map[trd_a]}위" if trd_a in rank_map and rank_map[trd_a] <= 20 else ""
             st.markdown(f'<div class="sec-head">🔴 A. {trd_a} ({row_a["자치구_명"]} · {row_a["상권_구분_코드_명"]}{rk_a_tag}) <span class="pill p-{ta}">{ta}</span></div>', unsafe_allow_html=True)
             x1, x2 = st.columns([1.85, 1])
@@ -594,11 +606,11 @@ elif mode == "⚡ 2. A vs B 상권 1:1 직관 비교기":
                       <tr><td class="k">AI 핵심 원인</td><td class="v" style="font-size:11.5px">{reason_a}</td></tr>
                     </table>"""
                 )
-            x2.altair_chart(make_donut_gauge(row_a["종합위험확률_%"], "#DC2626", "위험 확률"), width="content")
+            x2.altair_chart(make_donut_gauge(row_a["종합위험확률_%"], "#DC2626", "위험 지수"), width="content")
 
     with c_b:
         with st.container(border=True, height=280):
-            tb = str(elig_tier_map.get(trd_b, row_b["상권_위험등급"]))
+            tb = str(row_b["지도_위험등급"])
             rk_b_tag = f" · 위험 {rank_map[trd_b]}위" if trd_b in rank_map and rank_map[trd_b] <= 20 else ""
             st.markdown(f'<div class="sec-head">🟢 B. {trd_b} ({row_b["자치구_명"]} · {row_b["상권_구분_코드_명"]}{rk_b_tag}) <span class="pill p-{tb}">{tb}</span></div>', unsafe_allow_html=True)
             x1, x2 = st.columns([1.85, 1])
@@ -612,7 +624,7 @@ elif mode == "⚡ 2. A vs B 상권 1:1 직관 비교기":
                       <tr><td class="k">AI 핵심 원인</td><td class="v" style="font-size:11.5px">{reason_b}</td></tr>
                     </table>"""
                 )
-            x2.altair_chart(make_donut_gauge(row_b["종합위험확률_%"], "#059669", "위험 확률"), width="content")
+            x2.altair_chart(make_donut_gauge(row_b["종합위험확률_%"], "#059669", "위험 지수"), width="content")
 
     # Overlaid 5-Year Trajectory Comparison
     ha = hist[hist["상권_코드"] == row_a["상권_코드"]].groupby(["기준_년분기_코드", "분기라벨"], as_index=False).agg(매출=("점포당매출_만원", "median"), 폐업률=("실효폐업률", "mean"))
@@ -655,7 +667,7 @@ elif mode == "⚡ 2. A vs B 상권 1:1 직관 비교기":
             st.markdown(f'<div class="sec-head">🔴 {trd_a} 내부 업종별 위험 순위</div>', unsafe_allow_html=True)
             st.dataframe(
                 sub_a[["서비스_업종_코드_명", "위험등급", "위험확률_%", "초과_점포당매출_yoy", "폐업초과_3분기누적"]].head(8).rename(
-                    columns={"서비스_업종_코드_명": "업종", "위험등급": "등급", "위험확률_%": "위험(%)", "초과_점포당매출_yoy": "초과매출(%p)", "폐업초과_3분기누적": "3분기폐업"}
+                    columns={"서비스_업종_코드_명": "업종", "위험등급": "등급", "위험확률_%": "위험지수(점)", "초과_점포당매출_yoy": "초과매출(%p)", "폐업초과_3분기누적": "3분기폐업"}
                 ),
                 width="stretch", hide_index=True, height=250,
             )
@@ -664,7 +676,7 @@ elif mode == "⚡ 2. A vs B 상권 1:1 직관 비교기":
             st.markdown(f'<div class="sec-head">🟢 {trd_b} 내부 업종별 위험 순위</div>', unsafe_allow_html=True)
             st.dataframe(
                 sub_b[["서비스_업종_코드_명", "위험등급", "위험확률_%", "초과_점포당매출_yoy", "폐업초과_3분기누적"]].head(8).rename(
-                    columns={"서비스_업종_코드_명": "업종", "위험등급": "등급", "위험확률_%": "위험(%)", "초과_점포당매출_yoy": "초과매출(%p)", "폐업초과_3분기누적": "3분기폐업"}
+                    columns={"서비스_업종_코드_명": "업종", "위험등급": "등급", "위험확률_%": "위험지수(점)", "초과_점포당매출_yoy": "초과매출(%p)", "폐업초과_3분기누적": "3분기폐업"}
                 ),
                 width="stretch", hide_index=True, height=250,
             )
@@ -677,14 +689,14 @@ else:
     # STEP 1: 결론부터 한눈에! ("이 AI를 진짜 믿어도 될까?")
     render_html(
         """
-        <div style="background:#FFFFFF;border:1px solid #E2E8F0;border-left:6px solid #059669;border-radius:12px;padding:16px 20px;margin-bottom:14px;">
-          <div style="display:inline-block;background:#0F172A;color:#C6F66F;font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:999px;margin-bottom:6px;">
+        <div style="background:#FFFFFF;border:1px solid #E2E8F0;border-left:6px solid #059669;border-radius:12px;padding:18px 22px;margin-bottom:16px;">
+          <div style="display:inline-block;background:#0F172A;color:#C6F66F;font-size:13.5px;font-weight:800;padding:4px 13px;border-radius:999px;margin-bottom:8px;">
             STEP 1 · 핵심 결론 (이 AI 점수를 진짜 믿어도 될까?)
           </div>
-          <div style="font-size:18px;font-weight:900;color:#0F172A;margin-bottom:4px;">
+          <div style="font-size:22px;font-weight:900;color:#0F172A;margin-bottom:6px;line-height:1.35;">
             네. 2025년 실제 결과로 검증하니, '위험' 등급은 '안정'보다 실제로 <span style="color:#DC2626">28.5배</span> 더 많이 무너졌습니다.
           </div>
-          <div style="font-size:13.5px;color:#475569;">
+          <div style="font-size:14.5px;color:#475569;">
             특히 이미 망해가는 곳을 빼고 <strong>"지금은 매출이 버티고 있는 곳"만 따로 채점해도 31.4배 차이</strong>가 났습니다.
             (2022~24Q2 공부 → 2024Q3 엠바고로 컨닝 차단 → 2025년 실제 42,155건 검증)
           </div>
@@ -695,8 +707,8 @@ else:
     # STEP 2: 증거 확인 ("어떻게 증명했고, 왜 더 정확해졌나?")
     render_html(
         """
-        <div style="margin:4px 0 8px 0;">
-          <span style="display:inline-block;background:#0F172A;color:#C6F66F;font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:999px;">
+        <div style="margin:6px 0 10px 0;">
+          <span style="display:inline-block;background:#0F172A;color:#C6F66F;font-size:13.5px;font-weight:800;padding:4px 13px;border-radius:999px;">
             STEP 2 · 증거 확인 (어떻게 검증했고, 왜 더 정확해졌나?)
           </span>
         </div>
@@ -773,8 +785,8 @@ else:
     # STEP 3: 그래서 어떻게 행동해야 하나? (눈에 확 띄는 3색 액션 카드!)
     render_html(
         """
-        <div style="margin:6px 0 8px 0;">
-          <span style="display:inline-block;background:#0F172A;color:#C6F66F;font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:999px;">
+        <div style="margin:8px 0 10px 0;">
+          <span style="display:inline-block;background:#0F172A;color:#C6F66F;font-size:13.5px;font-weight:800;padding:4px 13px;border-radius:999px;">
             STEP 3 · 그래서 누가, 당장 무엇을 다르게 행동해야 하나?
           </span>
         </div>
@@ -782,46 +794,46 @@ else:
     )
     a1, a2, a3 = st.columns(3)
     with a1:
-        with st.container(border=True, height=225):
+        with st.container(border=True, height=240):
             render_html(
                 """
                 <div style="border-top:4px solid #059669;padding-top:10px;">
-                  <div style="font-size:15.5px;font-weight:900;color:#065F46;margin-bottom:8px;">🏪 1. 예비 소자본 창업자</div>
-                  <div style="background:#FEF2F2;border-radius:7px;padding:8px 10px;margin-bottom:8px;font-size:12.8px;">
+                  <div style="font-size:18px;font-weight:900;color:#065F46;margin-bottom:9px;">🏪 1. 예비 소자본 창업자</div>
+                  <div style="background:#FEF2F2;border-radius:7px;padding:8px 10px;margin-bottom:8px;font-size:13px;">
                     <strong style="color:#DC2626;">❌ 피할 것:</strong> '위험(빨강)' 등급 상권과 주범 업종(예: 발산역 양식) 신규 진입 보류
                   </div>
-                  <div style="background:#ECFDF5;border-radius:7px;padding:8px 10px;font-size:12.8px;">
+                  <div style="background:#ECFDF5;border-radius:7px;padding:8px 10px;font-size:13px;">
                     <strong style="color:#059669;">✅ 할 것:</strong> 'A vs B 비교기'에서 비슷한 시가 체급의 <strong>'안정' 대체 상권</strong> 우선 답사
                   </div>
                 </div>
                 """
             )
     with a2:
-        with st.container(border=True, height=225):
+        with st.container(border=True, height=240):
             render_html(
                 """
                 <div style="border-top:4px solid #2563EB;padding-top:10px;">
-                  <div style="font-size:15.5px;font-weight:900;color:#1E40AF;margin-bottom:8px;">🏢 2. 프랜차이즈 본사 · 컨설턴트</div>
-                  <div style="background:#EFF6FF;border-radius:7px;padding:8px 10px;margin-bottom:8px;font-size:12.8px;">
+                  <div style="font-size:18px;font-weight:900;color:#1E40AF;margin-bottom:9px;">🏢 2. 프랜차이즈 본사 · 컨설턴트</div>
+                  <div style="background:#EFF6FF;border-radius:7px;padding:8px 10px;margin-bottom:8px;font-size:13px;">
                     <strong style="color:#1D4ED8;">📋 출점 심사 개편:</strong> 기존 유동인구·총매출 대신 <strong>3분기 누적 폐업 &amp; 손님 수 변화</strong> 필수 체크
                   </div>
-                  <div style="background:#F8FAFC;border-radius:7px;padding:8px 10px;font-size:12.8px;">
+                  <div style="background:#F8FAFC;border-radius:7px;padding:8px 10px;font-size:13px;">
                     <strong style="color:#0F172A;">🛡️ 선제 방어:</strong> '경계' 진입 가맹점은 매출 급락 1~2분기 전에 프로모션 선제 지원
                   </div>
                 </div>
                 """
             )
     with a3:
-        with st.container(border=True, height=225):
+        with st.container(border=True, height=240):
             render_html(
                 """
                 <div style="border-top:4px solid #7C3AED;padding-top:10px;">
-                  <div style="font-size:15.5px;font-weight:900;color:#5B21B6;margin-bottom:8px;">🏛️ 3. 지자체 · 소상공인 지원기관</div>
-                  <div style="background:#F5F3FF;border-radius:7px;padding:8px 10px;margin-bottom:8px;font-size:12.8px;">
+                  <div style="font-size:18px;font-weight:900;color:#5B21B6;margin-bottom:9px;">🏛️ 3. 지자체 · 소상공인 지원기관</div>
+                  <div style="background:#F5F3FF;border-radius:7px;padding:8px 10px;margin-bottom:8px;font-size:13px;">
                     <strong style="color:#6D28D9;">🎯 예산 집중 타겟팅:</strong> 전체 상권에 골고루 뿌리지 말고 <strong>상위 20%(경계·위험)</strong>에 집중
                   </div>
-                  <div style="background:#F8FAFC;border-radius:7px;padding:8px 10px;font-size:12.8px;">
-                    <strong style="color:#0F172A;">📈 기대 효과:</strong> 실제 쇠퇴할 상권의 약 <strong>69%</strong>를 무너지기 전에 선제 지원 가능
+                  <div style="background:#F8FAFC;border-radius:7px;padding:8px 10px;font-size:13px;">
+                    <strong style="color:#0F172A;">📈 기대 효과:</strong> 상위 20%(상권×업종 기준) 집중 지원 시 실제 쇠퇴의 약 <strong>69%</strong> 사전 방어 가능
                   </div>
                 </div>
                 """
@@ -830,8 +842,8 @@ else:
     # STEP 4: 정직한 한계 ("이 분석이 말할 수 없는 것은?")
     render_html(
         """
-        <div style="margin:8px 0 6px 0;">
-          <span style="display:inline-block;background:#0F172A;color:#C6F66F;font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:999px;">
+        <div style="margin:10px 0 8px 0;">
+          <span style="display:inline-block;background:#0F172A;color:#C6F66F;font-size:13.5px;font-weight:800;padding:4px 13px;border-radius:999px;">
             STEP 4 · 정직한 해석의 한계 (이 분석이 말할 수 없는 것은?)
           </span>
         </div>
