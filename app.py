@@ -109,11 +109,13 @@ st.markdown(
     }
     .kpi-wrap {
         display: flex; justify-content: space-between; align-items: center;
-        gap: 8px;
+        gap: 10px;
+        min-height: 108px;
+        padding: 4px 8px;
     }
-    .kpi-k { font-size: 13px; font-weight: 800; color: #4A6357; letter-spacing: 0.2px; }
-    .kpi-v { font-size: 28px; font-weight: 900; color: #1B3328; line-height: 1.15; margin: 4px 0; }
-    .kpi-s { font-size: 12.6px; color: #536B60; }
+    .kpi-k { font-size: 14.5px; font-weight: 800; color: #4A6357; letter-spacing: -0.1px; }
+    .kpi-v { font-size: 33px; font-weight: 900; color: #1B3328; line-height: 1.18; margin: 5px 0; letter-spacing: -0.5px; }
+    .kpi-s { font-size: 14px; color: #4A6357; font-weight: 500; }
     .sec-head {
         font-size: 16.5px; font-weight: 900; color: #1B3328;
         display: flex; justify-content: space-between; align-items: center;
@@ -126,20 +128,20 @@ st.markdown(
         background: #EAF2EE; padding: 3px 10px; border-radius: 999px;
         white-space: nowrap;
     }
-    .cmp-tbl { width: 100%; border-collapse: collapse; font-size: 14.6px; }
+    .cmp-tbl { width: 100%; border-collapse: collapse; font-size: 16px; }
     .cmp-tbl th {
-        text-align: left; font-size: 13px; color: #4A6357; font-weight: 800;
-        border-bottom: 1.5px solid #DCE7E1; padding: 9px 8px;
+        text-align: left; font-size: 14.5px; color: #4A6357; font-weight: 800;
+        border-bottom: 2px solid #DCE7E1; padding: 12px 10px;
     }
-    .cmp-tbl td { padding: 11px 8px; border-bottom: 1px solid #EEF3F0; vertical-align: middle; }
+    .cmp-tbl td { padding: 17px 10px; border-bottom: 1px solid #EEF3F0; vertical-align: middle; }
     .bar-bg {
-        width: 100%; height: 8px; background: #E3ECE7; border-radius: 999px; overflow: hidden; margin-top: 4px;
+        width: 100%; height: 9px; background: #E3ECE7; border-radius: 999px; overflow: hidden; margin-top: 6px;
     }
     .bar-fill-red { height: 100%; background: #DC2626; border-radius: 999px; }
     .bar-fill-green { height: 100%; background: #2E5A44; border-radius: 999px; }
     .pill {
-        display: inline-block; padding: 2px 9px; border-radius: 999px;
-        font-weight: 800; font-size: 12.2px;
+        display: inline-block; padding: 3px 10px; border-radius: 999px;
+        font-weight: 800; font-size: 13px;
     }
     .p-위험 { background: #FEE2E2; color: #991B1B; }
     .p-경계 { background: #FFEDD5; color: #9A3412; }
@@ -157,7 +159,7 @@ st.markdown(
 
 
 @st.cache_data(show_spinner=False)
-def load_data(cache_v: str = "v2.3"):
+def load_data(cache_v: str = "v2.4"):
     sc = pd.read_parquet(PROC_DIR / "ews_2025q4_scorecard.parquet")
     coords = pd.read_parquet(PROC_DIR / "ews_dashboard_coords.parquet")
     sc = sc.merge(coords, on="상권_코드", how="left")
@@ -194,8 +196,10 @@ def load_data(cache_v: str = "v2.3"):
         labels=["안정", "주의", "경계", "위험"],
     ).astype(str)
 
-    # Load Seoul 25-gu GeoJSON -> flat PolygonLayer rows (100% reliable fill/line/hover highlight in pydeck)
+    # Load Seoul 25-gu GeoJSON (check both data/processed/ and project root) -> DataFrame for pydeck PolygonLayer
     gu_geo_path = PROC_DIR / "seoul_gu_boundaries.geojson"
+    if not gu_geo_path.exists():
+        gu_geo_path = ROOT / "seoul_gu_boundaries.geojson"
     gu_polys = []
     if gu_geo_path.exists():
         gu_geo = json.loads(gu_geo_path.read_text(encoding="utf-8"))
@@ -219,16 +223,16 @@ def load_data(cache_v: str = "v2.3"):
                 cnt_r = int(gu_stats.loc[gname, "위험상권수"])
                 cnt_tot = int(gu_stats.loc[gname, "상권수"])
                 t = (avg_r - r_min) / max(r_max - r_min, 1e-6)
-                red = int(round(52 + t * (220 - 52)))
+                red = int(round(46 + t * (220 - 46)))
                 grn = int(round(145 + t * (72 - 145)))
                 blu = int(round(108 + t * (62 - 108)))
-                alpha = int(round(38 + t * 34))
+                alpha = int(round(42 + t * 38))
                 fill_c = [red, grn, blu, alpha]
                 tip_sub = f"서울 자치구 · 주요 상권 {cnt_tot}곳"
                 tip_l1 = f"자치구 평균 위험 지수: <b>{avg_r:.1f}점</b> (위험 상권 {cnt_r}곳)"
                 tip_l2 = "원(점) 위에 커서를 올리면 개별 상권 정보가 표시됩니다"
             else:
-                fill_c = [148, 163, 184, 36]
+                fill_c = [148, 163, 184, 38]
                 tip_sub = "서울 자치구"
                 tip_l1 = "-"
                 tip_l2 = ""
@@ -242,10 +246,11 @@ def load_data(cache_v: str = "v2.3"):
                     "tip_line1": tip_l1,
                     "tip_line2": tip_l2,
                 })
-    return sc, sc_elig, ind, hist, summary, gu_polys
+    gu_poly_df = pd.DataFrame(gu_polys) if gu_polys else pd.DataFrame()
+    return sc, sc_elig, ind, hist, summary, gu_poly_df
 
 
-sc, sc_elig, ind, hist, summary, gu_polys = load_data()
+sc, sc_elig, ind, hist, summary, gu_poly_df = load_data()
 
 
 def render_html(s: str):
@@ -353,7 +358,7 @@ if mode == "🎯 1. 위험 상권 TOP 5 & 서울 지도":
                     <div class="kpi-v" style="color:#DC2626">{n_risk_d}곳</div>
                     <div class="kpi-s">서울 주요 {n_tot:,}곳 중 상위 {pct_risk_d:.1f}%</div>
                   </div>
-                  {svg_ring(pct_risk_d, "#DC2626", f"{pct_risk_d:.0f}%", size=54)}
+                  {svg_ring(pct_risk_d, "#DC2626", f"{pct_risk_d:.0f}%", size=64)}
                 </div>"""
             )
         with st.container(border=True, height=144):
@@ -361,10 +366,10 @@ if mode == "🎯 1. 위험 상권 TOP 5 & 서울 지도":
                 f"""<div class="kpi-wrap">
                   <div>
                     <div class="kpi-k">매출은 버티나 쇠퇴 위험 1위</div>
-                    <div class="kpi-v" style="color:#EA580C;font-size:24px;">발산역(마곡)</div>
+                    <div class="kpi-v" style="color:#EA580C;font-size:27px;">발산역(마곡)</div>
                     <div class="kpi-s">매출 <strong>+0.9%p</strong> · 위험지수 64.9점</div>
                   </div>
-                  {svg_ring(64.9, "#EA580C", "65점", size=54)}
+                  {svg_ring(64.9, "#EA580C", "65점", size=64)}
                 </div>"""
             )
         with st.container(border=True, height=144):
@@ -375,7 +380,7 @@ if mode == "🎯 1. 위험 상권 TOP 5 & 서울 지도":
                     <div class="kpi-v" style="color:#0D9488">68.9%</div>
                     <div class="kpi-s">매출 버티던 곳도 <strong>65.4%</strong> 포착</div>
                   </div>
-                  {svg_ring(68.9, "#0D9488", "69%", size=54)}
+                  {svg_ring(68.9, "#0D9488", "69%", size=64)}
                 </div>"""
             )
         with st.container(border=True, height=144):
@@ -386,14 +391,14 @@ if mode == "🎯 1. 위험 상권 TOP 5 & 서울 지도":
                     <div class="kpi-v" style="color:#059669">28.5배</div>
                     <div class="kpi-s">매출 버티던 곳은 <strong>31.4배</strong> 차이</div>
                   </div>
-                  {svg_ring(95.0, "#059669", "31.4x", size=54)}
+                  {svg_ring(95.0, "#059669", "31.4x", size=64)}
                 </div>"""
             )
 
     with r1_r:
         with st.container(border=True, height=624):
             st.markdown(
-                '<div class="sec-head" style="font-size:19px;">🚨 2026 상반기 피해야 할 상권 TOP 5 &amp; 안전한 대안 <span class="sec-tag">비슷한 규모·집값으로 추천</span></div>',
+                '<div class="sec-head" style="font-size:21px;">🚨 2026 상반기 피해야 할 상권 TOP 5 &amp; 안전한 대안 <span class="sec-tag" style="font-size:13px;">비슷한 규모·집값으로 추천</span></div>',
                 unsafe_allow_html=True,
             )
             top5 = summary["top5_2026h1"]
@@ -408,20 +413,20 @@ if mode == "🎯 1. 위험 상권 TOP 5 & 서울 지도":
                     f"""
                     <tr>
                       <td style="width:28%">
-                        <strong style="font-size:17.5px;font-weight:900;color:#1B3328">{i}. {r['상권_코드_명']}</strong>{star}<br>
-                        <span style="font-size:13.5px;font-weight:500;color:#4A6357">{r['자치구_명']} · {r['상권_구분_코드_명']} · {r['아파트시가_억']:.1f}억</span>
+                        <strong style="font-size:19.5px;font-weight:900;color:#1B3328">{i}. {r['상권_코드_명']}</strong>{star}<br>
+                        <span style="font-size:14.5px;font-weight:500;color:#4A6357">{r['자치구_명']} · {r['상권_구분_코드_명']} · {r['아파트시가_억']:.1f}억</span>
                       </td>
                       <td style="width:19%">
-                        <strong style="color:#DC2626;font-size:18px;font-weight:900">{p_risk:.1f}점</strong> <span class="pill p-위험">위험</span>
+                        <strong style="color:#DC2626;font-size:20px;font-weight:900">{p_risk:.1f}점</strong> <span class="pill p-위험">위험</span>
                         <div class="bar-bg"><div class="bar-fill-red" style="width:{min(100, p_risk):.0f}%"></div></div>
                       </td>
                       <td style="width:25%;color:#1E293B">
-                        <strong style="font-size:15.5px;font-weight:800">{r['주범업종(위험확률)'].split(',')[0].replace('%', '점')}</strong><br>
-                        <span style="font-size:13.2px;font-weight:500;color:#4A6357">{r['SHAP_핵심원인'].split(',')[0]}</span>
+                        <strong style="font-size:17.5px;font-weight:800">{r['주범업종(위험확률)'].split(',')[0].replace('%', '점')}</strong><br>
+                        <span style="font-size:14.2px;font-weight:500;color:#4A6357">{r['SHAP_핵심원인'].split(',')[0]}</span>
                       </td>
                       <td style="width:28%">
-                        <strong style="color:#1E4D36;font-size:17px;font-weight:900">{alt_short}</strong> <span class="pill p-안정">안정 {p_alt:.1f}점</span><br>
-                        <span style="font-size:13.2px;font-weight:500;color:#4A6357">{alt_gu}</span>
+                        <strong style="color:#1E4D36;font-size:19px;font-weight:900">{alt_short}</strong> <span class="pill p-안정">안정 {p_alt:.1f}점</span><br>
+                        <span style="font-size:14.2px;font-weight:500;color:#4A6357">{alt_gu}</span>
                         <div class="bar-bg"><div class="bar-fill-green" style="width:{min(100, p_alt):.0f}%"></div></div>
                       </td>
                     </tr>
@@ -440,9 +445,9 @@ if mode == "🎯 1. 위험 상권 TOP 5 & 서울 지도":
                   </thead>
                   <tbody>{''.join(rows_html)}</tbody>
                 </table>
-                <div style="font-size:14px;color:#2B4538;margin-top:12px;line-height:1.6;background:#F5F8F6;border:1px solid #DCE7E1;border-radius:10px;padding:10px 14px;">
+                <div style="font-size:14.5px;color:#2B4538;margin-top:18px;line-height:1.65;background:#F5F8F6;border:1px solid #DCE7E1;border-radius:10px;padding:12px 16px;">
                   <div><span class="pill p-경계">버팀·위험 1위</span> <strong>발산역(마곡)</strong>: 매출은 버티나(+0.9%p) 서울 주요 상권 중 쇠퇴 위험 1위</div>
-                  <div style="margin-top:5px;color:#4A6357;font-size:13.5px;">※ 위험지수(0~100점)는 AI 상대 점수이며, 명동 같은 상업 밀집지는 실제 상가 월세를 현장에서 꼭 확인하세요.</div>
+                  <div style="margin-top:6px;color:#4A6357;font-size:14px;">※ 위험지수(0~100점)는 AI 상대 점수이며, 명동 같은 상업 밀집지는 실제 상가 월세를 현장에서 꼭 확인하세요.</div>
                 </div>
                 """
             )
@@ -496,20 +501,22 @@ if mode == "🎯 1. 위험 상권 TOP 5 & 서울 지도":
                 center_lon = float(mdf["lon"].mean())
                 zoom_lv = 12.2 if m_gu != "서울 전체" else 10.6
                 layers_list = []
-                if gu_polys:
-                    poly_disp = [p for p in gu_polys if p["gu_name"] == m_gu] if m_gu != "서울 전체" else gu_polys
+                if len(gu_poly_df) > 0:
+                    poly_disp = gu_poly_df[gu_poly_df["gu_name"] == m_gu].copy() if m_gu != "서울 전체" else gu_poly_df.copy()
                     gu_layer = pdk.Layer(
                         "PolygonLayer",
                         data=poly_disp,
                         get_polygon="polygon",
                         stroked=True,
                         filled=True,
+                        extruded=False,
                         get_fill_color="fill_color",
-                        get_line_color=[46, 90, 68, 210],
+                        get_line_color=[46, 90, 68, 220],
+                        get_line_width=120,
                         line_width_min_pixels=2.2,
                         pickable=True,
                         auto_highlight=True,
-                        highlight_color=[253, 224, 71, 150],
+                        highlight_color=[253, 224, 71, 165],
                     )
                     layers_list.append(gu_layer)
 
@@ -520,8 +527,8 @@ if mode == "🎯 1. 위험 상권 TOP 5 & 서울 지도":
                     get_fill_color="color",
                     get_radius="radius",
                     pickable=True,
-                    radius_min_pixels=4,
-                    radius_max_pixels=18,
+                    radius_min_pixels=5 if m_gu != "서울 전체" else 4,
+                    radius_max_pixels=20 if m_gu != "서울 전체" else 18,
                 )
                 layers_list.append(pts_layer)
 
@@ -557,71 +564,102 @@ if mode == "🎯 1. 위험 상권 TOP 5 & 서울 지도":
 
     with r2_r:
         with st.container(border=True, height=565):
-            gu_agg = (
-                sc_elig.groupby("자치구_명", as_index=False)
-                .agg(
-                    평균위험=("종합위험확률_%", "mean"),
-                    위험상권수=("지도_위험등급", lambda s: int((s == "위험").sum())),
-                    초과매출=("가중_초과점포당매출_yoy", "mean"),
+            if m_gu == "서울 전체":
+                rank_df = (
+                    sc_elig.groupby("자치구_명", as_index=False)
+                    .agg(
+                        평균위험=("종합위험확률_%", "mean"),
+                        위험상권수=("지도_위험등급", lambda s: int((s == "위험").sum())),
+                        상권수=("상권_코드", "count"),
+                        초과매출=("가중_초과점포당매출_yoy", "mean"),
+                    )
+                    .rename(columns={"자치구_명": "지역명"})
+                    .sort_values("평균위험", ascending=False)
                 )
-                .sort_values("평균위험", ascending=False)
-            )
-            seoul_avg = float(sc_elig["종합위험확률_%"].mean())
-            gu_top = gu_agg.head(7).copy()
-            gu_top["서울평균"] = seoul_avg
-            gu_top["평균대비"] = gu_top["평균위험"] - seoul_avg
-            x_min = round(seoul_avg - 0.6, 1)
-            x_max = round(float(gu_top["평균위험"].max()) + 1.0, 1)
-            x_ticks = list(range(int(np.floor(seoul_avg)), int(np.ceil(float(gu_top["평균위험"].max()))) + 1))
-            gu_top["점수라벨"] = gu_top["평균위험"].map(lambda v: f"{v:.1f}점")
+                ref_avg = float(sc_elig["종합위험확률_%"].mean())
+                chart_title = "📍 자치구별 평균 위험 지수 TOP 7"
+                tag_txt = f"서울 평균 {ref_avg:.1f}점 대비"
+                x_title = "자치구 평균 위험 지수 (점)"
+                foot_txt = f"※ <strong>서울 전체 평균({ref_avg:.1f}점)</strong> 대비 상위 7개 구를 비교합니다. 왼쪽 지도에서 <strong>자치구를 선택하면 동별 TOP 7</strong>로 바뀝니다."
+            else:
+                gu_sub = sc_elig[sc_elig["자치구_명"] == m_gu]
+                rank_df = (
+                    gu_sub.groupby("행정동_명", as_index=False)
+                    .agg(
+                        평균위험=("종합위험확률_%", "mean"),
+                        위험상권수=("지도_위험등급", lambda s: int((s == "위험").sum())),
+                        상권수=("상권_코드", "count"),
+                        초과매출=("가중_초과점포당매출_yoy", "mean"),
+                    )
+                    .rename(columns={"행정동_명": "지역명"})
+                    .sort_values("평균위험", ascending=False)
+                )
+                ref_avg = float(gu_sub["종합위험확률_%"].mean()) if len(gu_sub) else 30.0
+                chart_title = f"📍 {m_gu} 행정동별 위험 지수 TOP {min(7, len(rank_df))}"
+                tag_txt = f"{m_gu} 평균 {ref_avg:.1f}점 대비"
+                x_title = f"{m_gu} 행정동 평균 위험 지수 (점)"
+                foot_txt = f"※ <strong>{m_gu} 평균({ref_avg:.1f}점)</strong> 대비 상위 {min(7, len(rank_df))}개 행정동의 위험 지수를 비교합니다. (점 위에 커서를 올리면 상권 수가 표시됩니다)"
+
+            top_n = rank_df.head(7).copy()
+            top_n["기준평균"] = ref_avg
+            top_n["평균대비"] = top_n["평균위험"] - ref_avg
+            top_n["점수라벨"] = top_n["평균위험"].map(lambda v: f"{v:.1f}점")
+
+            min_val = min(ref_avg, float(top_n["평균위험"].min()))
+            max_val = max(ref_avg, float(top_n["평균위험"].max()))
+            span = max(max_val - min_val, 3.0)
+            x_min = max(0.0, round(min_val - span * 0.14, 1))
+            x_max = round(max_val + span * 0.24, 1)
+            step = 1 if span <= 7 else (2 if span <= 16 else 5)
+            t_start = int(np.ceil(x_min / step) * step)
+            t_end = int(np.floor((max_val + span * 0.08) / step) * step)
+            x_ticks = list(range(t_start, t_end + 1, step))
 
             st.markdown(
-                f'<div class="sec-head">📍 자치구별 평균 위험 지수 TOP 7 <span class="sec-tag">서울 평균 {seoul_avg:.1f}점 대비</span></div>',
+                f'<div class="sec-head">{chart_title} <span class="sec-tag">{tag_txt}</span></div>',
                 unsafe_allow_html=True,
             )
             y_enc = alt.Y(
-                "자치구_명:N",
-                sort=gu_top["자치구_명"].tolist(),
+                "지역명:N",
+                sort=top_n["지역명"].tolist(),
                 title=None,
                 axis=alt.Axis(labelFontSize=14.5, labelFontWeight="bold", labelColor="#1B3328", labelPadding=8),
             )
             x_scale = alt.Scale(domain=[x_min, x_max], zero=False, nice=False)
-            x_axis = alt.Axis(values=x_ticks, format="d", title="자치구 평균 위험 지수 (점)", titlePadding=10)
-            # Subtle lollipop stem from Seoul avg to each district dot
+            x_axis = alt.Axis(values=x_ticks, format="d", title=x_title, titlePadding=10)
             stems = (
-                alt.Chart(gu_top)
+                alt.Chart(top_n)
                 .mark_rule(strokeWidth=4, color="#E2B8A6", opacity=0.85)
                 .encode(
                     y=y_enc,
-                    x=alt.X("서울평균:Q", scale=x_scale, axis=x_axis),
+                    x=alt.X("기준평균:Q", scale=x_scale, axis=x_axis),
                     x2="평균위험:Q",
                 )
             )
-            # Seoul average vertical dashed reference line
             avg_rule = (
-                alt.Chart(pd.DataFrame({"avg": [seoul_avg]}))
+                alt.Chart(pd.DataFrame({"avg": [ref_avg]}))
                 .mark_rule(color="#2E5A44", strokeDash=[5, 4], strokeWidth=2)
                 .encode(x=alt.X("avg:Q", scale=x_scale))
             )
-            # Lollipop dots
             dots = (
-                alt.Chart(gu_top)
+                alt.Chart(top_n)
                 .mark_circle(size=320, opacity=1.0, stroke="#FFFFFF", strokeWidth=2)
                 .encode(
                     y=y_enc,
                     x=alt.X("평균위험:Q", scale=x_scale),
                     color=alt.Color("평균위험:Q", scale=alt.Scale(scheme="orangered"), legend=None),
                     tooltip=[
-                        "자치구_명",
+                        alt.Tooltip("지역명:N", title="자치구" if m_gu == "서울 전체" else "행정동"),
                         alt.Tooltip("평균위험:Q", format=".1f", title="평균 위험 지수(점)"),
-                        alt.Tooltip("평균대비:Q", format="+.1f", title="서울 평균 대비(점)"),
+                        alt.Tooltip("평균대비:Q", format="+.1f", title="기준 평균 대비(점)"),
+                        alt.Tooltip("상권수:Q", title="주요 상권 수"),
                         alt.Tooltip("위험상권수:Q", title="위험 등급 상권 수"),
                         alt.Tooltip("초과매출:Q", format="+.1f", title="업종 평균 대비 매출(%p)"),
                     ],
                 )
             )
             labels = (
-                alt.Chart(gu_top)
+                alt.Chart(top_n)
                 .mark_text(align="left", dx=12, fontSize=14, fontWeight="bold", color="#1B3328")
                 .encode(y=y_enc, x=alt.X("평균위험:Q", scale=x_scale), text="점수라벨:N")
             )
@@ -634,7 +672,7 @@ if mode == "🎯 1. 위험 상권 TOP 5 & 서울 지도":
             render_html(
                 f"""
                 <div style="font-size:12.2px;color:#4A6357;background:#F5F8F6;border:1px solid #DCE7E1;border-radius:8px;padding:8px 12px;margin-top:4px;line-height:1.45;">
-                  ※ 점(롤리팝) 차트로 <strong>서울 전체 평균({seoul_avg:.1f}점)</strong> 대비 상위 7개 구의 격차를 왜곡 없이 선명하게 비교합니다.
+                  {foot_txt}
                 </div>
                 """
             )
