@@ -25,109 +25,106 @@ ROOT = Path(__file__).resolve().parent
 PROC_DIR = ROOT / "data" / "processed"
 INTERIM_DIR = ROOT / "data" / "interim"
 
-# ── VERDANT-Inspired Crisp SaaS BI CSS ──
+# ── Bright White & Sage Green Minimal SaaS BI CSS ──
 st.markdown(
     """
     <style>
-    .stApp { background-color: #F3F5F8; }
-    .block-container { padding-top: 3.3rem; padding-bottom: 2rem; max-width: 1380px; }
+    .stApp { background-color: #F5F8F6; }
+    .block-container { padding-top: 3.2rem; padding-bottom: 2rem; max-width: 1380px; }
     .nav-hero {
-        background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
-        color: #FFFFFF;
-        border-radius: 14px;
-        padding: 26px 28px 24px 28px;
+        background: #FFFFFF;
+        color: #1B3328;
+        border: 1.5px solid #D4E2DA;
+        border-left: 7px solid #2E5A44;
+        border-radius: 16px;
+        padding: 24px 28px 22px 28px;
         margin-bottom: 16px;
+        box-shadow: 0 4px 16px rgba(46, 90, 68, 0.06);
         display: flex;
         justify-content: space-between;
         align-items: center;
         flex-wrap: wrap;
         gap: 14px;
     }
-    .nav-title { font-size: 30px; font-weight: 900; letter-spacing: -0.5px; margin: 0; line-height: 1.28; }
-    .nav-sub { font-size: 16px; color: #CBD5E1; margin: 8px 0 0 0; line-height: 1.48; }
+    .nav-title { font-size: 28px; font-weight: 900; color: #1B3328; letter-spacing: -0.5px; margin: 0; line-height: 1.3; }
+    .nav-sub { font-size: 15px; color: #4A6357; margin: 7px 0 0 0; line-height: 1.48; }
     .nav-pill {
-        background: #A3B899; color: #0F172A; font-weight: 800;
-        font-size: 14px; padding: 8px 17px; border-radius: 999px;
+        background: #EAF2EE; color: #2E5A44; font-weight: 800;
+        border: 1px solid #C2D8CC;
+        font-size: 13.5px; padding: 8px 16px; border-radius: 999px;
+        white-space: nowrap;
     }
-    /* Chunky Elevated 3-Tab Navigation Bar */
-    div[data-testid="stButtonGroup"],
-    div[data-baseweb="button-group"] {
-        background: #E2E8F0 !important;
-        padding: 6px !important;
-        border-radius: 14px !important;
-        gap: 8px !important;
-        box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.10) !important;
-        margin-bottom: 10px !important;
-    }
-    button[data-testid*="segmented_control"],
-    div[data-baseweb="button-group"] button {
+    /* Crisp White & Deep Sage Buttons (100% Reliable across Streamlit versions) */
+    div[data-testid="stButton"] > button[kind="primary"],
+    button[data-testid="stBaseButton-primary"] {
+        background: linear-gradient(135deg, #2E5A44 0%, #3A6F55 100%) !important;
+        color: #FFFFFF !important;
+        border: 2px solid #2E5A44 !important;
+        border-radius: 12px !important;
         min-height: 54px !important;
-        padding: 10px 18px !important;
-        border-radius: 10px !important;
-        background: #FFFFFF !important;
-        color: #1E293B !important;
-        border: 1.5px solid #CBD5E1 !important;
-        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08) !important;
+        box-shadow: 0 6px 16px rgba(46, 90, 68, 0.24) !important;
         transition: all 0.15s ease !important;
     }
-    button[data-testid*="segmented_control"] p,
-    div[data-baseweb="button-group"] button p {
+    div[data-testid="stButton"] > button[kind="primary"] p,
+    button[data-testid="stBaseButton-primary"] p {
+        color: #FFFFFF !important;
         font-size: 17px !important;
-        font-weight: 800 !important;
-        color: #1E293B !important;
+        font-weight: 900 !important;
         margin: 0 !important;
     }
-    button[data-testid*="segmented_control"]:hover,
-    div[data-baseweb="button-group"] button:hover {
-        background: #F8FAFC !important;
-        border-color: #64748B !important;
+    div[data-testid="stButton"] > button[kind="secondary"],
+    button[data-testid="stBaseButton-secondary"] {
+        background: #FFFFFF !important;
+        color: #2E5A44 !important;
+        border: 1.5px solid #D0DFD6 !important;
+        border-radius: 12px !important;
+        min-height: 50px !important;
+        box-shadow: 0 2px 6px rgba(46, 90, 68, 0.06) !important;
+        transition: all 0.15s ease !important;
+    }
+    div[data-testid="stButton"] > button[kind="secondary"] p,
+    button[data-testid="stBaseButton-secondary"] p {
+        color: #2B4538 !important;
+        font-size: 15.5px !important;
+        font-weight: 800 !important;
+        margin: 0 !important;
+    }
+    div[data-testid="stButton"] > button[kind="secondary"]:hover,
+    button[data-testid="stBaseButton-secondary"]:hover {
+        background: #EAF2EE !important;
+        border-color: #2E5A44 !important;
         transform: translateY(-1px) !important;
-        box-shadow: 0 4px 10px rgba(15, 23, 42, 0.14) !important;
-    }
-    button[data-testid="stBaseButton-segmented_controlActive"],
-    button[data-testid*="segmented_control"][aria-pressed="true"],
-    div[data-baseweb="button-group"] button[aria-pressed="true"] {
-        background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%) !important;
-        color: #A3B899 !important;
-        border: 2px solid #0F172A !important;
-        box-shadow: 0 5px 14px rgba(15, 23, 42, 0.30) !important;
-    }
-    button[data-testid="stBaseButton-segmented_controlActive"] p,
-    button[data-testid*="segmented_control"][aria-pressed="true"] p,
-    div[data-baseweb="button-group"] button[aria-pressed="true"] p {
-        color: #A3B899 !important;
-        font-size: 17.5px !important;
-        font-weight: 900 !important;
+        box-shadow: 0 4px 12px rgba(46, 90, 68, 0.14) !important;
     }
     .kpi-wrap {
         display: flex; justify-content: space-between; align-items: center;
         gap: 8px;
     }
-    .kpi-k { font-size: 13px; font-weight: 800; color: #475569; letter-spacing: 0.2px; }
-    .kpi-v { font-size: 28px; font-weight: 900; color: #0F172A; line-height: 1.15; margin: 4px 0; }
-    .kpi-s { font-size: 12.6px; color: #475569; }
+    .kpi-k { font-size: 13px; font-weight: 800; color: #4A6357; letter-spacing: 0.2px; }
+    .kpi-v { font-size: 28px; font-weight: 900; color: #1B3328; line-height: 1.15; margin: 4px 0; }
+    .kpi-s { font-size: 12.6px; color: #536B60; }
     .sec-head {
-        font-size: 17.5px; font-weight: 900; color: #0F172A;
+        font-size: 17.5px; font-weight: 900; color: #1B3328;
         display: flex; justify-content: space-between; align-items: center;
-        border-bottom: 2px solid #E2E8F0; padding-bottom: 8px; margin-bottom: 11px;
+        border-bottom: 2px solid #E3ECE7; padding-bottom: 8px; margin-bottom: 11px;
         letter-spacing: -0.3px;
     }
     .sec-tag {
-        font-size: 12.2px; font-weight: 700; color: #475569;
-        background: #F1F5F9; padding: 3px 10px; border-radius: 999px;
+        font-size: 12.2px; font-weight: 700; color: #2E5A44;
+        background: #EAF2EE; padding: 3px 10px; border-radius: 999px;
         white-space: nowrap;
     }
     .cmp-tbl { width: 100%; border-collapse: collapse; font-size: 12.6px; }
     .cmp-tbl th {
-        text-align: left; font-size: 11.5px; color: #64748B; font-weight: 700;
-        border-bottom: 1.5px solid #E2E8F0; padding: 7px 6px;
+        text-align: left; font-size: 11.5px; color: #4A6357; font-weight: 700;
+        border-bottom: 1.5px solid #DCE7E1; padding: 7px 6px;
     }
-    .cmp-tbl td { padding: 9px 6px; border-bottom: 1px solid #F1F5F9; vertical-align: middle; }
+    .cmp-tbl td { padding: 9px 6px; border-bottom: 1px solid #EEF3F0; vertical-align: middle; }
     .bar-bg {
-        width: 100%; height: 7px; background: #E2E8F0; border-radius: 999px; overflow: hidden; margin-top: 3px;
+        width: 100%; height: 7px; background: #E3ECE7; border-radius: 999px; overflow: hidden; margin-top: 3px;
     }
     .bar-fill-red { height: 100%; background: #DC2626; border-radius: 999px; }
-    .bar-fill-green { height: 100%; background: #10B981; border-radius: 999px; }
+    .bar-fill-green { height: 100%; background: #2E5A44; border-radius: 999px; }
     .pill {
         display: inline-block; padding: 2px 8px; border-radius: 999px;
         font-weight: 800; font-size: 11.5px;
@@ -135,12 +132,12 @@ st.markdown(
     .p-위험 { background: #FEE2E2; color: #991B1B; }
     .p-경계 { background: #FFEDD5; color: #9A3412; }
     .p-주의 { background: #FEF3C7; color: #92400E; }
-    .p-안정 { background: #DCFCE7; color: #166534; }
+    .p-안정 { background: #E3F1EA; color: #1E4D36; }
     .mini-tbl { width: 100%; border-collapse: collapse; font-size: 12.6px; word-break: keep-all; }
-    .mini-tbl td { padding: 6px 4px; border-bottom: 1px solid #F1F5F9; }
-    .mini-tbl td.k { color: #64748B; font-weight: 600; white-space: nowrap; }
-    .mini-tbl td.v { text-align: right; font-weight: 800; color: #0F172A; }
-    .vs-txt { text-align: center; font-size: 20px; font-weight: 900; color: #64748B; padding-top: 76px; }
+    .mini-tbl td { padding: 6px 4px; border-bottom: 1px solid #EEF3F0; }
+    .mini-tbl td.k { color: #4A6357; font-weight: 600; white-space: nowrap; }
+    .mini-tbl td.v { text-align: right; font-weight: 800; color: #1B3328; }
+    .vs-txt { text-align: center; font-size: 20px; font-weight: 900; color: #4A6357; padding-top: 76px; }
     </style>
     """,
     unsafe_allow_html=True,
@@ -232,36 +229,44 @@ def make_donut_gauge(pct: float, color: str, label: str = "") -> alt.Chart:
     return alt.layer(*layers).properties(width=145, height=145).configure_view(strokeWidth=0)
 
 
-# ── Dark Navy Hero Header (Conclusion First!) ──
+# ── Bright White & Sage Minimal Header ──
 render_html(
     """
     <div class="nav-hero">
       <div>
-        <div class="nav-title">🚨 서울 상권 위험 신호 대시보드 — 3~6개월 뒤 무너질 동네 미리 찾기</div>
-        <div class="nav-sub"><strong>겉으로 매출이 버티는 동네도 '3분기째 쌓이는 폐업 · 손님 발길 감소'를 보면 3~6개월 먼저 알 수 있습니다</strong> (2025년 4분기 기준 · 2026년 상반기 예측)</div>
+        <div class="nav-title">🌿 서울 상권 위험 신호 대시보드</div>
+        <div class="nav-sub">겉으로 매출이 버티는 동네도 <strong>'3분기째 쌓이는 폐업 · 손님 발길 감소'</strong>를 보면 3~6개월 먼저 알 수 있습니다 (2025년 4분기 기준 · 2026년 상반기 예측)</div>
       </div>
-      <div class="nav-pill">AI 검증 완료 · '위험' 실제 쇠퇴율 28.5배 (매출 버팀 구간 31.4배)</div>
+      <div class="nav-pill">✓ AI 검증 완료 · '위험' 실제 쇠퇴율 28.5배 (매출 버팀 구간 31.4배)</div>
     </div>
     """
 )
 
-# ── Top Navigation Pills ──
+# ── Top 3-Tab Chunky Sage Navigation Buttons (100% Guaranteed Styling) ──
+NAV_TABS = [
+    "🎯 1. 위험 상권 TOP 5 & 서울 지도",
+    "⚡ 2. 두 상권 1:1 나란히 비교하기",
+    "✅ 3. AI 검증 결과 & 실전 활용법",
+]
+if "nav_mode" not in st.session_state:
+    st.session_state.nav_mode = NAV_TABS[0]
+
 render_html(
-    '<div style="font-size:13.5px;font-weight:700;color:#475569;margin:0 0 6px 4px;">👇 보고 싶은 화면을 골라 눌러 보세요</div>'
+    '<div style="font-size:13.5px;font-weight:800;color:#2E5A44;margin:2px 0 6px 4px;">👇 보고 싶은 화면을 골라 눌러 보세요</div>'
 )
-mode = st.segmented_control(
-    "메뉴",
-    options=[
-        "🎯 1. 위험 상권 TOP 5 & 서울 지도",
-        "⚡ 2. 두 상권 1:1 나란히 비교하기",
-        "✅ 3. AI 검증 결과 & 실전 활용법",
-    ],
-    default="🎯 1. 위험 상권 TOP 5 & 서울 지도",
-    label_visibility="collapsed",
-    width="stretch",
-)
-if mode is None:
-    mode = "🎯 1. 위험 상권 TOP 5 & 서울 지도"
+nav_cols = st.columns(3)
+for idx, label in enumerate(NAV_TABS):
+    is_active = st.session_state.nav_mode == label
+    if nav_cols[idx].button(
+        label,
+        key=f"nav_tab_{idx}",
+        type="primary" if is_active else "secondary",
+        width="stretch",
+    ):
+        st.session_state.nav_mode = label
+        st.rerun()
+mode = st.session_state.nav_mode
+st.markdown('<div style="height:6px"></div>', unsafe_allow_html=True)
 
 
 # ==============================================================================
@@ -627,7 +632,7 @@ elif mode == "⚡ 2. 두 상권 1:1 나란히 비교하기":
         <div style="background:linear-gradient(90deg, #FEF2F2 0%, #FFFFFF 35%, #FFFFFF 65%, #ECFDF5 100%);border:1.5px solid #CBD5E1;border-radius:12px;padding:14px 24px;margin:4px 0 12px 0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;">
           <div style="font-size:20px;font-weight:900;color:#DC2626;">🔴 {trd_a} <span style="font-size:22px;">{row_a['종합위험확률_%']:.1f}점</span></div>
           <div style="text-align:center;">
-            <div style="display:inline-block;background:#0F172A;color:#A3B899;font-size:20px;font-weight:900;padding:4px 20px;border-radius:999px;letter-spacing:1.5px;">VS</div>
+            <div style="display:inline-block;background:#2E5A44;color:#FFFFFF;font-size:20px;font-weight:900;padding:4px 20px;border-radius:999px;letter-spacing:1.5px;">VS</div>
             <div style="font-size:13px;font-weight:800;color:#334155;margin-top:4px;">{diff_txt}</div>
           </div>
           <div style="font-size:20px;font-weight:900;color:#059669;text-align:right;">🟢 {trd_b} <span style="font-size:22px;">{row_b['종합위험확률_%']:.1f}점</span></div>
@@ -735,14 +740,14 @@ else:
     # STEP 1: 결론부터 한눈에! ("이 AI를 진짜 믿어도 될까?")
     render_html(
         """
-        <div style="background:#FFFFFF;border:1px solid #E2E8F0;border-left:6px solid #059669;border-radius:12px;padding:18px 22px;margin-bottom:16px;">
-          <div style="display:inline-block;background:#0F172A;color:#A3B899;font-size:13.5px;font-weight:800;padding:4px 13px;border-radius:999px;margin-bottom:8px;">
+        <div style="background:#FFFFFF;border:1.5px solid #D4E2DA;border-left:6px solid #2E5A44;border-radius:14px;padding:18px 22px;margin-bottom:16px;box-shadow:0 2px 10px rgba(46,90,68,0.05);">
+          <div style="display:inline-block;background:#2E5A44;color:#FFFFFF;font-size:13.5px;font-weight:800;padding:4px 14px;border-radius:999px;margin-bottom:8px;">
             STEP 1 · 결론 먼저 보기 (이 AI 점수, 진짜 믿어도 될까?)
           </div>
-          <div style="font-size:22px;font-weight:900;color:#0F172A;margin-bottom:6px;line-height:1.35;">
+          <div style="font-size:22px;font-weight:900;color:#1B3328;margin-bottom:6px;line-height:1.35;">
             네. 2025년 실제 결과로 채점해 보니, '위험' 등급은 '안정'보다 실제로 <span style="color:#DC2626">28.5배</span> 더 많이 무너졌습니다.
           </div>
-          <div style="font-size:14.5px;color:#475569;">
+          <div style="font-size:14.5px;color:#4A6357;">
             특히 이미 망해가는 곳을 빼고 <strong>"지금은 매출이 버티고 있는 곳"만 따로 채점해도 31.4배 차이</strong>가 났습니다.
             (2022년~2024년 2분기 데이터로 공부 → 2024년 3분기 엠바고로 미래 컨닝 차단 → 2025년 실제 42,155건 채점)
           </div>
@@ -754,7 +759,7 @@ else:
     render_html(
         """
         <div style="margin:6px 0 10px 0;">
-          <span style="display:inline-block;background:#0F172A;color:#A3B899;font-size:13.5px;font-weight:800;padding:4px 13px;border-radius:999px;">
+          <span style="display:inline-block;background:#2E5A44;color:#FFFFFF;font-size:13.5px;font-weight:800;padding:4px 14px;border-radius:999px;">
             STEP 2 · 실제 성적표 (어떻게 시험했고, 왜 더 정확해졌나?)
           </span>
         </div>
@@ -762,7 +767,7 @@ else:
     )
     v1, v2 = st.columns([1.22, 1.0])
     with v1:
-        with st.container(border=True, height=395):
+        with st.container(border=True, height=430):
             st.markdown(
                 '<div class="sec-head">① 2025년 실제 검증 성적표 <span class="sec-tag">안정 1.0% vs 위험 29.0%</span></div>',
                 unsafe_allow_html=True,
@@ -779,18 +784,18 @@ else:
             bars_c = base_c.mark_bar(cornerRadiusTopLeft=5, cornerRadiusTopRight=5).encode(
                 color=alt.Color(
                     "구간:N",
-                    scale=alt.Scale(domain=["2025년 전체 검증 (28.5배)", "매출 버팀 구간 (31.4배)"], range=["#1E293B", "#DC2626"]),
+                    scale=alt.Scale(domain=["2025년 전체 검증 (28.5배)", "매출 버팀 구간 (31.4배)"], range=["#2E5A44", "#DC2626"]),
                     legend=alt.Legend(orient="top", title=None),
                 ),
                 tooltip=["위험등급", "구간", alt.Tooltip("쇠퇴율:Q", format=".2f", title="실제 쇠퇴율(%)")],
             )
-            txt_c = base_c.mark_text(dy=-7, fontSize=10.5, fontWeight="bold", color="#0F172A").encode(
+            txt_c = base_c.mark_text(dy=-7, fontSize=10.5, fontWeight="bold", color="#1B3328").encode(
                 text=alt.Text("쇠퇴율:Q", format=".1f")
             )
-            st.altair_chart((bars_c + txt_c).properties(height=280), width="stretch")
+            st.altair_chart((bars_c + txt_c).properties(height=315), width="stretch")
 
     with v2:
-        with st.container(border=True, height=395):
+        with st.container(border=True, height=430):
             st.markdown(
                 '<div class="sec-head">② 틀린 생각을 바로잡아 정확도를 높인 과정 <span class="sec-tag">3단계 개선</span></div>',
                 unsafe_allow_html=True,
@@ -798,28 +803,28 @@ else:
             render_html(
                 """
                 <div style="padding-top:4px;">
-                  <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:11px 14px;margin-bottom:10px;">
+                  <div style="background:#F8FAF9;border:1px solid #DCE7E1;border-radius:10px;padding:11px 14px;margin-bottom:10px;">
                     <div style="display:flex;justify-content:space-between;font-size:13px;">
                       <span><strong>1단계 · 기본 선행 지표 6개</strong></span>
                       <span style="color:#64748B;font-weight:700;">사전 탐지율 63.4% · 정밀도 0.183</span>
                     </div>
                     <div class="bar-bg" style="height:8px;margin-top:6px;"><div class="bar-fill-red" style="width:76%;background:#94A3B8"></div></div>
                   </div>
-                  <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:11px 14px;margin-bottom:10px;">
+                  <div style="background:#F8FAF9;border:1px solid #DCE7E1;border-radius:10px;padding:11px 14px;margin-bottom:10px;">
                     <div style="display:flex;justify-content:space-between;font-size:13px;">
                       <span><strong>2단계 · 도움 안 되는 지표 6개 제거 (21개)</strong></span>
                       <span style="color:#334155;font-weight:700;">사전 탐지율 67.2% · 정밀도 0.200</span>
                     </div>
-                    <div class="bar-bg" style="height:8px;margin-top:6px;"><div class="bar-fill-red" style="width:88%;background:#475569"></div></div>
+                    <div class="bar-bg" style="height:8px;margin-top:6px;"><div class="bar-fill-red" style="width:88%;background:#5B7B69"></div></div>
                   </div>
-                  <div style="background:#ECFDF5;border:1.5px solid #10B981;border-radius:10px;padding:11px 14px;margin-bottom:12px;">
+                  <div style="background:#EAF2EE;border:1.5px solid #2E5A44;border-radius:10px;padding:11px 14px;margin-bottom:12px;">
                     <div style="display:flex;justify-content:space-between;font-size:13px;">
-                      <span style="color:#065F46;"><strong>3단계 · 최종 31개 지표 (+누적 폐업·손님 발길·옆 업종) ✨</strong></span>
-                      <span style="color:#059669;font-weight:900;">사전 탐지율 68.9% · 정밀도 0.213</span>
+                      <span style="color:#1B3328;"><strong>3단계 · 최종 31개 지표 (+누적 폐업·손님 발길·옆 업종) ✨</strong></span>
+                      <span style="color:#2E5A44;font-weight:900;">사전 탐지율 68.9% · 정밀도 0.213</span>
                     </div>
                     <div class="bar-bg" style="height:9px;margin-top:6px;"><div class="bar-fill-green" style="width:100%"></div></div>
                   </div>
-                  <div style="font-size:12.5px;color:#334155;line-height:1.55;background:#F1F5F9;border-radius:8px;padding:10px 12px;">
+                  <div style="font-size:12.8px;color:#2B4538;line-height:1.58;background:#F2F7F4;border:1px solid #DCE7E1;border-radius:8px;padding:11px 13px;">
                     <strong>💡 데이터로 바로잡은 핵심 발견:</strong><br>
                     • 지나가는 사람 수 자체는 쇠퇴와 무관 → <strong>1명당 쓰는 돈</strong>이 핵심<br>
                     • 1회 결제액(객단가)보다 <strong>손님 발길(결제 건수) 감소</strong>와 <strong>3분기 누적 폐업</strong>이 진짜 신호
@@ -832,7 +837,7 @@ else:
     render_html(
         """
         <div style="margin:8px 0 10px 0;">
-          <span style="display:inline-block;background:#0F172A;color:#A3B899;font-size:13.5px;font-weight:800;padding:4px 13px;border-radius:999px;">
+          <span style="display:inline-block;background:#2E5A44;color:#FFFFFF;font-size:13.5px;font-weight:800;padding:4px 14px;border-radius:999px;">
             STEP 3 · 그래서 지금 당장 어떻게 활용하면 좋을까?
           </span>
         </div>
@@ -889,7 +894,7 @@ else:
     render_html(
         """
         <div style="margin:10px 0 8px 0;">
-          <span style="display:inline-block;background:#0F172A;color:#A3B899;font-size:13.5px;font-weight:800;padding:4px 13px;border-radius:999px;">
+          <span style="display:inline-block;background:#2E5A44;color:#FFFFFF;font-size:13.5px;font-weight:800;padding:4px 14px;border-radius:999px;">
             STEP 4 · 꼭 함께 알아둘 한계 (데이터만으로 알 수 없는 것들)
           </span>
         </div>
