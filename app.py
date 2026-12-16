@@ -157,7 +157,7 @@ st.markdown(
 
 
 @st.cache_data(show_spinner=False)
-def load_data():
+def load_data(cache_v: str = "v2.3"):
     sc = pd.read_parquet(PROC_DIR / "ews_2025q4_scorecard.parquet")
     coords = pd.read_parquet(PROC_DIR / "ews_dashboard_coords.parquet")
     sc = sc.merge(coords, on="상권_코드", how="left")
@@ -194,10 +194,11 @@ def load_data():
         labels=["안정", "주의", "경계", "위험"],
     ).astype(str)
 
-    # Load Seoul 25-gu GeoJSON for subtle translucent district shading + hover highlight
+    # Load Seoul 25-gu GeoJSON -> flat PolygonLayer rows (100% reliable fill/line/hover highlight in pydeck)
     gu_geo_path = PROC_DIR / "seoul_gu_boundaries.geojson"
-    gu_geo = json.loads(gu_geo_path.read_text(encoding="utf-8")) if gu_geo_path.exists() else None
-    if gu_geo is not None:
+    gu_polys = []
+    if gu_geo_path.exists():
+        gu_geo = json.loads(gu_geo_path.read_text(encoding="utf-8"))
         gu_stats = (
             sc_elig.groupby("자치구_명", as_index=False)
             .agg(
@@ -211,31 +212,40 @@ def load_data():
         r_max = float(gu_stats["평균위험"].max())
         for feat in gu_geo["features"]:
             gname = feat["properties"].get("name", "")
+            geom = feat["geometry"]
+            rings = [geom["coordinates"][0]] if geom["type"] == "Polygon" else [p[0] for p in geom["coordinates"]]
             if gname in gu_stats.index:
                 avg_r = float(gu_stats.loc[gname, "평균위험"])
                 cnt_r = int(gu_stats.loc[gname, "위험상권수"])
                 cnt_tot = int(gu_stats.loc[gname, "상권수"])
                 t = (avg_r - r_min) / max(r_max - r_min, 1e-6)
-                # Subtle translucent sage-mint (low) -> warm coral (high) so dots pop cleanly
-                red = int(round(46 + t * (220 - 46)))
-                grn = int(round(135 + t * (68 - 135)))
-                blu = int(round(100 + t * (60 - 100)))
-                alpha = int(round(26 + t * 22))
-                feat["properties"]["fill_color"] = [red, grn, blu, alpha]
-                feat["properties"]["tip_title"] = gname
-                feat["properties"]["tip_sub"] = f"서울 자치구 · 주요 상권 {cnt_tot}곳"
-                feat["properties"]["tip_line1"] = f"자치구 평균 위험 지수: <b>{avg_r:.1f}점</b> (위험 상권 {cnt_r}곳)"
-                feat["properties"]["tip_line2"] = "원(점) 위에 커서를 올리면 개별 상권 정보가 표시됩니다"
+                red = int(round(52 + t * (220 - 52)))
+                grn = int(round(145 + t * (72 - 145)))
+                blu = int(round(108 + t * (62 - 108)))
+                alpha = int(round(38 + t * 34))
+                fill_c = [red, grn, blu, alpha]
+                tip_sub = f"서울 자치구 · 주요 상권 {cnt_tot}곳"
+                tip_l1 = f"자치구 평균 위험 지수: <b>{avg_r:.1f}점</b> (위험 상권 {cnt_r}곳)"
+                tip_l2 = "원(점) 위에 커서를 올리면 개별 상권 정보가 표시됩니다"
             else:
-                feat["properties"]["fill_color"] = [148, 163, 184, 24]
-                feat["properties"]["tip_title"] = gname
-                feat["properties"]["tip_sub"] = "서울 자치구"
-                feat["properties"]["tip_line1"] = "-"
-                feat["properties"]["tip_line2"] = ""
-    return sc, sc_elig, ind, hist, summary, gu_geo
+                fill_c = [148, 163, 184, 36]
+                tip_sub = "서울 자치구"
+                tip_l1 = "-"
+                tip_l2 = ""
+            for ring in rings:
+                gu_polys.append({
+                    "gu_name": gname,
+                    "polygon": ring,
+                    "fill_color": fill_c,
+                    "tip_title": gname,
+                    "tip_sub": tip_sub,
+                    "tip_line1": tip_l1,
+                    "tip_line2": tip_l2,
+                })
+    return sc, sc_elig, ind, hist, summary, gu_polys
 
 
-sc, sc_elig, ind, hist, summary, gu_geo = load_data()
+sc, sc_elig, ind, hist, summary, gu_polys = load_data()
 
 
 def render_html(s: str):
@@ -486,23 +496,20 @@ if mode == "🎯 1. 위험 상권 TOP 5 & 서울 지도":
                 center_lon = float(mdf["lon"].mean())
                 zoom_lv = 12.2 if m_gu != "서울 전체" else 10.6
                 layers_list = []
-                if gu_geo is not None:
-                    geo_disp = (
-                        {"type": "FeatureCollection", "features": [f for f in gu_geo["features"] if f["properties"].get("name") == m_gu]}
-                        if m_gu != "서울 전체"
-                        else gu_geo
-                    )
+                if gu_polys:
+                    poly_disp = [p for p in gu_polys if p["gu_name"] == m_gu] if m_gu != "서울 전체" else gu_polys
                     gu_layer = pdk.Layer(
-                        "GeoJsonLayer",
-                        data=geo_disp,
+                        "PolygonLayer",
+                        data=poly_disp,
+                        get_polygon="polygon",
                         stroked=True,
                         filled=True,
-                        get_fill_color="properties.fill_color",
-                        get_line_color=[46, 90, 68, 135],
-                        line_width_min_pixels=1.3,
+                        get_fill_color="fill_color",
+                        get_line_color=[46, 90, 68, 210],
+                        line_width_min_pixels=2.2,
                         pickable=True,
                         auto_highlight=True,
-                        highlight_color=[46, 90, 68, 82],
+                        highlight_color=[253, 224, 71, 150],
                     )
                     layers_list.append(gu_layer)
 
@@ -523,7 +530,7 @@ if mode == "🎯 1. 위험 상권 TOP 5 & 서울 지도":
                     longitude=center_lon,
                     zoom=zoom_lv,
                     min_zoom=8.8,
-                    max_zoom=16,
+                    max_zoom=13.5,
                     pitch=0,
                 )
                 deck = pdk.Deck(
@@ -539,8 +546,8 @@ if mode == "🎯 1. 위험 상권 TOP 5 & 서울 지도":
                 render_html(
                     """
                     <div style="font-size:12.2px;color:#4A6357;background:#F5F8F6;border:1px solid #DCE7E1;border-radius:8px;padding:9px 12px;margin-top:8px;line-height:1.5;">
-                      <strong>💡 AI 등급 &amp; 자치구 경계 안내:</strong>
-                      25개 자치구 배경색은 구별 평균 위험도를 연하게 표시하며, <strong>마우스를 올린 구역이 강조</strong>됩니다.
+                      <strong>💡 자치구 경계 &amp; AI 등급 안내:</strong>
+                      25개 자치구 경계 위에 <strong>마우스를 올리면 해당 구가 연노랑으로 강조</strong>됩니다.
                       원(점)은 AI가 31개 지표로 계산한 <strong>3~6개월 뒤 위험 단계</strong>입니다.
                     </div>
                     """
@@ -634,44 +641,71 @@ if mode == "🎯 1. 위험 상권 TOP 5 & 서울 지도":
     b2, b3 = st.columns([1, 1])
 
     with b2:
-        with st.container(border=True, height=345):
-            n_ind_tot = len(ind)
-            n_ind_risk = int((ind["위험등급"] == "위험").sum())
-            st.markdown(
-                f'<div class="sec-head">🍩 업종별 위험 등급 분포 <span class="sec-tag">상권×업종 {n_ind_tot:,}건</span></div>',
-                unsafe_allow_html=True,
-            )
-            dist_t = ind["위험등급"].value_counts().reindex(["안정", "주의", "경계", "위험"], fill_value=0).reset_index()
-            dist_t.columns = ["등급", "건수"]
-            dist_t["비중"] = dist_t["건수"] / max(dist_t["건수"].sum(), 1) * 100
-            arc_d = (
-                alt.Chart(dist_t)
-                .mark_arc(innerRadius=44, outerRadius=74, cornerRadius=3)
-                .encode(
-                    theta=alt.Theta("건수:Q", stack=True),
-                    color=alt.Color(
-                        "등급:N",
-                        scale=alt.Scale(domain=["안정", "주의", "경계", "위험"], range=["#10B981", "#F59E0B", "#F97316", "#DC2626"]),
-                        legend=alt.Legend(orient="bottom", title=None, columns=4, padding=10, labelFontSize=12.5),
-                    ),
-                    order=alt.Order("등급:N", sort="ascending"),
-                    tooltip=["등급", alt.Tooltip("건수:Q", format=","), alt.Tooltip("비중:Q", format=".1f", title="비중(%)")],
+        with st.container(border=True, height=365):
+            ind_agg = (
+                ind.groupby("서비스_업종_코드_명", as_index=False)
+                .agg(
+                    상권수=("상권_코드", "count"),
+                    평균위험=("위험확률_%", "mean"),
+                    위험상권수=("위험등급", lambda s: int((s == "위험").sum())),
                 )
             )
-            center_txt = (
-                alt.Chart(pd.DataFrame({"t": [f"위험 {n_ind_risk:,}건"]}))
-                .mark_text(fontSize=12.5, fontWeight="bold", color="#DC2626")
-                .encode(text="t:N")
+            ind_avg_all = float(ind["위험확률_%"].mean())
+            ind_top = ind_agg[ind_agg["상권수"] >= 30].sort_values("평균위험", ascending=False).head(7).copy()
+            ind_top["전체평균"] = ind_avg_all
+            ind_top["라벨"] = ind_top.apply(lambda r: f"{r['평균위험']:.1f}점 (위험 {int(r['위험상권수'])}곳)", axis=1)
+            ix_min = max(0.0, round(min(ind_avg_all, float(ind_top["평균위험"].min())) - 2.0, 1))
+            ix_max = round(float(ind_top["평균위험"].max()) + 6.5, 1)
+
+            st.markdown(
+                f'<div class="sec-head">🔥 지금 서울에서 가장 위험한 업종 TOP 7 <span class="sec-tag">30개↑ 상권 보유 업종</span></div>',
+                unsafe_allow_html=True,
             )
-            donut = (
-                alt.layer(arc_d, center_txt)
-                .properties(height=240, padding={"top": 12, "bottom": 6, "left": 6, "right": 6})
-                .configure_view(strokeWidth=0)
+            iy_enc = alt.Y(
+                "서비스_업종_코드_명:N",
+                sort=ind_top["서비스_업종_코드_명"].tolist(),
+                title=None,
+                axis=alt.Axis(labelFontSize=13, labelFontWeight="bold", labelColor="#1B3328", labelPadding=6),
             )
-            st.altair_chart(donut, width="stretch")
+            ix_scale = alt.Scale(domain=[ix_min, ix_max], zero=False)
+            i_avg_rule = (
+                alt.Chart(pd.DataFrame({"avg": [ind_avg_all]}))
+                .mark_rule(color="#2E5A44", strokeDash=[5, 4], strokeWidth=1.8)
+                .encode(x=alt.X("avg:Q", scale=ix_scale))
+            )
+            i_stems = (
+                alt.Chart(ind_top)
+                .mark_rule(strokeWidth=3.8, color="#E2B8A6", opacity=0.85)
+                .encode(
+                    y=iy_enc,
+                    x=alt.X("전체평균:Q", scale=ix_scale, title="업종 평균 위험 지수 (점)"),
+                    x2="평균위험:Q",
+                )
+            )
+            i_dots = (
+                alt.Chart(ind_top)
+                .mark_circle(size=240, opacity=1.0, stroke="#FFFFFF", strokeWidth=1.8)
+                .encode(
+                    y=iy_enc,
+                    x=alt.X("평균위험:Q", scale=ix_scale),
+                    color=alt.Color("평균위험:Q", scale=alt.Scale(scheme="orangered"), legend=None),
+                    tooltip=[
+                        alt.Tooltip("서비스_업종_코드_명:N", title="업종"),
+                        alt.Tooltip("평균위험:Q", format=".1f", title="평균 위험 지수(점)"),
+                        alt.Tooltip("위험상권수:Q", title="위험 등급 상권 수"),
+                        alt.Tooltip("상권수:Q", title="분석 상권 수"),
+                    ],
+                )
+            )
+            i_lbls = (
+                alt.Chart(ind_top)
+                .mark_text(align="left", dx=10, fontSize=12.2, fontWeight="bold", color="#1B3328")
+                .encode(y=iy_enc, x=alt.X("평균위험:Q", scale=ix_scale), text="라벨:N")
+            )
+            st.altair_chart((i_avg_rule + i_stems + i_dots + i_lbls).properties(height=275), width="stretch")
 
     with b3:
-        with st.container(border=True, height=345):
+        with st.container(border=True, height=365):
             st.markdown(
                 '<div class="sec-head">🔍 AI 핵심 경고등 4가지 <span class="sec-tag">AI 판단 근거 (SHAP)</span></div>',
                 unsafe_allow_html=True,
