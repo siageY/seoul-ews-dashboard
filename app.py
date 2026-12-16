@@ -606,8 +606,22 @@ if mode == "🎯 1. 위험 상권 TOP 5 & 서울 지도":
                     initial_view_state=view,
                     map_style="https://basemaps.cartocdn.com/gl/positron-gl-style/style.json",
                     tooltip={
-                        "html": "<b>{tip_title}</b> ({tip_sub})<br/>{tip_line1}<br/>{tip_line2}",
-                        "style": {"backgroundColor": "#1B3328", "color": "white", "fontSize": "12.5px", "borderRadius": "8px", "padding": "8px 10px"},
+                        "html": (
+                            "<div style='font-size:18.5px;font-weight:900;color:#1B3328;margin-bottom:3px;letter-spacing:-0.3px;'>{tip_title}</div>"
+                            "<div style='font-size:12.5px;font-weight:700;color:#2E5A44;margin-bottom:8px;padding-bottom:7px;border-bottom:1px solid #E3ECE7;'>{tip_sub}</div>"
+                            "<div style='font-size:13.8px;font-weight:700;color:#1E293B;margin-bottom:4px;'>{tip_line1}</div>"
+                            "<div style='font-size:12.5px;color:#536B60;line-height:1.45;'>{tip_line2}</div>"
+                        ),
+                        "style": {
+                            "backgroundColor": "#FFFFFF",
+                            "color": "#1B3328",
+                            "border": "1.5px solid #2E5A44",
+                            "borderRadius": "12px",
+                            "padding": "14px 18px",
+                            "minWidth": "250px",
+                            "boxShadow": "0 10px 26px rgba(27, 51, 40, 0.22)",
+                            "fontFamily": "Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif",
+                        },
                     },
                 )
                 st.pydeck_chart(
