@@ -115,8 +115,9 @@ st.markdown(
     .kpi-v { font-size: 28px; font-weight: 900; color: #1B3328; line-height: 1.15; margin: 4px 0; }
     .kpi-s { font-size: 12.6px; color: #536B60; }
     .sec-head {
-        font-size: 17.5px; font-weight: 900; color: #1B3328;
+        font-size: 16.5px; font-weight: 900; color: #1B3328;
         display: flex; justify-content: space-between; align-items: center;
+        gap: 8px; word-break: keep-all;
         border-bottom: 2px solid #E3ECE7; padding-bottom: 8px; margin-bottom: 11px;
         letter-spacing: -0.3px;
     }
@@ -520,7 +521,7 @@ if mode == "🎯 1. 위험 상권 TOP 5 & 서울 지도":
             n_ind_tot = len(ind)
             n_ind_risk = int((ind["위험등급"] == "위험").sum())
             st.markdown(
-                f'<div class="sec-head">🍩 전체 업종별 위험 등급 분포 <span class="sec-tag">상권×업종 {n_ind_tot:,}건</span></div>',
+                f'<div class="sec-head">🍩 업종별 위험 등급 분포 <span class="sec-tag">상권×업종 {n_ind_tot:,}건</span></div>',
                 unsafe_allow_html=True,
             )
             dist_t = ind["위험등급"].value_counts().reindex(["안정", "주의", "경계", "위험"], fill_value=0).reset_index()
@@ -555,7 +556,7 @@ if mode == "🎯 1. 위험 상권 TOP 5 & 서울 지도":
     with b3:
         with st.container(border=True, height=350):
             st.markdown(
-                '<div class="sec-head">🔍 AI가 가장 먼저 보는 경고등 4가지 <span class="sec-tag">AI 판단 근거 (SHAP)</span></div>',
+                '<div class="sec-head">🔍 AI 핵심 경고등 4가지 <span class="sec-tag">AI 판단 근거 (SHAP)</span></div>',
                 unsafe_allow_html=True,
             )
             render_html(
