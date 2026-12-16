@@ -56,12 +56,12 @@ st.markdown(
         border-top: 1px solid #EAF0EC;
     }
     .nav-title { font-size: 28px; font-weight: 900; color: #1B3328; letter-spacing: -0.5px; margin: 0; line-height: 1.2; }
-    .nav-sub { font-size: 14.8px; color: #4A6357; margin: 0; line-height: 1.45; }
-    .nav-meta { font-size: 12.8px; font-weight: 700; color: #6B8276; white-space: nowrap; flex-shrink: 0; }
+    .nav-sub { font-size: 16.5px; font-weight: 600; color: #2B4538; margin: 0; line-height: 1.45; }
+    .nav-meta { font-size: 12.2px; font-weight: 700; color: #6B8276; white-space: nowrap; flex-shrink: 0; }
     .nav-pill {
         background: #EAF2EE; color: #2E5A44; font-weight: 800;
         border: 1px solid #C2D8CC;
-        font-size: 13.5px; padding: 7px 16px; border-radius: 999px;
+        font-size: 12.5px; padding: 6px 14px; border-radius: 999px;
         white-space: nowrap;
         flex-shrink: 0;
     }
@@ -249,7 +249,7 @@ render_html(
         <div class="nav-pill">✓ AI 검증 완료 · 실제 쇠퇴율 28.5배 (매출 버팀 31.4배)</div>
       </div>
       <div class="nav-row-bot">
-        <div class="nav-sub">겉으로 매출이 버티는 동네도 <strong>'3분기째 쌓이는 폐업 · 손님 발길 감소'</strong>를 보면 3~6개월 먼저 알 수 있습니다</div>
+        <div class="nav-sub">겉으로 매출이 버티는 동네도 <strong>'3분기째 쌓이는 폐업 · 손님 발길 감소'</strong>를 보면, <strong>곧 무너질 위험</strong>을 3~6개월 먼저 알 수 있습니다</div>
         <div class="nav-meta">2025년 4분기 기준 · 2026년 상반기 예측</div>
       </div>
     </div>
