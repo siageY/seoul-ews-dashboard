@@ -159,7 +159,7 @@ st.markdown(
 
 
 @st.cache_data(show_spinner=False)
-def load_data(cache_v: str = "v2.4"):
+def load_data(cache_v: str = "v2.5"):
     sc = pd.read_parquet(PROC_DIR / "ews_2025q4_scorecard.parquet")
     coords = pd.read_parquet(PROC_DIR / "ews_dashboard_coords.parquet")
     sc = sc.merge(coords, on="상권_코드", how="left")
@@ -223,10 +223,10 @@ def load_data(cache_v: str = "v2.4"):
                 cnt_r = int(gu_stats.loc[gname, "위험상권수"])
                 cnt_tot = int(gu_stats.loc[gname, "상권수"])
                 t = (avg_r - r_min) / max(r_max - r_min, 1e-6)
-                red = int(round(46 + t * (220 - 46)))
-                grn = int(round(145 + t * (72 - 145)))
-                blu = int(round(108 + t * (62 - 108)))
-                alpha = int(round(42 + t * 38))
+                red = int(round(60 + t * (220 - 60)))
+                grn = int(round(150 + t * (85 - 150)))
+                blu = int(round(115 + t * (75 - 115)))
+                alpha = int(round(22 + t * 22))
                 fill_c = [red, grn, blu, alpha]
                 tip_sub = f"서울 자치구 · 주요 상권 {cnt_tot}곳"
                 tip_l1 = f"자치구 평균 위험 지수: <b>{avg_r:.1f}점</b> (위험 상권 {cnt_r}곳)"
@@ -452,18 +452,38 @@ if mode == "🎯 1. 위험 상권 TOP 5 & 서울 지도":
                 """
             )
 
-    # ── ROW 2: Left (3/5) = Interactive Seoul Risk Map (Gyeonggi Zoom Limit + 25-Gu Hover Layer) | Right (2/5) = Horizontal Lollipop TOP 7 ──
+    # ── ROW 2: Left (3/5) = Interactive Click-to-Zoom Seoul Map | Right (2/5) = Fixed Gu TOP 7 (Top) + Selected Gu Dong TOP 7 (Bottom) ──
+    gu_list = ["서울 전체"] + sorted(sc_elig["자치구_명"].dropna().unique().tolist())
+    if "map_gu" not in st.session_state:
+        st.session_state["map_gu"] = "서울 전체"
+
+    # Sync map click selection -> 자치구 filter BEFORE rendering selectbox
+    map_sel = st.session_state.get("seoul_map")
+    if map_sel and hasattr(map_sel, "selection") and map_sel.selection:
+        objs = map_sel.selection.get("objects", {})
+        clicked_gu = None
+        for lid in ("gu-layer", "pts-layer"):
+            items = objs.get(lid) or []
+            if items and isinstance(items[0], dict) and items[0].get("gu_name"):
+                clicked_gu = items[0]["gu_name"]
+                break
+        if clicked_gu and clicked_gu != st.session_state.get("_last_map_click_gu"):
+            st.session_state["_last_map_click_gu"] = clicked_gu
+            if clicked_gu in gu_list:
+                st.session_state["map_gu"] = clicked_gu
+
     r2_l, r2_r = st.columns([3, 2])
 
     with r2_l:
-        with st.container(border=True, height=565):
+        with st.container(border=True, height=624):
             st.markdown(
-                f'<div class="sec-head">🗺️ 서울 주요 상권 {len(sc_elig):,}개 위험 지도 <span class="sec-tag">25개 자치구 경계 · 커서 강조</span></div>',
+                f'<div class="sec-head">🗺️ 서울 주요 상권 {len(sc_elig):,}개 위험 지도 <span class="sec-tag">자치구 클릭 시 줌인 · 동별 비교</span></div>',
                 unsafe_allow_html=True,
             )
-            mf1, mf2, mf3 = st.columns([1.1, 1.1, 1.4])
-            gu_list = ["서울 전체"] + sorted(sc_elig["자치구_명"].dropna().unique().tolist())
-            m_gu = mf1.selectbox("자치구", gu_list, index=0, key="map_gu")
+            mf1, mf2, mf3 = st.columns([0.92, 0.85, 2.03])
+            m_gu = mf1.selectbox("자치구", gu_list, key="map_gu")
+            if m_gu == "서울 전체":
+                st.session_state["_last_map_click_gu"] = None
             m_type = mf2.selectbox("상권 유형", ["전체", "골목상권", "발달상권", "전통시장"], index=0, key="map_type")
             m_tiers = mf3.multiselect("등급 표시", ["안정", "주의", "경계", "위험"], default=["안정", "주의", "경계", "위험"], key="map_tiers")
 
@@ -484,6 +504,7 @@ if mode == "🎯 1. 위험 상권 TOP 5 & 서울 지도":
             rad_map = {"안정": 115, "주의": 145, "경계": 185, "위험": 265}
             mdf["color"] = [color_map.get(str(x), [100, 116, 139, 160]) for x in mdf["지도_위험등급"]]
             mdf["radius"] = [rad_map.get(str(x), 120) for x in mdf["지도_위험등급"]]
+            mdf["gu_name"] = mdf["자치구_명"].astype(str)
             mdf["tip_title"] = mdf["상권_코드_명"].astype(str)
             mdf["tip_sub"] = mdf["자치구_명"].astype(str) + " · " + mdf["상권_구분_코드_명"].astype(str)
             mdf["tip_line1"] = (
@@ -497,38 +518,45 @@ if mode == "🎯 1. 위험 상권 TOP 5 & 서울 지도":
             )
 
             if len(mdf) > 0:
-                center_lat = float(mdf["lat"].mean())
-                center_lon = float(mdf["lon"].mean())
-                zoom_lv = 12.2 if m_gu != "서울 전체" else 10.6
+                if m_gu == "서울 전체":
+                    center_lat, center_lon, zoom_lv = 37.564, 126.985, 9.8
+                else:
+                    center_lat = float(mdf["lat"].mean())
+                    center_lon = float(mdf["lon"].mean())
+                    zoom_lv = 12.1
+
                 layers_list = []
                 if len(gu_poly_df) > 0:
                     poly_disp = gu_poly_df[gu_poly_df["gu_name"] == m_gu].copy() if m_gu != "서울 전체" else gu_poly_df.copy()
                     gu_layer = pdk.Layer(
                         "PolygonLayer",
+                        id="gu-layer",
                         data=poly_disp,
                         get_polygon="polygon",
                         stroked=True,
                         filled=True,
                         extruded=False,
                         get_fill_color="fill_color",
-                        get_line_color=[46, 90, 68, 220],
-                        get_line_width=120,
-                        line_width_min_pixels=2.2,
+                        get_line_color=[95, 118, 106, 95],
+                        get_line_width=15,
+                        line_width_min_pixels=0.5,
+                        line_width_max_pixels=1.0,
                         pickable=True,
                         auto_highlight=True,
-                        highlight_color=[253, 224, 71, 165],
+                        highlight_color=[253, 224, 71, 145],
                     )
                     layers_list.append(gu_layer)
 
                 pts_layer = pdk.Layer(
                     "ScatterplotLayer",
-                    data=mdf[["tip_title", "tip_sub", "tip_line1", "tip_line2", "lat", "lon", "color", "radius"]],
+                    id="pts-layer",
+                    data=mdf[["gu_name", "tip_title", "tip_sub", "tip_line1", "tip_line2", "lat", "lon", "color", "radius"]],
                     get_position="[lon, lat]",
                     get_fill_color="color",
                     get_radius="radius",
                     pickable=True,
                     radius_min_pixels=5 if m_gu != "서울 전체" else 4,
-                    radius_max_pixels=20 if m_gu != "서울 전체" else 18,
+                    radius_max_pixels=20 if m_gu != "서울 전체" else 17,
                 )
                 layers_list.append(pts_layer)
 
@@ -539,6 +567,7 @@ if mode == "🎯 1. 위험 상권 TOP 5 & 서울 지도":
                     min_zoom=8.8,
                     max_zoom=13.5,
                     pitch=0,
+                    transition_duration=700,
                 )
                 deck = pdk.Deck(
                     layers=layers_list,
@@ -549,12 +578,18 @@ if mode == "🎯 1. 위험 상권 TOP 5 & 서울 지도":
                         "style": {"backgroundColor": "#1B3328", "color": "white", "fontSize": "12.5px", "borderRadius": "8px", "padding": "8px 10px"},
                     },
                 )
-                st.pydeck_chart(deck, height=335)
+                st.pydeck_chart(
+                    deck,
+                    height=395,
+                    selection_mode="single-object",
+                    on_select="rerun",
+                    key="seoul_map",
+                )
                 render_html(
                     """
                     <div style="font-size:12.2px;color:#4A6357;background:#F5F8F6;border:1px solid #DCE7E1;border-radius:8px;padding:9px 12px;margin-top:8px;line-height:1.5;">
-                      <strong>💡 자치구 경계 &amp; AI 등급 안내:</strong>
-                      25개 자치구 경계 위에 <strong>마우스를 올리면 해당 구가 연노랑으로 강조</strong>됩니다.
+                      <strong>💡 지도 사용 팁:</strong>
+                      원하는 <strong>자치구를 클릭</strong>하면 해당 구로 부드럽게 확대되며, 오른쪽 아래에 <strong>행정동별 위험 TOP 7</strong>이 표시됩니다.
                       원(점)은 AI가 31개 지표로 계산한 <strong>3~6개월 뒤 위험 단계</strong>입니다.
                     </div>
                     """
@@ -562,28 +597,108 @@ if mode == "🎯 1. 위험 상권 TOP 5 & 서울 지도":
             else:
                 st.info("표시할 상권이 없습니다.")
 
+    def build_lollipop(df_rank: pd.DataFrame, ref_avg: float, x_title: str, entity_label: str, height: int = 212) -> alt.Chart:
+        top_n = df_rank.head(7).copy()
+        top_n["기준평균"] = ref_avg
+        top_n["평균대비"] = top_n["평균위험"] - ref_avg
+        top_n["점수라벨"] = top_n["평균위험"].map(lambda v: f"{v:.1f}점")
+
+        min_val = min(ref_avg, float(top_n["평균위험"].min()))
+        max_val = max(ref_avg, float(top_n["평균위험"].max()))
+        span = max(max_val - min_val, 3.0)
+        x_min = max(0.0, round(min_val - span * 0.14, 1))
+        x_max = round(max_val + span * 0.25, 1)
+        step = 1 if span <= 7 else (2 if span <= 16 else 5)
+        t_start = int(np.ceil(x_min / step) * step)
+        t_end = int(np.floor((max_val + span * 0.08) / step) * step)
+        x_ticks = list(range(t_start, t_end + 1, step))
+
+        y_enc = alt.Y(
+            "지역명:N",
+            sort=top_n["지역명"].tolist(),
+            title=None,
+            axis=alt.Axis(labelFontSize=13, labelFontWeight="bold", labelColor="#1B3328", labelPadding=6),
+        )
+        x_scale = alt.Scale(domain=[x_min, x_max], zero=False, nice=False)
+        x_axis = alt.Axis(values=x_ticks, format="d", title=x_title, titleFontSize=11.5, titlePadding=6)
+        stems = (
+            alt.Chart(top_n)
+            .mark_rule(strokeWidth=3.5, color="#E2B8A6", opacity=0.85)
+            .encode(y=y_enc, x=alt.X("기준평균:Q", scale=x_scale, axis=x_axis), x2="평균위험:Q")
+        )
+        avg_rule = (
+            alt.Chart(pd.DataFrame({"avg": [ref_avg]}))
+            .mark_rule(color="#2E5A44", strokeDash=[5, 4], strokeWidth=1.8)
+            .encode(x=alt.X("avg:Q", scale=x_scale))
+        )
+        dots = (
+            alt.Chart(top_n)
+            .mark_circle(size=220, opacity=1.0, stroke="#FFFFFF", strokeWidth=1.8)
+            .encode(
+                y=y_enc,
+                x=alt.X("평균위험:Q", scale=x_scale),
+                color=alt.Color("평균위험:Q", scale=alt.Scale(scheme="orangered"), legend=None),
+                tooltip=[
+                    alt.Tooltip("지역명:N", title=entity_label),
+                    alt.Tooltip("평균위험:Q", format=".1f", title="평균 위험 지수(점)"),
+                    alt.Tooltip("평균대비:Q", format="+.1f", title="기준 평균 대비(점)"),
+                    alt.Tooltip("상권수:Q", title="주요 상권 수"),
+                    alt.Tooltip("위험상권수:Q", title="위험 등급 상권 수"),
+                    alt.Tooltip("초과매출:Q", format="+.1f", title="업종 평균 대비 매출(%p)"),
+                ],
+            )
+        )
+        labels = (
+            alt.Chart(top_n)
+            .mark_text(align="left", dx=10, fontSize=12.8, fontWeight="bold", color="#1B3328")
+            .encode(y=y_enc, x=alt.X("평균위험:Q", scale=x_scale), text="점수라벨:N")
+        )
+        return (
+            (avg_rule + stems + dots + labels)
+            .properties(height=height, padding={"left": 8, "right": 14, "top": 6, "bottom": 4})
+            .configure_view(strokeWidth=0)
+        )
+
     with r2_r:
-        with st.container(border=True, height=565):
-            if m_gu == "서울 전체":
-                rank_df = (
-                    sc_elig.groupby("자치구_명", as_index=False)
-                    .agg(
-                        평균위험=("종합위험확률_%", "mean"),
-                        위험상권수=("지도_위험등급", lambda s: int((s == "위험").sum())),
-                        상권수=("상권_코드", "count"),
-                        초과매출=("가중_초과점포당매출_yoy", "mean"),
-                    )
-                    .rename(columns={"자치구_명": "지역명"})
-                    .sort_values("평균위험", ascending=False)
+        # Top Card (ALWAYS FIXED): Seoul 25-Gu TOP 7
+        with st.container(border=True, height=304):
+            gu_rank = (
+                sc_elig.groupby("자치구_명", as_index=False)
+                .agg(
+                    평균위험=("종합위험확률_%", "mean"),
+                    위험상권수=("지도_위험등급", lambda s: int((s == "위험").sum())),
+                    상권수=("상권_코드", "count"),
+                    초과매출=("가중_초과점포당매출_yoy", "mean"),
                 )
-                ref_avg = float(sc_elig["종합위험확률_%"].mean())
-                chart_title = "📍 자치구별 평균 위험 지수 TOP 7"
-                tag_txt = f"서울 평균 {ref_avg:.1f}점 대비"
-                x_title = "자치구 평균 위험 지수 (점)"
-                foot_txt = f"※ <strong>서울 전체 평균({ref_avg:.1f}점)</strong> 대비 상위 7개 구를 비교합니다. 왼쪽 지도에서 <strong>자치구를 선택하면 동별 TOP 7</strong>로 바뀝니다."
+                .rename(columns={"자치구_명": "지역명"})
+                .sort_values("평균위험", ascending=False)
+            )
+            seoul_avg = float(sc_elig["종합위험확률_%"].mean())
+            st.markdown(
+                f'<div class="sec-head" style="font-size:15.5px;margin-bottom:6px;">📍 자치구별 평균 위험 지수 TOP 7 <span class="sec-tag">서울 평균 {seoul_avg:.1f}점 대비</span></div>',
+                unsafe_allow_html=True,
+            )
+            st.altair_chart(build_lollipop(gu_rank, seoul_avg, "자치구 평균 위험 지수 (점)", "자치구", height=218), width="stretch")
+
+        # Bottom Card (DYNAMIC): Selected Gu -> Administrative Dong TOP 7
+        with st.container(border=True, height=304):
+            if m_gu == "서울 전체":
+                st.markdown(
+                    '<div class="sec-head" style="font-size:15.5px;margin-bottom:6px;">🏘️ 선택 자치구 행정동별 TOP 7 <span class="sec-tag">지도 연동</span></div>',
+                    unsafe_allow_html=True,
+                )
+                render_html(
+                    """
+                    <div style="height:212px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:#F5F8F6;border:1.5px dashed #C2D8CC;border-radius:12px;padding:18px;">
+                      <div style="font-size:26px;margin-bottom:8px;">👈</div>
+                      <div style="font-size:15px;font-weight:800;color:#1B3328;margin-bottom:6px;">왼쪽 지도에서 자치구를 클릭해 보세요</div>
+                      <div style="font-size:13px;color:#4A6357;line-height:1.55;">원하는 구를 클릭하거나 드롭다운에서 고르면,<br>그 구 안에서 위험도가 높은 <strong>행정동 TOP 7</strong>이 여기에 표시됩니다.</div>
+                    </div>
+                    """
+                )
             else:
                 gu_sub = sc_elig[sc_elig["자치구_명"] == m_gu]
-                rank_df = (
+                dong_rank = (
                     gu_sub.groupby("행정동_명", as_index=False)
                     .agg(
                         평균위험=("종합위험확률_%", "mean"),
@@ -594,88 +709,12 @@ if mode == "🎯 1. 위험 상권 TOP 5 & 서울 지도":
                     .rename(columns={"행정동_명": "지역명"})
                     .sort_values("평균위험", ascending=False)
                 )
-                ref_avg = float(gu_sub["종합위험확률_%"].mean()) if len(gu_sub) else 30.0
-                chart_title = f"📍 {m_gu} 행정동별 위험 지수 TOP {min(7, len(rank_df))}"
-                tag_txt = f"{m_gu} 평균 {ref_avg:.1f}점 대비"
-                x_title = f"{m_gu} 행정동 평균 위험 지수 (점)"
-                foot_txt = f"※ <strong>{m_gu} 평균({ref_avg:.1f}점)</strong> 대비 상위 {min(7, len(rank_df))}개 행정동의 위험 지수를 비교합니다. (점 위에 커서를 올리면 상권 수가 표시됩니다)"
-
-            top_n = rank_df.head(7).copy()
-            top_n["기준평균"] = ref_avg
-            top_n["평균대비"] = top_n["평균위험"] - ref_avg
-            top_n["점수라벨"] = top_n["평균위험"].map(lambda v: f"{v:.1f}점")
-
-            min_val = min(ref_avg, float(top_n["평균위험"].min()))
-            max_val = max(ref_avg, float(top_n["평균위험"].max()))
-            span = max(max_val - min_val, 3.0)
-            x_min = max(0.0, round(min_val - span * 0.14, 1))
-            x_max = round(max_val + span * 0.24, 1)
-            step = 1 if span <= 7 else (2 if span <= 16 else 5)
-            t_start = int(np.ceil(x_min / step) * step)
-            t_end = int(np.floor((max_val + span * 0.08) / step) * step)
-            x_ticks = list(range(t_start, t_end + 1, step))
-
-            st.markdown(
-                f'<div class="sec-head">{chart_title} <span class="sec-tag">{tag_txt}</span></div>',
-                unsafe_allow_html=True,
-            )
-            y_enc = alt.Y(
-                "지역명:N",
-                sort=top_n["지역명"].tolist(),
-                title=None,
-                axis=alt.Axis(labelFontSize=14.5, labelFontWeight="bold", labelColor="#1B3328", labelPadding=8),
-            )
-            x_scale = alt.Scale(domain=[x_min, x_max], zero=False, nice=False)
-            x_axis = alt.Axis(values=x_ticks, format="d", title=x_title, titlePadding=10)
-            stems = (
-                alt.Chart(top_n)
-                .mark_rule(strokeWidth=4, color="#E2B8A6", opacity=0.85)
-                .encode(
-                    y=y_enc,
-                    x=alt.X("기준평균:Q", scale=x_scale, axis=x_axis),
-                    x2="평균위험:Q",
+                gu_avg = float(gu_sub["종합위험확률_%"].mean()) if len(gu_sub) else 30.0
+                st.markdown(
+                    f'<div class="sec-head" style="font-size:15.5px;margin-bottom:6px;">🏘️ {m_gu} 행정동별 위험 지수 TOP {min(7, len(dong_rank))} <span class="sec-tag">{m_gu} 평균 {gu_avg:.1f}점 대비</span></div>',
+                    unsafe_allow_html=True,
                 )
-            )
-            avg_rule = (
-                alt.Chart(pd.DataFrame({"avg": [ref_avg]}))
-                .mark_rule(color="#2E5A44", strokeDash=[5, 4], strokeWidth=2)
-                .encode(x=alt.X("avg:Q", scale=x_scale))
-            )
-            dots = (
-                alt.Chart(top_n)
-                .mark_circle(size=320, opacity=1.0, stroke="#FFFFFF", strokeWidth=2)
-                .encode(
-                    y=y_enc,
-                    x=alt.X("평균위험:Q", scale=x_scale),
-                    color=alt.Color("평균위험:Q", scale=alt.Scale(scheme="orangered"), legend=None),
-                    tooltip=[
-                        alt.Tooltip("지역명:N", title="자치구" if m_gu == "서울 전체" else "행정동"),
-                        alt.Tooltip("평균위험:Q", format=".1f", title="평균 위험 지수(점)"),
-                        alt.Tooltip("평균대비:Q", format="+.1f", title="기준 평균 대비(점)"),
-                        alt.Tooltip("상권수:Q", title="주요 상권 수"),
-                        alt.Tooltip("위험상권수:Q", title="위험 등급 상권 수"),
-                        alt.Tooltip("초과매출:Q", format="+.1f", title="업종 평균 대비 매출(%p)"),
-                    ],
-                )
-            )
-            labels = (
-                alt.Chart(top_n)
-                .mark_text(align="left", dx=12, fontSize=14, fontWeight="bold", color="#1B3328")
-                .encode(y=y_enc, x=alt.X("평균위험:Q", scale=x_scale), text="점수라벨:N")
-            )
-            lollipop = (
-                (avg_rule + stems + dots + labels)
-                .properties(height=420, padding={"left": 12, "right": 18, "top": 12, "bottom": 6})
-                .configure_view(strokeWidth=0)
-            )
-            st.altair_chart(lollipop, width="stretch")
-            render_html(
-                f"""
-                <div style="font-size:12.2px;color:#4A6357;background:#F5F8F6;border:1px solid #DCE7E1;border-radius:8px;padding:8px 12px;margin-top:4px;line-height:1.45;">
-                  {foot_txt}
-                </div>
-                """
-            )
+                st.altair_chart(build_lollipop(dong_rank, gu_avg, f"{m_gu} 행정동 평균 위험 지수 (점)", "행정동", height=218), width="stretch")
 
     # ── ROW 3: Remaining 2 Summary Cards Side-by-Side (1/2 + 1/2) ──
     b2, b3 = st.columns([1, 1])
