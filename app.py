@@ -36,22 +36,32 @@ st.markdown(
         color: #1B3328;
         border: 1.5px solid #D4E2DA;
         border-radius: 16px;
-        padding: 24px 28px 22px 28px;
+        padding: 22px 28px 20px 28px;
         margin-bottom: 16px;
         box-shadow: 0 4px 16px rgba(46, 90, 68, 0.06);
+    }
+    .nav-row-top {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        flex-wrap: nowrap;
-        gap: 20px;
+        gap: 16px;
+        margin-bottom: 10px;
     }
-    .nav-left { min-width: 0; flex: 1; }
-    .nav-title { font-size: 28px; font-weight: 900; color: #1B3328; letter-spacing: -0.5px; margin: 0; line-height: 1.3; }
-    .nav-sub { font-size: 14.8px; color: #4A6357; margin: 7px 0 0 0; line-height: 1.48; }
+    .nav-row-bot {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 16px;
+        padding-top: 10px;
+        border-top: 1px solid #EAF0EC;
+    }
+    .nav-title { font-size: 28px; font-weight: 900; color: #1B3328; letter-spacing: -0.5px; margin: 0; line-height: 1.2; }
+    .nav-sub { font-size: 14.8px; color: #4A6357; margin: 0; line-height: 1.45; }
+    .nav-meta { font-size: 12.8px; font-weight: 700; color: #6B8276; white-space: nowrap; flex-shrink: 0; }
     .nav-pill {
         background: #EAF2EE; color: #2E5A44; font-weight: 800;
         border: 1px solid #C2D8CC;
-        font-size: 13.5px; padding: 9px 17px; border-radius: 999px;
+        font-size: 13.5px; padding: 7px 16px; border-radius: 999px;
         white-space: nowrap;
         flex-shrink: 0;
     }
@@ -230,15 +240,18 @@ def make_donut_gauge(pct: float, color: str, label: str = "") -> alt.Chart:
     return alt.layer(*layers).properties(width=145, height=145).configure_view(strokeWidth=0)
 
 
-# ── Bright White & Sage Minimal Header ──
+# ── Bright White & Sage Minimal Header (Crisp 2-Row Balanced Layout) ──
 render_html(
     """
     <div class="nav-hero">
-      <div class="nav-left">
+      <div class="nav-row-top">
         <div class="nav-title">서울 상권 위험 신호 대시보드</div>
-        <div class="nav-sub">겉으로 매출이 버티는 동네도 <strong>'3분기째 쌓이는 폐업 · 손님 발길 감소'</strong>를 보면 3~6개월 먼저 알 수 있습니다 (2025년 4분기 기준 · 2026년 상반기 예측)</div>
+        <div class="nav-pill">✓ AI 검증 완료 · 실제 쇠퇴율 28.5배 (매출 버팀 31.4배)</div>
       </div>
-      <div class="nav-pill">✓ AI 검증 완료 · '위험' 실제 쇠퇴율 28.5배 (매출 버팀 구간 31.4배)</div>
+      <div class="nav-row-bot">
+        <div class="nav-sub">겉으로 매출이 버티는 동네도 <strong>'3분기째 쌓이는 폐업 · 손님 발길 감소'</strong>를 보면 3~6개월 먼저 알 수 있습니다</div>
+        <div class="nav-meta">2025년 4분기 기준 · 2026년 상반기 예측</div>
+      </div>
     </div>
     """
 )
