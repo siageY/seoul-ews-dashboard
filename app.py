@@ -521,10 +521,10 @@ if mode == "🎯 1. 위험 상권 TOP 5 & 서울 지도":
                 mdf = mdf[mdf["지도_위험등급"].isin(m_tiers)]
 
             color_map = {
-                "안정": [16, 185, 129, 195],
-                "주의": [245, 158, 11, 210],
-                "경계": [249, 115, 22, 230],
-                "위험": [220, 38, 38, 250],
+                "안정": [16, 185, 129, 235],
+                "주의": [245, 158, 11, 240],
+                "경계": [249, 115, 22, 248],
+                "위험": [220, 38, 38, 255],
             }
             rad_map = {"안정": 115, "주의": 145, "경계": 185, "위험": 265}
             mdf["color"] = [color_map.get(str(x), [100, 116, 139, 160]) for x in mdf["지도_위험등급"]]
@@ -561,7 +561,7 @@ if mode == "🎯 1. 위험 상권 TOP 5 & 서울 지도":
                         for g in poly_disp["gu_name"]
                     ]
                     poly_disp["disp_line"] = [
-                        [202, 138, 4, 210] if g == m_gu else [105, 128, 116, 90]
+                        [202, 138, 4, 225] if g == m_gu else [72, 98, 84, 145]
                         for g in poly_disp["gu_name"]
                     ]
                     gu_layer = pdk.Layer(
@@ -574,12 +574,12 @@ if mode == "🎯 1. 위험 상권 TOP 5 & 서울 지도":
                         extruded=False,
                         get_fill_color="disp_fill",
                         get_line_color="disp_line",
-                        get_line_width=15,
-                        line_width_min_pixels=0.5,
-                        line_width_max_pixels=1.2,
+                        get_line_width=22,
+                        line_width_min_pixels=0.9,
+                        line_width_max_pixels=1.4,
                         pickable=True,
                         auto_highlight=True,
-                        highlight_color=[254, 240, 138, 125],
+                        highlight_color=[254, 240, 138, 135],
                     )
                     layers_list.append(gu_layer)
 
@@ -590,8 +590,12 @@ if mode == "🎯 1. 위험 상권 TOP 5 & 서울 지도":
                     get_position="[lon, lat]",
                     get_fill_color="color",
                     get_radius="radius",
+                    stroked=True,
+                    get_line_color=[255, 255, 255, 235],
+                    get_line_width=18,
+                    line_width_min_pixels=1.2,
                     pickable=True,
-                    radius_min_pixels=4,
+                    radius_min_pixels=4.5,
                     radius_max_pixels=17,
                 )
                 layers_list.append(pts_layer)
@@ -607,7 +611,7 @@ if mode == "🎯 1. 위험 상권 TOP 5 & 서울 지도":
                 deck = pdk.Deck(
                     layers=layers_list,
                     initial_view_state=view,
-                    map_style="https://basemaps.cartocdn.com/gl/positron-gl-style/style.json",
+                    map_style="https://basemaps.cartocdn.com/gl/voyager-gl-style/style.json",
                     tooltip={
                         "html": (
                             "<div style='background:{tip_bg};border:1.8px solid {tip_bd};border-radius:12px;padding:14px 18px;min-width:255px;box-shadow:0 10px 26px rgba(27,51,40,0.22);font-family:Pretendard,Apple SD Gothic Neo,Noto Sans KR,sans-serif;'>"
