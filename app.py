@@ -36,8 +36,8 @@ st.markdown(
         color: #1B3328;
         border: 1.5px solid #D4E2DA;
         border-radius: 16px;
-        padding: 22px 28px 20px 28px;
-        margin-bottom: 16px;
+        padding: 32px 32px 28px 32px;
+        margin-bottom: 18px;
         box-shadow: 0 4px 16px rgba(46, 90, 68, 0.06);
     }
     .nav-row-top {
@@ -45,17 +45,17 @@ st.markdown(
         justify-content: space-between;
         align-items: center;
         gap: 16px;
-        margin-bottom: 10px;
+        margin-bottom: 14px;
     }
     .nav-row-bot {
         display: flex;
         justify-content: space-between;
         align-items: baseline;
         gap: 16px;
-        padding-top: 10px;
+        padding-top: 14px;
         border-top: 1px solid #EAF0EC;
     }
-    .nav-title { font-size: 28px; font-weight: 900; color: #1B3328; letter-spacing: -0.5px; margin: 0; line-height: 1.2; }
+    .nav-title { font-size: 34px; font-weight: 900; color: #1B3328; letter-spacing: -0.6px; margin: 0; line-height: 1.2; }
     .nav-sub { font-size: 16.5px; font-weight: 600; color: #2B4538; margin: 0; line-height: 1.45; }
     .nav-meta { font-size: 12.2px; font-weight: 700; color: #6B8276; white-space: nowrap; flex-shrink: 0; }
     .nav-pill {
