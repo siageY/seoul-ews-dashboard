@@ -35,7 +35,6 @@ st.markdown(
         background: #FFFFFF;
         color: #1B3328;
         border: 1.5px solid #D4E2DA;
-        border-left: 7px solid #2E5A44;
         border-radius: 16px;
         padding: 24px 28px 22px 28px;
         margin-bottom: 16px;
@@ -43,16 +42,18 @@ st.markdown(
         display: flex;
         justify-content: space-between;
         align-items: center;
-        flex-wrap: wrap;
-        gap: 14px;
+        flex-wrap: nowrap;
+        gap: 20px;
     }
+    .nav-left { min-width: 0; flex: 1; }
     .nav-title { font-size: 28px; font-weight: 900; color: #1B3328; letter-spacing: -0.5px; margin: 0; line-height: 1.3; }
-    .nav-sub { font-size: 15px; color: #4A6357; margin: 7px 0 0 0; line-height: 1.48; }
+    .nav-sub { font-size: 14.8px; color: #4A6357; margin: 7px 0 0 0; line-height: 1.48; }
     .nav-pill {
         background: #EAF2EE; color: #2E5A44; font-weight: 800;
         border: 1px solid #C2D8CC;
-        font-size: 13.5px; padding: 8px 16px; border-radius: 999px;
+        font-size: 13.5px; padding: 9px 17px; border-radius: 999px;
         white-space: nowrap;
+        flex-shrink: 0;
     }
     /* Crisp White & Deep Sage Buttons (100% Reliable across Streamlit versions) */
     div[data-testid="stButton"] > button[kind="primary"],
@@ -233,8 +234,8 @@ def make_donut_gauge(pct: float, color: str, label: str = "") -> alt.Chart:
 render_html(
     """
     <div class="nav-hero">
-      <div>
-        <div class="nav-title">🌿 서울 상권 위험 신호 대시보드</div>
+      <div class="nav-left">
+        <div class="nav-title">서울 상권 위험 신호 대시보드</div>
         <div class="nav-sub">겉으로 매출이 버티는 동네도 <strong>'3분기째 쌓이는 폐업 · 손님 발길 감소'</strong>를 보면 3~6개월 먼저 알 수 있습니다 (2025년 4분기 기준 · 2026년 상반기 예측)</div>
       </div>
       <div class="nav-pill">✓ AI 검증 완료 · '위험' 실제 쇠퇴율 28.5배 (매출 버팀 구간 31.4배)</div>
@@ -740,10 +741,12 @@ else:
     # STEP 1: 결론부터 한눈에! ("이 AI를 진짜 믿어도 될까?")
     render_html(
         """
-        <div style="background:#FFFFFF;border:1.5px solid #D4E2DA;border-left:6px solid #2E5A44;border-radius:14px;padding:18px 22px;margin-bottom:16px;box-shadow:0 2px 10px rgba(46,90,68,0.05);">
-          <div style="display:inline-block;background:#2E5A44;color:#FFFFFF;font-size:13.5px;font-weight:800;padding:4px 14px;border-radius:999px;margin-bottom:8px;">
+        <div style="margin:2px 0 10px 0;">
+          <span style="display:inline-block;background:#2E5A44;color:#FFFFFF;font-size:15.5px;font-weight:800;padding:6px 18px;border-radius:999px;">
             STEP 1 · 결론 먼저 보기 (이 AI 점수, 진짜 믿어도 될까?)
-          </div>
+          </span>
+        </div>
+        <div style="background:#FFFFFF;border:1.5px solid #D4E2DA;border-radius:14px;padding:18px 22px;margin-bottom:16px;box-shadow:0 2px 10px rgba(46,90,68,0.05);">
           <div style="font-size:22px;font-weight:900;color:#1B3328;margin-bottom:6px;line-height:1.35;">
             네. 2025년 실제 결과로 채점해 보니, '위험' 등급은 '안정'보다 실제로 <span style="color:#DC2626">28.5배</span> 더 많이 무너졌습니다.
           </div>
@@ -759,7 +762,7 @@ else:
     render_html(
         """
         <div style="margin:6px 0 10px 0;">
-          <span style="display:inline-block;background:#2E5A44;color:#FFFFFF;font-size:13.5px;font-weight:800;padding:4px 14px;border-radius:999px;">
+          <span style="display:inline-block;background:#2E5A44;color:#FFFFFF;font-size:15.5px;font-weight:800;padding:6px 18px;border-radius:999px;">
             STEP 2 · 실제 성적표 (어떻게 시험했고, 왜 더 정확해졌나?)
           </span>
         </div>
@@ -836,8 +839,8 @@ else:
     # STEP 3: 그래서 어떻게 행동해야 하나? (눈에 확 띄는 3색 액션 카드!)
     render_html(
         """
-        <div style="margin:8px 0 10px 0;">
-          <span style="display:inline-block;background:#2E5A44;color:#FFFFFF;font-size:13.5px;font-weight:800;padding:4px 14px;border-radius:999px;">
+        <div style="margin:10px 0 10px 0;">
+          <span style="display:inline-block;background:#2E5A44;color:#FFFFFF;font-size:15.5px;font-weight:800;padding:6px 18px;border-radius:999px;">
             STEP 3 · 그래서 지금 당장 어떻게 활용하면 좋을까?
           </span>
         </div>
@@ -893,8 +896,8 @@ else:
     # STEP 4: 정직한 한계 ("이 분석이 말할 수 없는 것은?")
     render_html(
         """
-        <div style="margin:10px 0 8px 0;">
-          <span style="display:inline-block;background:#2E5A44;color:#FFFFFF;font-size:13.5px;font-weight:800;padding:4px 14px;border-radius:999px;">
+        <div style="margin:10px 0 10px 0;">
+          <span style="display:inline-block;background:#2E5A44;color:#FFFFFF;font-size:15.5px;font-weight:800;padding:6px 18px;border-radius:999px;">
             STEP 4 · 꼭 함께 알아둘 한계 (데이터만으로 알 수 없는 것들)
           </span>
         </div>
