@@ -155,14 +155,14 @@ st.markdown(
     .cmp-tbl { width: 100%; border-collapse: collapse; font-size: 16px; }
     .cmp-tbl th {
         text-align: left; font-size: 14.5px; color: #4A6357; font-weight: 800;
-        border-bottom: 2px solid #DCE7E1; padding: 12px 10px;
+        border-bottom: 2px solid #DCE7E1; padding: 10px 10px;
     }
-    .cmp-tbl td { padding: 17px 10px; border-bottom: 1px solid #EEF3F0; vertical-align: middle; }
+    .cmp-tbl td { padding: 13px 10px; border-bottom: 1px solid #EEF3F0; vertical-align: middle; }
     .bar-bg {
         width: 100%; height: 9px; background: #E3ECE7; border-radius: 999px; overflow: hidden; margin-top: 6px;
     }
     .bar-fill-red { height: 100%; background: #DC2626; border-radius: 999px; }
-    .bar-fill-green { height: 100%; background: #2E5A44; border-radius: 999px; }
+    .bar-fill-green { height: 100%; background: #059669; border-radius: 999px; }
     .pill {
         display: inline-block; padding: 3px 10px; border-radius: 999px;
         font-weight: 800; font-size: 13px;
@@ -170,7 +170,7 @@ st.markdown(
     .p-위험 { background: #FEE2E2; color: #991B1B; }
     .p-경계 { background: #FFEDD5; color: #9A3412; }
     .p-주의 { background: #FEF3C7; color: #92400E; }
-    .p-안정 { background: #E3F1EA; color: #1E4D36; }
+    .p-안정 { background: #D1FAE5; color: #059669; }
     .mini-tbl { width: 100%; border-collapse: collapse; font-size: 12.6px; word-break: keep-all; }
     .mini-tbl td { padding: 6px 4px; border-bottom: 1px solid #EEF3F0; }
     .mini-tbl td.k { color: #4A6357; font-weight: 600; white-space: nowrap; }
@@ -452,7 +452,7 @@ if mode == "🎯 1. 위험 상권 TOP 5 & 서울 지도":
                         <span style="font-size:14.2px;font-weight:500;color:#4A6357">{r['SHAP_핵심원인'].split(',')[0]}</span>
                       </td>
                       <td style="width:28%">
-                        <strong style="color:#1E4D36;font-size:19px;font-weight:900">{alt_short}</strong> <span class="pill p-안정">안정 {p_alt:.1f}점</span><br>
+                        <strong style="color:#059669;font-size:19px;font-weight:900">{alt_short}</strong> <span class="pill p-안정">안정 {p_alt:.1f}점</span><br>
                         <span style="font-size:14.2px;font-weight:500;color:#4A6357">{alt_gu}</span>
                         <div class="bar-bg"><div class="bar-fill-green" style="width:{min(100, p_alt):.0f}%"></div></div>
                       </td>
@@ -472,7 +472,7 @@ if mode == "🎯 1. 위험 상권 TOP 5 & 서울 지도":
                   </thead>
                   <tbody>{''.join(rows_html)}</tbody>
                 </table>
-                <div style="font-size:14.5px;color:#2B4538;margin-top:18px;line-height:1.65;background:#F5F8F6;border:1px solid #DCE7E1;border-radius:10px;padding:12px 16px;">
+                <div style="font-size:14.5px;color:#2B4538;margin-top:26px;line-height:1.65;background:#F5F8F6;border:1px solid #DCE7E1;border-radius:10px;padding:12px 16px;">
                   <div><span class="pill p-경계">버팀·위험 1위</span> <strong>발산역(마곡)</strong>: 매출은 버티나(+0.9%p) 서울 주요 상권 중 쇠퇴 위험 1위</div>
                   <div style="margin-top:6px;color:#4A6357;font-size:14px;">※ 위험지수(0~100점)는 AI 상대 점수이며, 명동 같은 상업 밀집지는 실제 상가 월세를 현장에서 꼭 확인하세요.</div>
                 </div>
