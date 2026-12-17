@@ -182,8 +182,20 @@ st.markdown(
 )
 
 
+def _calc_tip_shift(lon: float, lat: float) -> str:
+    """3-zone horizontal + 2-zone vertical tooltip placement so the card stays inside the map."""
+    if lon < 126.92:
+        tx = "12px"
+    elif lon > 127.05:
+        tx = "-106%"
+    else:
+        tx = "-50%"
+    ty = "-112%" if lat < 37.51 else "18px"
+    return f"translate({tx}, {ty})"
+
+
 @st.cache_data(show_spinner=False)
-def load_data(cache_v: str = "v2.7"):
+def load_data(cache_v: str = "v2.8"):
     sc = pd.read_parquet(PROC_DIR / "ews_2025q4_scorecard.parquet")
     coords = pd.read_parquet(PROC_DIR / "ews_dashboard_coords.parquet")
     sc = sc.merge(coords, on="상권_코드", how="left")
@@ -263,8 +275,6 @@ def load_data(cache_v: str = "v2.7"):
             for ring in rings:
                 c_lon = float(np.mean([pt[0] for pt in ring]))
                 c_lat = float(np.mean([pt[1] for pt in ring]))
-                tx = "-108%" if c_lon > 127.00 else "0%"
-                ty = "-108%" if c_lat < 37.515 else "0%"
                 gu_polys.append({
                     "gu_name": gname,
                     "polygon": ring,
@@ -272,7 +282,7 @@ def load_data(cache_v: str = "v2.7"):
                     "tip_bg": "#FFFFFF",
                     "tip_bd": "#2E5A44",
                     "tip_title_c": "#1B3328",
-                    "tip_shift": f"translate({tx}, {ty})",
+                    "tip_shift": _calc_tip_shift(c_lon, c_lat),
                     "tip_title": gname,
                     "tip_sub": tip_sub,
                     "tip_line1": tip_l1,
@@ -417,9 +427,9 @@ if mode == "🎯 1. 위험 상권 TOP 5 & 서울 지도":
             )
         with st.container(border=True, height=144):
             render_html(
-                f"""<div class="kpi-wrap">
+                f"""<div class="kpi-wrap" title="2025년 실제 검증: 안정 등급 실제 쇠퇴율 1.02% vs 위험 등급 29.04%(28.5배), 매출 버티던 곳은 0.95% vs 29.66%(31.4배)">
                   <div>
-                    <div class="kpi-k">안정 대비 위험 상권 실제 쇠퇴</div>
+                    <div class="kpi-k">위험 상권, 안정보다 더 많이 쇠퇴</div>
                     <div class="kpi-v" style="color:#059669">28.5배</div>
                     <div class="kpi-s">매출 버티던 곳은 <strong>31.4배</strong> 차이</div>
                   </div>
@@ -541,7 +551,7 @@ if mode == "🎯 1. 위험 상권 TOP 5 & 서울 지도":
             mdf["tip_bd"] = [tip_bd_map.get(str(x), "#2E5A44") for x in mdf["지도_위험등급"]]
             mdf["tip_title_c"] = [tip_tc_map.get(str(x), "#1B3328") for x in mdf["지도_위험등급"]]
             mdf["tip_shift"] = [
-                f"translate({'-108%' if lon > 127.00 else '0%'}, {'-108%' if lat < 37.515 else '0%'})"
+                _calc_tip_shift(lon, lat)
                 for lon, lat in zip(mdf["lon"], mdf["lat"])
             ]
             mdf["gu_name"] = mdf["자치구_명"].astype(str)
@@ -623,7 +633,7 @@ if mode == "🎯 1. 위험 상권 TOP 5 & 서울 지도":
                     map_style="https://basemaps.cartocdn.com/gl/voyager-gl-style/style.json",
                     tooltip={
                         "html": (
-                            "<div style='transform:{tip_shift};background:{tip_bg};border:1.8px solid {tip_bd};border-radius:12px;padding:14px 18px;min-width:255px;box-shadow:0 10px 26px rgba(27,51,40,0.22);font-family:Pretendard,Apple SD Gothic Neo,Noto Sans KR,sans-serif;'>"
+                            "<div style='transform:{tip_shift};background:{tip_bg};border:1.8px solid {tip_bd};border-radius:12px;padding:13px 16px;width:260px;max-width:260px;white-space:normal;word-break:keep-all;box-shadow:0 10px 26px rgba(27,51,40,0.22);font-family:Pretendard,Apple SD Gothic Neo,Noto Sans KR,sans-serif;'>"
                             "<div style='font-size:18.5px;font-weight:900;color:{tip_title_c};margin-bottom:3px;letter-spacing:-0.3px;'>{tip_title}</div>"
                             "<div style='font-size:12.5px;font-weight:700;color:{tip_bd};margin-bottom:8px;padding-bottom:7px;border-bottom:1px solid rgba(0,0,0,0.08);'>{tip_sub}</div>"
                             "<div style='font-size:13.8px;font-weight:700;color:#1E293B;margin-bottom:4px;'>{tip_line1}</div>"
@@ -639,16 +649,36 @@ if mode == "🎯 1. 위험 상권 TOP 5 & 서울 지도":
                 )
                 st.pydeck_chart(
                     deck,
-                    height=490,
+                    height=474,
                     selection_mode="single-object",
                     on_select="rerun",
                     key="seoul_map",
                 )
+                type_guide = {
+                    "전체": (
+                        "<strong>📌 상권 유형 3분류:</strong> "
+                        "<strong>발달상권</strong>(역세권·오피스, 위험 <strong>7.3%</strong> 최고 · 임대료/경쟁 부담) · "
+                        "<strong>골목상권</strong>(주거지 이면도로, <strong>5.1%</strong> · 인구감소/쏠림) · "
+                        "<strong>전통시장</strong>(단골 중심, <strong>2.2%</strong> 최저 · 노후화/온라인 이탈)"
+                    ),
+                    "발달상권": (
+                        "<strong>📌 발달상권 (233곳 · 위험 7.3% 최고):</strong> "
+                        "역세권·오피스·대형 상업지입니다. 유동인구로 겉매출은 버티지만 <strong>비싼 임대료와 과열 경쟁</strong> 탓에 쇠퇴 위험 비율이 가장 높습니다."
+                    ),
+                    "골목상권": (
+                        "<strong>📌 골목상권 (534곳 · 위험 5.1%):</strong> "
+                        "주거지 이면도로 생활밀착 상권입니다. 서울의 절반 이상을 차지하며 <strong>배후 인구 감소·유사 업종 쏠림</strong> 시 조용히 줄폐업이 번집니다."
+                    ),
+                    "전통시장": (
+                        "<strong>📌 전통시장 (182곳 · 위험 2.2% 최저):</strong> "
+                        "재래·상가형 시장입니다. 단골과 낮은 임차 부담 덕에 전반적으로 안정적이나, <strong>시설 노후화·온라인 이탈</strong>이 겹치면 회복이 느립니다."
+                    ),
+                }[m_type]
                 render_html(
-                    """
-                    <div style="font-size:12.2px;color:#4A6357;background:#F5F8F6;border:1px solid #DCE7E1;border-radius:8px;padding:9px 12px;margin-top:8px;line-height:1.5;">
-                      <strong>💡 지도 사용 팁:</strong>
-                      원하는 <strong>자치구를 클릭</strong>하면 노란색으로 강조되며, 오른쪽 아래에 <strong>위험 상권 TOP 7</strong>이 표시됩니다. (확대·축소는 마우스 스크롤로 자유롭게 조절하세요)
+                    f"""
+                    <div style="font-size:12px;color:#3E574B;background:#F5F8F6;border:1px solid #DCE7E1;border-radius:8px;padding:8px 12px;margin-top:8px;line-height:1.5;word-break:keep-all;">
+                      <div style="margin-bottom:3px;">{type_guide}</div>
+                      <div style="color:#5B7468;font-size:11.6px;">💡 자치구를 클릭하면 노란색으로 강조되며 오른쪽 아래에 위험 상권 TOP 7이 표시됩니다. (확대·축소는 마우스 스크롤)</div>
                     </div>
                     """
                 )
