@@ -13,7 +13,6 @@ import numpy as np
 import pandas as pd
 import pydeck as pdk
 import streamlit as st
-import streamlit.components.v1 as components
 
 st.set_page_config(
     page_title="서울 상권 위험 신호 지도 — 3~6개월 전 쇠퇴 예측",
@@ -1507,50 +1506,49 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
             with st.expander("🏪 STEP 4 · 실전 활용 가이드 — 예비 소자본 창업자 리스크 -28.0%p · 기관 예산 효율 3.4배", expanded=exp_all):
                 act_main, act_ext = st.columns([1.5, 1.0])
                 with act_main:
-                    with st.container(border=True, key="card_act_main", height=444):
+                    with st.container(border=True, key="card_act_main", height=620):
                         st.markdown(
-                            '<div class="sec-head" style="font-size:19px;">🏪 [메인] 예비 소자본 창업자 3단계 공식 <span class="sec-tag" style="background:#D1FAE5;color:#059669;font-size:13.5px;">쇠퇴 리스크 29.0% → 1.0%</span></div>',
+                            '<div class="sec-head" style="font-size:21.5px;">🏪 [메인] 예비 소자본 창업자 3단계 공식 <span class="sec-tag" style="background:#D1FAE5;color:#059669;font-size:15px;">쇠퇴 리스크 29.0% → 1.0%</span></div>',
                             unsafe_allow_html=True,
                         )
                         render_html(
                             """
-                            <div style="height:354px;display:flex;flex-direction:column;justify-content:space-between;box-sizing:border-box;">
-                              <div style="background:#FEF2F2;border:1px solid #FECACA;border-radius:10px;padding:14px 18px;font-size:15.8px;line-height:1.55;word-break:keep-all;">
-                                <strong style="color:#DC2626;font-size:16.5px;">① 위험 상권·업종 피하기</strong><br>
-                                1번 탭 '위험(빨강)' 상권과 주범 업종(예: 발산역 양식)은 <strong>창업 보류</strong>하세요.<br>
-                                <span style="font-size:14.5px;color:#7F1D1D;">겉매출이 플러스(+)여도 3분기 누적 폐업이 쌓였다면 6개월 내 붕괴 위험이 28배 이상 높습니다.</span>
+                            <div style="height:524px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;box-sizing:border-box;">
+                              <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:4px;background:#FEF2F2;border:1px solid #FECACA;border-radius:10px;padding:16px 20px;font-size:18.5px;line-height:1.55;word-break:keep-all;">
+                                <div><strong style="color:#DC2626;font-size:19.5px;">① 위험 상권·업종 피하기</strong></div>
+                                <div>1번 탭 '위험(빨강)' 상권과 주범 업종(예: 발산역 양식)은 <strong>창업 보류</strong>하세요.</div>
+                                <div style="font-size:16.8px;color:#7F1D1D;">겉매출이 플러스(+)여도 3분기 누적 폐업이 쌓였다면 6개월 내 붕괴 위험이 28배 이상 높습니다.</div>
                               </div>
-                              <div style="background:#ECFDF5;border:1px solid #A7F3D0;border-radius:10px;padding:14px 18px;font-size:15.8px;line-height:1.55;word-break:keep-all;">
-                                <strong style="color:#059669;font-size:16.5px;">② 같은 예산의 '안정' 대안 갈아타기</strong> <span style="font-size:14.2px;color:#047857;font-weight:700;">(6개월 쇠퇴 위험 1/28 축소)</span><br>
-                                2번 탭에서 비슷한 집값·규모의 <strong>'안정' 대안 상권과 안정 업종</strong>부터 답사하세요.<br>
-                                <span style="font-size:14.5px;color:#065F46;">실제 2025년 검증에서 '위험' 대신 '안정'을 고르면 쇠퇴 직면률이 29.0% → 1.0%(-28.0%p)로 줄었습니다.</span>
+                              <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:4px;background:#ECFDF5;border:1px solid #A7F3D0;border-radius:10px;padding:16px 20px;font-size:18.5px;line-height:1.55;word-break:keep-all;">
+                                <div><strong style="color:#059669;font-size:19.5px;">② 같은 예산의 '안정' 대안 갈아타기</strong> <span style="font-size:16.5px;color:#047857;font-weight:700;">(6개월 쇠퇴 위험 1/28 축소)</span></div>
+                                <div>2번 탭에서 비슷한 집값·규모의 <strong>'안정' 대안 상권과 안정 업종</strong>부터 답사하세요.</div>
+                                <div style="font-size:16.8px;color:#065F46;">실제 2025년 검증에서 '위험' 대신 '안정'을 고르면 쇠퇴 직면률이 29.0% → 1.0%(-28.0%p)로 줄었습니다.</div>
                               </div>
-                              <div style="background:#F5F8F6;border:1px solid #DCE7E1;border-radius:10px;padding:14px 18px;font-size:15.8px;line-height:1.55;word-break:keep-all;">
-                                <strong style="color:#2E5A44;font-size:16.5px;">③ 계약 전 현장 3대 최종 체크</strong><br>
-                                공공데이터에 없는 <strong>실제 월세 · 권리금 · 배달 앱 매출</strong> 3가지를 현장에서 확인하세요.<br>
-                                <span style="font-size:14.5px;color:#4A6357;">특히 명동 같은 핵심 상업지구는 주변 집값보다 상가 월세가 훨씬 높을 수 있어 발품 검증이 필수입니다.</span>
+                              <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:4px;background:#F5F8F6;border:1px solid #DCE7E1;border-radius:10px;padding:16px 20px;font-size:18.5px;line-height:1.55;word-break:keep-all;">
+                                <div><strong style="color:#2E5A44;font-size:19.5px;">③ 계약 전 현장 3대 최종 체크</strong></div>
+                                <div>공공데이터에 없는 <strong>실제 월세 · 권리금 · 배달 앱 매출</strong> 3가지를 현장에서 확인하세요.</div>
+                                <div style="font-size:16.8px;color:#4A6357;">특히 명동 같은 핵심 상업지구는 주변 집값보다 상가 월세가 훨씬 높을 수 있어 발품 검증이 필수입니다.</div>
                               </div>
                             </div>
                             """
                         )
                 with act_ext:
-                    with st.container(border=True, key="card_act_ext", height=444):
+                    with st.container(border=True, key="card_act_ext", height=620):
                         st.markdown(
-                            '<div class="sec-head" style="font-size:19px;">🏛️ [확장] 프랜차이즈·지자체 <span class="sec-tag" style="font-size:13.5px;">예산 효율 3.4배</span></div>',
+                            '<div class="sec-head" style="font-size:21.5px;">🏛️ [확장] 프랜차이즈·지자체 <span class="sec-tag" style="font-size:15px;">예산 효율 3.4배</span></div>',
                             unsafe_allow_html=True,
                         )
                         render_html(
                             """
-                            <div style="height:354px;display:flex;flex-direction:column;justify-content:space-between;box-sizing:border-box;">
-                              <div style="background:#EFF6FF;border:1px solid #BFDBFE;border-radius:10px;padding:20px 20px;font-size:16px;line-height:1.65;word-break:keep-all;">
-                                <strong style="color:#1D4ED8;font-size:17.2px;">🏢 프랜차이즈 본사 · 컨설턴트</strong><br>
-                                <strong>3분기 누적 폐업 · 손님 발길</strong>로 출점 심사하고,<br>
-                                '경계' 가맹점은 <strong>D-6개월</strong>에 메뉴·마케팅 선제 지원
+                            <div style="height:524px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;box-sizing:border-box;">
+                              <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:8px;background:#EFF6FF;border:1px solid #BFDBFE;border-radius:10px;padding:22px 22px;font-size:18.8px;line-height:1.62;word-break:keep-all;">
+                                <div><strong style="color:#1D4ED8;font-size:20px;">🏢 프랜차이즈 본사 · 컨설턴트</strong></div>
+                                <div><strong>3분기 누적 폐업 · 손님 발길</strong>로 출점 심사하고,<br>'경계' 가맹점은 <strong>D-6개월</strong>에 메뉴·마케팅 선제 지원</div>
                               </div>
-                              <div style="background:#F5F3FF;border:1px solid #DDD6FE;border-radius:10px;padding:20px 20px;font-size:16px;line-height:1.65;word-break:keep-all;">
-                                <strong style="color:#6D28D9;font-size:17.2px;">🏛️ 지자체 · 소상공인 지원기관</strong><br>
-                                <strong>상위 20% 집중 지원</strong> 시 실제 쇠퇴 <strong>68.9%</strong> 사전 포착<br>
-                                <span style="font-size:14.5px;color:#5B21B6;font-weight:700;">(위기 적중 3.8% → 13.1% · 같은 예산으로 3.4배 구제)</span>
+                              <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:8px;background:#F5F3FF;border:1px solid #DDD6FE;border-radius:10px;padding:22px 22px;font-size:18.8px;line-height:1.62;word-break:keep-all;">
+                                <div><strong style="color:#6D28D9;font-size:20px;">🏛️ 지자체 · 소상공인 지원기관</strong></div>
+                                <div><strong>상위 20% 집중 지원</strong> 시 실제 쇠퇴 <strong>68.9%</strong> 사전 포착</div>
+                                <div style="font-size:16.8px;color:#5B21B6;font-weight:700;">(위기 적중 3.8% → 13.1% · 같은 예산으로 3.4배 구제)</div>
                               </div>
                             </div>
                             """
@@ -1560,50 +1558,20 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
             with st.expander("⚠️ STEP 5 · 꼭 함께 알아둘 한계 — 상관≠인과 · 현장 3대 체크 · 점수 해석 주의", expanded=exp_all):
                 render_html(
                     """
-                    <div style="background:#FFFBEB;border:1.5px solid #FDE68A;border-radius:14px;padding:22px 26px;font-size:16px;color:#78350F;line-height:1.72;word-break:keep-all;margin:0;">
-                      <div style="font-size:19px;font-weight:900;color:#92400E;margin-bottom:10px;">⚠️ 꼭 함께 알아둘 데이터 한계와 올바른 해석 원칙 (4가지)</div>
-                      <strong>1. 상관관계 ≠ 인과관계:</strong>
-                      이 AI는 과거 데이터에서 먼저 나타난 <strong>위험 조짐(선행 신호)</strong>을 찾아낼 뿐, 특정 지표가 쇠퇴의 직접 원인이라고 단정하지 않습니다.<br>
-                      <strong>2. 공공데이터 밖 현장 3대 체크 필수:</strong>
-                      개별 가게의 <strong>실제 월세 · 권리금 · 배달 앱 매출</strong>과 재개발·금리 같은 돌발 변수는 공공데이터에 없으므로 계약 전 반드시 현장을 직접 확인하세요.<br>
-                      <strong>3. 상권·업종 평균 진단 (개별 매장 예외):</strong>
-                      이 점수는 해당 상권·업종의 <strong>평균 체력</strong>을 보여주므로, 독보적 맛·브랜드나 단골 기반이 탄탄한 개별 매장은 위험 상권에서도 살아남을 수 있습니다.<br>
-                      <strong>4. 위험 지수(0~100점) 해석 주의:</strong>
-                      위험 지수는 소수 위험 상권을 놓치지 않도록 가중치를 보정한 <strong>상대 점수</strong>이며, 실제 6개월 쇠퇴율은 백테스트 기준 <strong>안정 1.0% → 위험 29.0%</strong>로 해석해야 합니다.
-                      <div style="margin-top:10px;font-size:14.2px;color:#92400E;">(데이터 출처: 서울열린데이터광장 「서울시 상권분석서비스」)</div>
+                    <div style="background:#FFFBEB;border:1.5px solid #FDE68A;border-radius:14px;padding:24px 28px;font-size:19px;color:#78350F;line-height:1.72;word-break:keep-all;margin:0;">
+                      <div style="font-size:22px;font-weight:900;color:#92400E;margin-bottom:14px;">⚠️ 꼭 함께 알아둘 데이터 한계와 올바른 해석 원칙 (4가지)</div>
+                      <div style="margin-bottom:10px;"><strong>1. 상관관계 ≠ 인과관계:</strong>
+                      이 AI는 과거 데이터에서 먼저 나타난 <strong>위험 조짐(선행 신호)</strong>을 찾아낼 뿐, 특정 지표가 쇠퇴의 직접 원인이라고 단정하지 않습니다.</div>
+                      <div style="margin-bottom:10px;"><strong>2. 공공데이터 밖 현장 3대 체크 필수:</strong>
+                      개별 가게의 <strong>실제 월세 · 권리금 · 배달 앱 매출</strong>과 재개발·금리 같은 돌발 변수는 공공데이터에 없으므로 계약 전 반드시 현장을 직접 확인하세요.</div>
+                      <div style="margin-bottom:10px;"><strong>3. 상권·업종 평균 진단 (개별 매장 예외):</strong>
+                      이 점수는 해당 상권·업종의 <strong>평균 체력</strong>을 보여주므로, 독보적 맛·브랜드나 단골 기반이 탄탄한 개별 매장은 위험 상권에서도 살아남을 수 있습니다.</div>
+                      <div style="margin-bottom:12px;"><strong>4. 위험 지수(0~100점) 해석 주의:</strong>
+                      위험 지수는 소수 위험 상권을 놓치지 않도록 가중치를 보정한 <strong>상대 점수</strong>이며, 실제 6개월 쇠퇴율은 백테스트 기준 <strong>안정 1.0% → 위험 29.0%</strong>로 해석해야 합니다.</div>
+                      <div style="font-size:16.5px;color:#92400E;">(데이터 출처: 서울열린데이터광장 「서울시 상권분석서비스」)</div>
                     </div>
                     """
                 )
-
-            components.html(
-                """
-                <script>
-                (function() {
-                  const pWin = window.parent;
-                  const pDoc = pWin.document;
-                  if (pWin.__t3ExpanderScrollTopV3) return;
-                  pWin.__t3ExpanderScrollTopV3 = true;
-                  pDoc.addEventListener("click", function(e) {
-                    const summary = e.target && e.target.closest
-                      ? e.target.closest('div[class*="st-key-tab_panel_2"] div[data-testid="stExpander"] summary')
-                      : null;
-                    if (!summary) return;
-                    const details = summary.closest("details");
-                    if (details && details.open) return;
-                    setTimeout(function() {
-                      const scroller = pDoc.querySelector('section[data-testid="stMain"]') || pDoc.documentElement;
-                      const card = (details && details.closest('div[data-testid="stExpander"]')) || details || summary;
-                      const cRect = card.getBoundingClientRect();
-                      const sRect = scroller.getBoundingClientRect ? scroller.getBoundingClientRect() : { top: 0 };
-                      const targetY = scroller.scrollTop + (cRect.top - sRect.top) - 16;
-                      scroller.scrollTo({ top: Math.max(0, targetY), behavior: "smooth" });
-                    }, 180);
-                  }, true);
-                })();
-                </script>
-                """,
-                height=0,
-            )
 
 # ── Global Footer (Visible on ALL 3 Tabs) ──
 render_html(
