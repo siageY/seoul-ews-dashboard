@@ -529,7 +529,7 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
         r2_l, r2_r = st.columns([3, 2])
 
         with r2_l:
-            with st.container(border=True, height=776):
+            with st.container(border=True, height=792):
                 st.markdown(
                     f'<div class="sec-head">🗺️ 서울 주요 상권 {len(sc_elig):,}개 위험 지도 <span class="sec-tag">자치구 클릭 시 위험 상권 비교</span></div>',
                     unsafe_allow_html=True,
@@ -661,7 +661,7 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
                     )
                     st.pydeck_chart(
                         deck,
-                        height=512,
+                        height=504,
                         selection_mode="single-object",
                         on_select="rerun",
                         key="seoul_map",
@@ -688,9 +688,9 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
                     }[m_type]
                     render_html(
                         f"""
-                        <div style="font-size:13.5px;color:#3E574B;background:#F5F8F6;border:1px solid #DCE7E1;border-radius:10px;padding:10px 14px;margin-top:4px;line-height:1.55;word-break:keep-all;">
+                        <div style="font-size:13.5px;color:#3E574B;background:#F5F8F6;border:1px solid #DCE7E1;border-radius:10px;padding:10px 14px;margin-top:0px;line-height:1.55;word-break:keep-all;">
                           <div style="margin-bottom:4px;">{type_guide}</div>
-                          <div style="color:#5B7468;font-size:12.6px;">💡 자치구를 클릭하면 노란색으로 강조되며 오른쪽 아래에 위험 상권 TOP 7이 표시됩니다. (확대·축소는 마우스 스크롤)</div>
+                          <div style="color:#5B7468;font-size:12.8px;">💡 자치구를 클릭하면 노란색으로 강조되며 오른쪽 아래에 위험 상권 TOP 7이 표시됩니다. (확대·축소는 마우스 스크롤)</div>
                         </div>
                         """
                     )
@@ -781,7 +781,7 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
 
         with r2_r:
             # Top Card (ALWAYS FIXED): Seoul 25-Gu TOP 7
-            with st.container(border=True, height=380):
+            with st.container(border=True, height=388):
                 gu_rank = (
                     sc_elig.groupby("자치구_명", as_index=False)
                     .agg(
@@ -798,10 +798,10 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
                     f'<div class="sec-head" style="font-size:15.5px;margin-bottom:4px;">📍 자치구별 평균 위험 지수 TOP 7 <span class="sec-tag">서울 평균 {seoul_avg:.1f}점 대비</span></div>',
                     unsafe_allow_html=True,
                 )
-                st.altair_chart(build_lollipop(gu_rank, seoul_avg, "자치구 평균 위험 지수 (점)", "자치구", height=304), width="stretch")
+                st.altair_chart(build_lollipop(gu_rank, seoul_avg, "자치구 평균 위험 지수 (점)", "자치구", height=300), width="stretch")
 
             # Bottom Card (DYNAMIC): Selected Gu -> Commercial Districts TOP 7 (matching map red/orange/green dots 1:1!)
-            with st.container(border=True, height=380):
+            with st.container(border=True, height=388):
                 if m_gu == "서울 전체":
                     st.markdown(
                         '<div class="sec-head" style="font-size:15.5px;margin-bottom:4px;">🚨 선택 자치구 위험 상권 TOP 7 <span class="sec-tag">지도 연동</span></div>',
@@ -809,7 +809,7 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
                     )
                     render_html(
                         """
-                        <div style="height:296px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:#F5F8F6;border:1.5px dashed #C2D8CC;border-radius:12px;padding:18px;">
+                        <div style="height:300px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:#F5F8F6;border:1.5px dashed #C2D8CC;border-radius:12px;padding:18px;">
                           <div style="font-size:28px;margin-bottom:10px;">👈</div>
                           <div style="font-size:15.5px;font-weight:800;color:#1B3328;margin-bottom:6px;">왼쪽 지도에서 자치구를 클릭해 보세요</div>
                           <div style="font-size:13.5px;color:#4A6357;line-height:1.55;">원하는 구를 클릭하거나 드롭다운에서 고르면,<br>지도의 빨간 점과 똑같은 <strong>위험 상권 TOP 7</strong>이 여기에 표시됩니다.</div>
@@ -835,7 +835,7 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
                         unsafe_allow_html=True,
                     )
                     st.altair_chart(
-                        build_lollipop(trd_rank, gu_avg, f"{m_gu} 상권 위험 지수 (점)", "상권명", height=304, use_tier_color=True),
+                        build_lollipop(trd_rank, gu_avg, f"{m_gu} 상권 위험 지수 (점)", "상권명", height=300, use_tier_color=True),
                         width="stretch",
                     )
 
@@ -843,7 +843,7 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
         b2, b3 = st.columns([1, 1])
 
         with b2:
-            with st.container(border=True, height=385):
+            with st.container(border=True, height=456):
                 ind_agg = (
                     ind.groupby("서비스_업종_코드_명", as_index=False)
                     .agg(
@@ -887,42 +887,44 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
                         text="서비스_업종_코드_명:N",
                     )
                 )
-                st.altair_chart((bubbles + b_lbls).properties(height=275), width="stretch")
+                st.altair_chart((bubbles + b_lbls).properties(height=272), width="stretch")
                 render_html(
-                    '<div style="font-size:11.8px;color:#4A6357;background:#F5F8F6;border:1px solid #DCE7E1;border-radius:8px;padding:6px 10px;margin-top:2px;">'
+                    '<div style="font-size:13.5px;color:#3E574B;background:#F5F8F6;border:1px solid #DCE7E1;border-radius:10px;padding:10px 14px;margin-top:0px;line-height:1.55;word-break:keep-all;">'
                     '※ 오른쪽 위일수록 위험도가 높고, 원이 클수록 서울 내 매장(상권)이 많아 파급력이 큰 업종입니다 (100개↑ 상권 보유 업종).'
                     '</div>'
                 )
 
         with b3:
-            with st.container(border=True, height=385):
+            with st.container(border=True, height=456):
                 st.markdown(
                     '<div class="sec-head">🔍 AI가 위험을 판단하는 기준 TOP 4 <span class="sec-tag">영향력 순 (SHAP)</span></div>',
                     unsafe_allow_html=True,
                 )
                 render_html(
                     """
-                    <div style="font-size:12.5px;color:#536B60;margin:-2px 0 12px 0;">
-                      막대가 길고 숫자가 클수록 상권 위험 점수를 크게 올리는 신호입니다.
-                    </div>
-                    <div>
-                      <div style="margin-bottom:13px;">
-                        <div style="display:flex;justify-content:space-between;font-size:13.8px;"><span><strong>1. 동일 업종 평균보다 폐업이 많음</strong></span><strong style="color:#1B3328">영향력 0.650</strong></div>
-                        <div class="bar-bg" style="height:9px"><div class="bar-fill-red" style="width:100%;background:#2E5A44"></div></div>
+                    <div style="display:flex;flex-direction:column;justify-content:space-between;height:362px;">
+                      <div>
+                        <div style="font-size:13.5px;color:#536B60;margin:0 0 18px 0;">
+                          막대가 길고 숫자가 클수록 상권 위험 점수를 크게 올리는 신호입니다.
+                        </div>
+                        <div style="margin-bottom:18px;">
+                          <div style="display:flex;justify-content:space-between;font-size:14.5px;"><span><strong>1. 동일 업종 평균보다 폐업이 많음</strong></span><strong style="color:#1B3328">영향력 0.650</strong></div>
+                          <div class="bar-bg" style="height:10px"><div class="bar-fill-red" style="width:100%;background:#2E5A44"></div></div>
+                        </div>
+                        <div style="margin-bottom:18px;">
+                          <div style="display:flex;justify-content:space-between;font-size:14.5px;"><span><strong>2. 동네 폐업건수가 3분기 연속 늘어남</strong></span><strong style="color:#2B4538">0.295</strong></div>
+                          <div class="bar-bg" style="height:10px"><div class="bar-fill-red" style="width:46%;background:#4A745E"></div></div>
+                        </div>
+                        <div style="margin-bottom:18px;">
+                          <div style="display:flex;justify-content:space-between;font-size:14.5px;"><span><strong>3. 동일 업종 평균보다 매출이 빨리 꺾임</strong></span><strong style="color:#2B4538">0.270</strong></div>
+                          <div class="bar-bg" style="height:10px"><div class="bar-fill-red" style="width:42%;background:#668E79"></div></div>
+                        </div>
+                        <div>
+                          <div style="display:flex;justify-content:space-between;font-size:14.5px;"><span><strong>4. 6개월 전부터 이미 매출이 부진했음</strong></span><strong style="color:#4A6357">0.178</strong></div>
+                          <div class="bar-bg" style="height:10px"><div class="bar-fill-red" style="width:28%;background:#84A795"></div></div>
+                        </div>
                       </div>
-                      <div style="margin-bottom:13px;">
-                        <div style="display:flex;justify-content:space-between;font-size:13.8px;"><span><strong>2. 동네 폐업건수가 3분기 연속 늘어남</strong></span><strong style="color:#2B4538">0.295</strong></div>
-                        <div class="bar-bg" style="height:9px"><div class="bar-fill-red" style="width:46%;background:#4A745E"></div></div>
-                      </div>
-                      <div style="margin-bottom:13px;">
-                        <div style="display:flex;justify-content:space-between;font-size:13.8px;"><span><strong>3. 동일 업종 평균보다 매출이 빨리 꺾임</strong></span><strong style="color:#2B4538">0.270</strong></div>
-                        <div class="bar-bg" style="height:9px"><div class="bar-fill-red" style="width:42%;background:#668E79"></div></div>
-                      </div>
-                      <div style="margin-bottom:12px;">
-                        <div style="display:flex;justify-content:space-between;font-size:13.8px;"><span><strong>4. 6개월 전부터 이미 매출이 부진했음</strong></span><strong style="color:#4A6357">0.178</strong></div>
-                        <div class="bar-bg" style="height:9px"><div class="bar-fill-red" style="width:28%;background:#84A795"></div></div>
-                      </div>
-                      <div style="font-size:12.4px;color:#4A6357;margin-top:8px;line-height:1.5;background:#F5F8F6;border:1px solid #DCE7E1;border-radius:8px;padding:8px 12px;">
+                      <div style="font-size:13.5px;color:#3E574B;line-height:1.55;background:#F5F8F6;border:1px solid #DCE7E1;border-radius:10px;padding:10px 14px;word-break:keep-all;">
                         💡 실제로 무너진 상권만 따로 보면 <strong>'손님 발길(결제 건수) 감소'</strong>도 핵심 원인 3위로 꼽혔습니다.
                       </div>
                     </div>
@@ -1185,7 +1187,7 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
                         </div>
                         <div class="bar-bg" style="height:9px;margin-top:6px;"><div class="bar-fill-green" style="width:100%"></div></div>
                       </div>
-                      <div style="font-size:12.8px;color:#2B4538;line-height:1.58;background:#F2F7F4;border:1px solid #DCE7E1;border-radius:8px;padding:11px 13px;">
+                      <div style="font-size:13.5px;color:#2B4538;line-height:1.58;background:#F2F7F4;border:1px solid #DCE7E1;border-radius:10px;padding:11px 14px;word-break:keep-all;">
                         <strong>💡 데이터로 바로잡은 핵심 발견:</strong><br>
                         • 지나가는 사람 수 자체는 쇠퇴와 무관 → <strong>1명당 쓰는 돈</strong>이 핵심<br>
                         • 1회 결제액(객단가)보다 <strong>손님 발길(결제 건수) 감소</strong>와 <strong>3분기 누적 폐업</strong>이 진짜 신호
@@ -1259,7 +1261,7 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
                 STEP 4 · 꼭 함께 알아둘 한계 (데이터만으로 알 수 없는 것들)
               </span>
             </div>
-            <div style="background:#FFFBEB;border:1px solid #FDE68A;border-radius:10px;padding:12px 16px;font-size:12.8px;color:#78350F;line-height:1.55;">
+            <div style="background:#FFFBEB;border:1px solid #FDE68A;border-radius:10px;padding:12px 16px;font-size:13.5px;color:#78350F;line-height:1.6;word-break:keep-all;">
               <strong>상관관계 ≠ 인과관계:</strong>
               이 AI는 과거 데이터에서 쇠퇴 전에 자주 나타난 <strong>위험 조짐(선행 신호)</strong>을 찾아낼 뿐, '이 지표 때문에 망한다'고 원인을 단정하지는 않습니다.
               개별 가게의 <strong>월세 · 권리금 · 배달 앱 매출 · 매장 운영 역량</strong>은 공공 데이터에 빠져 있으므로, 계약 전에는 꼭 직접 현장을 확인하세요.
