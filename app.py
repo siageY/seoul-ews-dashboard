@@ -114,32 +114,59 @@ st.markdown(
     div[class*="st-key-tab_panel_1"] div[data-baseweb="select"] {
         font-size: 15px !important;
     }
-    /* Premium Deep Sage Accordion Expanders in Tab 3 */
-    div[class*="st-key-tab_panel_2"] div[data-testid="stExpander"] {
-        background: #FFFFFF !important;
-        border: 1.5px solid #C8DDD2 !important;
+    /* 4-Column Interactive Step Cards in Tab 3 */
+    div[class*="st-key-step_card_"] div[data-testid="stButton"] > button[kind="primary"],
+    div[class*="st-key-step_card_"] button[data-testid="stBaseButton-primary"] {
+        height: 112px !important;
+        min-height: 112px !important;
+        padding: 14px 16px !important;
         border-radius: 14px !important;
-        box-shadow: 0 2px 8px rgba(27, 51, 40, 0.04) !important;
-        overflow: hidden !important;
+        background: linear-gradient(135deg, #2E5A44 0%, #3A6F55 100%) !important;
+        border: 2px solid #2E5A44 !important;
+        box-shadow: 0 8px 20px rgba(46, 90, 68, 0.26) !important;
     }
-    div[class*="st-key-tab_panel_2"] div[data-testid="stExpander"] summary {
-        padding: 17px 22px !important;
-        background: #F8FAF9 !important;
-        transition: background 0.15s ease !important;
-    }
-    div[class*="st-key-tab_panel_2"] div[data-testid="stExpander"] summary:hover {
-        background: #EAF2EE !important;
-    }
-    div[class*="st-key-tab_panel_2"] div[data-testid="stExpander"] summary p {
-        font-size: 18px !important;
-        font-weight: 900 !important;
-        color: #1B3328 !important;
-        letter-spacing: -0.3px !important;
+    div[class*="st-key-step_card_"] div[data-testid="stButton"] > button[kind="primary"] p,
+    div[class*="st-key-step_card_"] button[data-testid="stBaseButton-primary"] p {
+        font-size: 13.8px !important;
+        line-height: 1.55 !important;
+        font-weight: 600 !important;
+        color: #E2EFE8 !important;
         margin: 0 !important;
     }
-    div[class*="st-key-tab_panel_2"] div[data-testid="stExpanderDetails"] {
-        padding: 16px 20px 20px 20px !important;
-        border-top: 1px solid #E3ECE7 !important;
+    div[class*="st-key-step_card_"] button[data-testid="stBaseButton-primary"] p strong {
+        font-size: 17.5px !important;
+        font-weight: 900 !important;
+        color: #FFFFFF !important;
+    }
+    div[class*="st-key-step_card_"] div[data-testid="stButton"] > button[kind="secondary"],
+    div[class*="st-key-step_card_"] button[data-testid="stBaseButton-secondary"] {
+        height: 112px !important;
+        min-height: 112px !important;
+        padding: 14px 16px !important;
+        border-radius: 14px !important;
+        background: #FFFFFF !important;
+        border: 1.5px solid #C8DDD2 !important;
+        box-shadow: 0 4px 12px rgba(27, 51, 40, 0.06) !important;
+    }
+    div[class*="st-key-step_card_"] div[data-testid="stButton"] > button[kind="secondary"]:hover,
+    div[class*="st-key-step_card_"] button[data-testid="stBaseButton-secondary"]:hover {
+        background: #EAF2EE !important;
+        border-color: #2E5A44 !important;
+        transform: translateY(-2px) !important;
+        box-shadow: 0 8px 18px rgba(46, 90, 68, 0.14) !important;
+    }
+    div[class*="st-key-step_card_"] div[data-testid="stButton"] > button[kind="secondary"] p,
+    div[class*="st-key-step_card_"] button[data-testid="stBaseButton-secondary"] p {
+        font-size: 13.8px !important;
+        line-height: 1.55 !important;
+        font-weight: 600 !important;
+        color: #5B7468 !important;
+        margin: 0 !important;
+    }
+    div[class*="st-key-step_card_"] button[data-testid="stBaseButton-secondary"] p strong {
+        font-size: 17.5px !important;
+        font-weight: 900 !important;
+        color: #1B3328 !important;
     }
     .nav-row-top {
         display: flex;
@@ -1294,27 +1321,52 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
     # MODE 3: Human-Thinking-Order Verification & High-Impact Action Guide
     # ==============================================================================
     else:
-        # STEP 1: 결론부터 한눈에! (다른 STEP들과 동일한 아코디언 디자인 · 기본 펼침)
-        with st.expander("✅ STEP 1 · 결론 먼저 보기 — '위험' 등급은 '안정'보다 실제로 28.5배 더 많이 무너졌다", expanded=True):
-            render_html(
-                """
-                <div style="background:#F8FAF9;border:1px solid #DCE7E1;border-radius:12px;padding:20px 24px;margin:0;">
-                  <div style="font-size:24px;font-weight:900;color:#1B3328;margin-bottom:10px;line-height:1.38;word-break:keep-all;">
-                    네. 2025년 실제 결과로 채점해 보니, '위험' 등급은 '안정'보다 실제로 <span style="color:#DC2626">28.5배</span> 더 많이 무너졌습니다.
-                  </div>
-                  <div style="font-size:17px;color:#2B4538;line-height:1.62;word-break:keep-all;">
-                    특히 <strong>"지금은 매출이 버티고 있는 곳"만 따로 채점해도 31.4배 차이</strong>가 났습니다.<br>
-                    <span style="font-size:15px;color:#5B7468;">(2022~2024년 2분기 학습 → 2024년 3분기 비움(누수 차단) → 2025년 실제 42,155건 채점)</span>
-                  </div>
-                </div>
-                """
-            )
+        # STEP 1: 상단 고정 핵심 결론 카드
         render_html(
-            '<div style="font-size:15px;font-weight:800;color:#2E5A44;margin:2px 0 0 4px;">👇 아래 STEP 2~5를 클릭하면 상세 성적표 · 핵심 인사이트 · 실전 활용법이 펼쳐집니다</div>'
+            """
+            <div style="background:#FFFFFF;border:1.5px solid #C8DDD2;border-radius:14px;padding:22px 26px;margin:0;box-shadow:0 3px 10px rgba(46,90,68,0.05);">
+              <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+                <span style="background:#EAF2EE;color:#2E5A44;border:1px solid #C2D8CC;font-size:13.5px;font-weight:900;padding:3px 12px;border-radius:999px;">✅ STEP 1 · 결론 먼저 보기</span>
+                <span style="font-size:14px;font-weight:700;color:#5B7468;">2022~2024년 2분기 학습 → 2024년 3분기 비움(누수 차단) → 2025년 실제 42,155건 채점</span>
+              </div>
+              <div style="font-size:23px;font-weight:900;color:#1B3328;margin-bottom:6px;line-height:1.38;word-break:keep-all;">
+                2025년 실제 검증 결과, AI '위험' 등급은 '안정'보다 실제로 <span style="color:#DC2626">28.5배</span> 더 많이 무너졌습니다.
+              </div>
+              <div style="font-size:16.5px;color:#2B4538;line-height:1.55;word-break:keep-all;">
+                특히 <strong>"지금은 매출이 버티고 있는 곳"만 따로 채점해도 31.4배 차이</strong>가 났습니다. 아래 4개 카드를 눌러 근거와 활용법을 확인해 보세요.
+              </div>
+            </div>
+            """
         )
 
-        # STEP 2: 증거 확인 (접기/펼치기 아코디언)
-        with st.expander("📊 STEP 2 · 실제 성적표 — 안정 1.0% vs 위험 29.0% · 3단계 정확도 개선 과정", expanded=False):
+        # 4칸 입체 카드 버튼 (STEP 2 ~ STEP 5 즉시 전환)
+        if "t3_step" not in st.session_state:
+            st.session_state.t3_step = 0
+
+        def _set_t3_step(idx_val: int) -> None:
+            st.session_state.t3_step = idx_val
+
+        t3_cards = [
+            "📊 STEP 2 · 실제 성적표  \n**28.5배 격차 · 68.9% 포착**  \n2025 검증 & 3단계 개선",
+            "💡 STEP 3 · 핵심 인사이트  \n**발달상권 3.3배 · D-6개월**  \n반직관 · 골든타임 · 4대 유형",
+            "🏪 STEP 4 · 실전 활용법  \n**창업 리스크 -28.0%p**  \n예비 창업자(메인) & 기관 3.4배",
+            "⚠️ STEP 5 · 꼭 알아둘 한계  \n**현장 3대 체크 필수**  \n상관≠인과 · 데이터 밖 변수",
+        ]
+        sc_cols = st.columns(4)
+        for c_idx, c_lbl in enumerate(t3_cards):
+            sc_cols[c_idx].button(
+                c_lbl,
+                key=f"step_card_{c_idx}",
+                type="primary" if st.session_state.t3_step == c_idx else "secondary",
+                width="stretch",
+                on_click=_set_t3_step,
+                args=(c_idx,),
+            )
+
+        cur_step = st.session_state.t3_step
+
+        # STEP 2: 증거 확인
+        if cur_step == 0:
             v1, v2 = st.columns([1.12, 1.0])
             with v1:
                 with st.container(border=True, key="card_val_chart", height=488):
@@ -1386,8 +1438,8 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
                         """
                     )
 
-        # STEP 3: 핵심 인사이트 (접기/펼치기 아코디언)
-        with st.expander("💡 STEP 3 · 데이터로 밝혀낸 핵심 인사이트 — 발달상권 3.3배 위험 · D-6개월 골든타임 · 4대 쇠퇴 유형", expanded=False):
+        # STEP 3: 핵심 인사이트
+        elif cur_step == 1:
             i1, i2 = st.columns([1.05, 1.0])
             with i1:
                 with st.container(border=True, key="card_ins_type", height=404):
@@ -1478,8 +1530,8 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
                     """
                 )
 
-        # STEP 4: 실전 활용 가이드 (접기/펼치기 아코디언)
-        with st.expander("🏪 STEP 4 · 실전 활용 가이드 — 예비 소자본 창업자 리스크 -28.0%p · 기관 예산 효율 3.4배", expanded=False):
+        # STEP 4: 실전 활용 가이드
+        elif cur_step == 2:
             act_main, act_ext = st.columns([1.35, 1.0])
             with act_main:
                 with st.container(border=True, key="card_act_main", height=412):
@@ -1528,15 +1580,17 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
                         """
                     )
 
-        # STEP 5: 정직한 한계 (접기/펼치기 아코디언)
-        with st.expander("⚠️ STEP 5 · 꼭 함께 알아둘 한계 — 상관≠인과 · 계약 전 현장 3대 체크 필수", expanded=False):
+        # STEP 5: 정직한 한계
+        else:
             render_html(
                 """
-                <div style="background:#FFFBEB;border:1px solid #FDE68A;border-radius:12px;padding:20px 24px;font-size:16.2px;color:#78350F;line-height:1.68;word-break:keep-all;margin:0;">
-                  <strong>상관관계 ≠ 인과관계:</strong>
+                <div style="background:#FFFBEB;border:1.5px solid #FDE68A;border-radius:14px;padding:24px 28px;font-size:16.5px;color:#78350F;line-height:1.72;word-break:keep-all;margin:0;">
+                  <div style="font-size:19px;font-weight:900;color:#92400E;margin-bottom:10px;">⚠️ 꼭 함께 알아둘 데이터 한계와 현장 검증 원칙</div>
+                  <strong>1. 상관관계 ≠ 인과관계:</strong>
                   이 AI는 과거 데이터에서 먼저 나타난 <strong>위험 조짐(선행 신호)</strong>을 찾아낼 뿐, 원인을 단정하지 않습니다.<br>
-                  개별 가게의 <strong>월세 · 권리금 · 배달 앱 매출 · 운영 역량</strong>은 공공데이터에 없으므로 계약 전 현장을 꼭 확인하세요.<br>
-                  <span style="font-size:14.5px;color:#92400E;">(데이터 출처: 서울열린데이터광장 「서울시 상권분석서비스」)</span>
+                  <strong>2. 공공데이터 밖 현장 3대 체크 필수:</strong>
+                  개별 가게의 <strong>실제 월세 · 권리금 · 배달 앱 매출 · 매장 운영 역량</strong>과 재개발 등 돌발 변수는 공공데이터에 없으므로 계약 전 반드시 현장을 직접 확인하세요.<br>
+                  <div style="margin-top:10px;font-size:14.5px;color:#92400E;">(데이터 출처: 서울열린데이터광장 「서울시 상권분석서비스」)</div>
                 </div>
                 """
             )
