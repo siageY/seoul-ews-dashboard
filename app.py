@@ -936,17 +936,6 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
             )
             x_scale = alt.Scale(domain=[x_min, x_max], zero=False, nice=False)
             x_axis = alt.Axis(values=x_ticks, format="d", title=x_title, titleFontSize=11.5, titlePadding=6)
-            stem_col = "#E2B8A6" if use_tier_color else "#A7C4B5"
-            stems = (
-                alt.Chart(top_n)
-                .mark_rule(strokeWidth=3.5, color=stem_col, opacity=0.9)
-                .encode(y=y_enc, x=alt.X("기준평균:Q", scale=x_scale, axis=x_axis), x2="평균위험:Q")
-            )
-            avg_rule = (
-                alt.Chart(pd.DataFrame({"avg": [ref_avg]}))
-                .mark_rule(color="#2E5A44", strokeDash=[5, 4], strokeWidth=1.8)
-                .encode(x=alt.X("avg:Q", scale=x_scale))
-            )
             if use_tier_color:
                 dot_color = alt.Color(
                     "등급:N",
@@ -963,8 +952,12 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
                     alt.Tooltip("주범업종:N", title="가장 위험한 업종"),
                 ]
             else:
-                # Neutral brand Deep Sage so district averages (31~35pt) never look like red '위험' (49.4pt+) dots
-                dot_color = alt.value("#2E5A44")
+                # Green gradient: deepest forest green for #1 (강남구) -> soft sage for lower ranks
+                dot_color = alt.Color(
+                    "평균위험:Q",
+                    scale=alt.Scale(range=["#86B49B", "#1B4332"]),
+                    legend=None,
+                )
                 dot_tooltip = [
                     alt.Tooltip("지역명:N", title=entity_label),
                     alt.Tooltip("평균위험:Q", format=".1f", title="평균 위험 지수(점)"),
@@ -973,6 +966,22 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
                     alt.Tooltip("위험상권수:Q", title="위험 등급 상권 수"),
                     alt.Tooltip("초과매출:Q", format="+.1f", title="업종 평균 대비 매출(%p)"),
                 ]
+            stem_col = "#E2B8A6" if use_tier_color else "#A7C4B5"
+            stems = (
+                alt.Chart(top_n)
+                .mark_rule(strokeWidth=3.5, color=stem_col, opacity=0.9)
+                .encode(
+                    y=y_enc,
+                    x=alt.X("기준평균:Q", scale=x_scale, axis=x_axis),
+                    x2="평균위험:Q",
+                    tooltip=dot_tooltip,
+                )
+            )
+            avg_rule = (
+                alt.Chart(pd.DataFrame({"avg": [ref_avg]}))
+                .mark_rule(color="#2E5A44", strokeDash=[5, 4], strokeWidth=1.8)
+                .encode(x=alt.X("avg:Q", scale=x_scale), tooltip=alt.value(None))
+            )
             dots = (
                 alt.Chart(top_n)
                 .mark_circle(size=220, opacity=1.0, stroke="#FFFFFF", strokeWidth=1.8)
@@ -981,7 +990,7 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
             labels = (
                 alt.Chart(top_n)
                 .mark_text(align="left", dx=10, fontSize=12.6, fontWeight="bold", color="#1B3328")
-                .encode(y=y_enc, x=alt.X("평균위험:Q", scale=x_scale), text="점수라벨:N")
+                .encode(y=y_enc, x=alt.X("평균위험:Q", scale=x_scale), text="점수라벨:N", tooltip=dot_tooltip)
             )
             return (
                 (avg_rule + stems + dots + labels)
@@ -1085,6 +1094,13 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
                 )
                 bx_scale = alt.Scale(domain=[33.6, 42.2], zero=False)
                 by_scale = alt.Scale(domain=[3.2, 13.0], zero=False)
+                ind_tooltip = [
+                    alt.Tooltip("서비스_업종_코드_명:N", title="업종"),
+                    alt.Tooltip("평균위험:Q", format=".1f", title="평균 위험 지수(점)"),
+                    alt.Tooltip("위험비율:Q", format=".1f", title="위험 등급 상권 비율(%)"),
+                    alt.Tooltip("위험상권수:Q", title="위험 등급 상권 수"),
+                    alt.Tooltip("상권수:Q", title="서울 분석 상권 수"),
+                ]
                 bubbles = (
                     alt.Chart(ind_top)
                     .mark_circle(opacity=0.82, stroke="#FFFFFF", strokeWidth=2)
@@ -1098,13 +1114,7 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
                         y=alt.Y("위험비율:Q", scale=by_scale, title="위험 등급 상권 비율 (%)"),
                         size=alt.Size("상권수:Q", scale=alt.Scale(range=[260, 1450]), legend=None),
                         color=alt.Color("평균위험:Q", scale=alt.Scale(scheme="orangered"), legend=None),
-                        tooltip=[
-                            alt.Tooltip("서비스_업종_코드_명:N", title="업종"),
-                            alt.Tooltip("평균위험:Q", format=".1f", title="평균 위험 지수(점)"),
-                            alt.Tooltip("위험비율:Q", format=".1f", title="위험 등급 상권 비율(%)"),
-                            alt.Tooltip("위험상권수:Q", title="위험 등급 상권 수"),
-                            alt.Tooltip("상권수:Q", title="서울 분석 상권 수"),
-                        ],
+                        tooltip=ind_tooltip,
                     )
                 )
                 b_lbls = (
@@ -1114,6 +1124,7 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
                         x=alt.X("평균위험:Q", scale=bx_scale),
                         y=alt.Y("위험비율:Q", scale=by_scale),
                         text="서비스_업종_코드_명:N",
+                        tooltip=ind_tooltip,
                     )
                 )
                 st.altair_chart(
@@ -1442,16 +1453,18 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
                             y=alt.Y("쇠퇴율:Q", title="실제 1~2분기 뒤 쇠퇴율 (%)", scale=alt.Scale(domain=[0, 35]), axis=alt.Axis(labelFontSize=13.5, titleFontSize=14)),
                             xOffset="구간:N",
                         )
+                        cal_tooltip = ["위험등급", "구간", alt.Tooltip("쇠퇴율:Q", format=".2f", title="실제 쇠퇴율(%)")]
                         bars_c = base_c.mark_bar(cornerRadiusTopLeft=5, cornerRadiusTopRight=5).encode(
                             color=alt.Color(
                                 "구간:N",
                                 scale=alt.Scale(domain=["2025년 전체 (28.5배)", "당시 겉매출 버티던 곳 (31.4배)"], range=["#2E5A44", "#DC2626"]),
                                 legend=alt.Legend(orient="top", title=None, labelFontSize=14),
                             ),
-                            tooltip=["위험등급", "구간", alt.Tooltip("쇠퇴율:Q", format=".2f", title="실제 쇠퇴율(%)")],
+                            tooltip=cal_tooltip,
                         )
                         txt_c = base_c.mark_text(dy=-8, fontSize=13, fontWeight="bold", color="#1B3328").encode(
-                            text=alt.Text("쇠퇴율:Q", format=".1f")
+                            text=alt.Text("쇠퇴율:Q", format=".1f"),
+                            tooltip=cal_tooltip,
                         )
                         st.altair_chart(
                             (bars_c + txt_c).properties(height=320, autosize=alt.AutoSizeParams(type="fit", contains="padding")),
