@@ -661,7 +661,7 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
                     )
                     st.pydeck_chart(
                         deck,
-                        height=474,
+                        height=512,
                         selection_mode="single-object",
                         on_select="rerun",
                         key="seoul_map",
@@ -688,9 +688,9 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
                     }[m_type]
                     render_html(
                         f"""
-                        <div style="font-size:12px;color:#3E574B;background:#F5F8F6;border:1px solid #DCE7E1;border-radius:8px;padding:8px 12px;margin-top:8px;line-height:1.5;word-break:keep-all;">
-                          <div style="margin-bottom:3px;">{type_guide}</div>
-                          <div style="color:#5B7468;font-size:11.6px;">💡 자치구를 클릭하면 노란색으로 강조되며 오른쪽 아래에 위험 상권 TOP 7이 표시됩니다. (확대·축소는 마우스 스크롤)</div>
+                        <div style="font-size:13.5px;color:#3E574B;background:#F5F8F6;border:1px solid #DCE7E1;border-radius:10px;padding:10px 14px;margin-top:4px;line-height:1.55;word-break:keep-all;">
+                          <div style="margin-bottom:4px;">{type_guide}</div>
+                          <div style="color:#5B7468;font-size:12.6px;">💡 자치구를 클릭하면 노란색으로 강조되며 오른쪽 아래에 위험 상권 TOP 7이 표시됩니다. (확대·축소는 마우스 스크롤)</div>
                         </div>
                         """
                     )
