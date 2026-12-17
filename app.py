@@ -13,6 +13,7 @@ import numpy as np
 import pandas as pd
 import pydeck as pdk
 import streamlit as st
+import streamlit.components.v1 as components
 
 st.set_page_config(
     page_title="서울 상권 위험 신호 지도 — 3~6개월 전 쇠퇴 예측",
@@ -1568,6 +1569,34 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
                     </div>
                     """
                 )
+
+            components.html(
+                """
+                <script>
+                (function() {
+                  const pWin = window.parent;
+                  const pDoc = pWin.document;
+                  if (pWin.__t3ExpanderScrollBound) return;
+                  pWin.__t3ExpanderScrollBound = true;
+                  pDoc.addEventListener("toggle", function(e) {
+                    const el = e.target;
+                    if (!el || el.tagName !== "DETAILS" || !el.open) return;
+                    if (!el.closest('div[class*="st-key-tab_panel_2"]')) return;
+                    setTimeout(function() {
+                      const rect = el.getBoundingClientRect();
+                      const vh = pWin.innerHeight || pDoc.documentElement.clientHeight;
+                      if (rect.height <= vh - 32) {
+                        el.scrollIntoView({ behavior: "smooth", block: "end" });
+                      } else {
+                        el.scrollIntoView({ behavior: "smooth", block: "start" });
+                      }
+                    }, 120);
+                  }, true);
+                })();
+                </script>
+                """,
+                height=0,
+            )
 
 # ── Global Footer (Visible on ALL 3 Tabs) ──
 render_html(
