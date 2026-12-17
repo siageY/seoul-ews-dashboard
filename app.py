@@ -490,12 +490,13 @@ render_html(
     <div class="nav-hero">
       <div class="nav-row-top">
         <div class="nav-title">서울 상권 위험 신호 대시보드</div>
-        <div class="nav-pill">✓ AI 검증 완료 · 안정 대비 28.5배 (매출 버티던 곳 31.4배)</div>
+        <div class="nav-pill">✓ 2025년 백테스트 검증 · 안정 대비 28.5배 (매출 버티던 곳 31.4배)</div>
       </div>
       <div class="nav-row-bot">
-        <div class="nav-sub">매출만 보면 아직 멀쩡해 보이는 동네도, <strong>9개월째 문 닫는 가게가 늘고 손님이 줄고 있다면</strong> 3~6개월 뒤 무너질 위험 신호를 미리 포착할 수 있습니다.</div>
+        <div class="nav-sub">겉매출이 버티는 상권도 <strong>최근 3분기(9개월) 누적 초과 폐업과 손님 감소</strong>가 쌓이면 3~6개월 뒤 쇠퇴 위험이 커집니다. (2025년 검증: 상위 20% 경보로 실제 쇠퇴의 68.9% 사전 포착)</div>
         <div class="nav-meta">2025년 4분기 기준 · 2026년 상반기 예측</div>
       </div>
+      <div style="margin-top:8px;padding-top:8px;border-top:1px solid #E5ECE8;font-size:12.8px;color:#5B7468;">※ <strong>'쇠퇴' 기준:</strong> 향후 1~2분기(3~6개월) 내 ① 2분기 연속 동종업종 평균 초과 폐업 + ② 점포당 매출 평균 대비 -15%p 이상 동시 하락</div>
     </div>
     """
 )
@@ -504,7 +505,7 @@ render_html(
 NAV_TABS = [
     "🎯 1. 위험 상권 TOP 5 & 서울 지도",
     "⚡ 2. 두 상권 1:1 나란히 비교하기",
-    "✅ 3. AI 검증 결과 & 실전 활용법",
+    "✅ 3. 모델 검증 결과 & 실전 활용법",
 ]
 if "nav_mode" not in st.session_state:
     st.session_state.nav_mode = NAV_TABS[0]
@@ -568,7 +569,7 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
                 )
             with st.container(border=True, key="card_kpi_3", height=144):
                 render_html(
-                    f"""<div class="kpi-wrap" title="2025년 실제 검증: AI 위험 상위 20%만 점검해도 실제 쇠퇴 상권의 68.9%(10곳 중 약 7곳)를 3~6개월 전 미리 발견">
+                    f"""<div class="kpi-wrap" title="2025년 실제 검증: 위험 상위 20%만 점검해도 실제 쇠퇴 상권의 68.9%(10곳 중 약 7곳)를 3~6개월 전 미리 발견">
                       <div>
                         <div class="kpi-k">실제 쇠퇴 미리 찾아낸 비율</div>
                         <div class="kpi-v" style="color:#0D9488">68.9%</div>
@@ -641,7 +642,7 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
                     </table>
                     <div style="font-size:14.5px;color:#2B4538;margin-top:26px;line-height:1.65;background:#F5F8F6;border:1px solid #DCE7E1;border-radius:10px;padding:12px 16px;">
                       <div><span class="pill p-경계">버팀·위험 1위</span> <strong>발산역(마곡)</strong>: 매출은 버티나(+0.9%p) 서울 주요 상권 중 쇠퇴 위험 1위</div>
-                      <div style="margin-top:6px;color:#4A6357;font-size:14px;">※ 위험지수(0~100점)는 AI 상대 점수이며, 명동 같은 상업 밀집지는 실제 상가 월세를 현장에서 꼭 확인하세요.</div>
+                      <div style="margin-top:6px;color:#4A6357;font-size:14px;">※ 위험지수(0~100점)는 상대 점수이며, 명동 같은 상업 밀집지는 실제 상가 월세를 현장에서 꼭 확인하세요.</div>
                     </div>
                     """
                 )
@@ -710,7 +711,7 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
                 mdf["tip_title"] = mdf["상권_코드_명"].astype(str)
                 mdf["tip_sub"] = mdf["자치구_명"].astype(str) + " " + mdf["행정동_명"].astype(str) + " · " + mdf["상권_구분_코드_명"].astype(str)
                 mdf["tip_line1"] = (
-                    "AI 등급: " + mdf["지도_위험등급"].astype(str) + " (위험 지수 "
+                    "위험 등급: " + mdf["지도_위험등급"].astype(str) + " (위험 지수 "
                     + mdf["종합위험확률_%"].map(lambda x: f"{x:.1f}점") + ")"
                 )
                 mdf["tip_line2"] = (
@@ -887,7 +888,7 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
                 dot_tooltip = [
                     alt.Tooltip("지역명:N", title="상권명"),
                     alt.Tooltip("행정동:N", title="행정동"),
-                    alt.Tooltip("등급:N", title="AI 등급"),
+                    alt.Tooltip("등급:N", title="위험 등급"),
                     alt.Tooltip("평균위험:Q", format=".1f", title="위험 지수(점)"),
                     alt.Tooltip("평균대비:Q", format="+.1f", title="구 평균 대비(점)"),
                     alt.Tooltip("초과매출:Q", format="+.1f", title="업종 평균 대비 매출(%p)"),
@@ -1047,30 +1048,30 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
         with b3:
             with st.container(border=True, key="card_shap", height=448):
                 st.markdown(
-                    '<div class="sec-head">🔍 AI가 위험을 판단하는 기준 TOP 4 <span class="sec-tag">영향력 순 (SHAP)</span></div>',
+                    '<div class="sec-head">🔍 위험 판단 핵심 기준 TOP 4 <span class="sec-tag" title="SHAP 절댓값 평균(mean |SHAP|) 기준, 1위=100 상대 지수">판단 영향력 순</span></div>',
                     unsafe_allow_html=True,
                 )
                 render_html(
                     """
                     <div style="display:flex;flex-direction:column;justify-content:space-between;height:282px;padding:4px 0;box-sizing:border-box;">
                       <div style="font-size:13.5px;color:#536B60;margin:0;">
-                        막대가 길고 숫자가 클수록 상권 위험 점수를 크게 올리는 신호입니다.
+                        막대가 길수록 위험·안정을 가를 때 가장 크게 참고하는 판단 기준입니다. (1위=100 상대 크기)
                       </div>
-                      <div>
-                        <div style="display:flex;justify-content:space-between;font-size:14.5px;"><span><strong>1. 동일 업종 평균보다 폐업이 많음</strong></span><strong style="color:#1B3328">영향력 0.650</strong></div>
+                      <div title="SHAP 절댓값 평균: 0.650">
+                        <div style="display:flex;justify-content:space-between;font-size:14.2px;"><span><strong>1. [이번 분기 폐업]</strong> 동일 업종 평균보다 폐업이 많음</span><strong style="color:#1B3328">100 (기준)</strong></div>
                         <div class="bar-bg" style="height:10px"><div class="bar-fill-red" style="width:100%;background:#2E5A44"></div></div>
                       </div>
-                      <div>
-                        <div style="display:flex;justify-content:space-between;font-size:14.5px;"><span><strong>2. 동네 폐업건수가 3분기 연속 늘어남</strong></span><strong style="color:#2B4538">0.295</strong></div>
-                        <div class="bar-bg" style="height:10px"><div class="bar-fill-red" style="width:46%;background:#4A745E"></div></div>
+                      <div title="SHAP 절댓값 평균: 0.295">
+                        <div style="display:flex;justify-content:space-between;font-size:14.2px;"><span><strong>2. [최근 3분기(9개월) 누적]</strong> 평균 초과 폐업 반복</span><strong style="color:#2B4538">45</strong></div>
+                        <div class="bar-bg" style="height:10px"><div class="bar-fill-red" style="width:45%;background:#4A745E"></div></div>
                       </div>
-                      <div>
-                        <div style="display:flex;justify-content:space-between;font-size:14.5px;"><span><strong>3. 동일 업종 평균보다 매출이 빨리 꺾임</strong></span><strong style="color:#2B4538">0.270</strong></div>
+                      <div title="SHAP 절댓값 평균: 0.270">
+                        <div style="display:flex;justify-content:space-between;font-size:14.2px;"><span><strong>3. [전년 대비 매출]</strong> 동일 업종 평균보다 매출이 빨리 꺾임</span><strong style="color:#2B4538">42</strong></div>
                         <div class="bar-bg" style="height:10px"><div class="bar-fill-red" style="width:42%;background:#668E79"></div></div>
                       </div>
-                      <div>
-                        <div style="display:flex;justify-content:space-between;font-size:14.5px;"><span><strong>4. 6개월 전부터 이미 매출이 부진했음</strong></span><strong style="color:#4A6357">0.178</strong></div>
-                        <div class="bar-bg" style="height:10px"><div class="bar-fill-red" style="width:28%;background:#84A795"></div></div>
+                      <div title="SHAP 절댓값 평균: 0.178">
+                        <div style="display:flex;justify-content:space-between;font-size:14.2px;"><span><strong>4. [2분기(6개월) 전 매출]</strong> 반년 전부터 이미 매출 부진</span><strong style="color:#4A6357">27</strong></div>
+                        <div class="bar-bg" style="height:10px"><div class="bar-fill-red" style="width:27%;background:#84A795"></div></div>
                       </div>
                     </div>
                     """
@@ -1184,7 +1185,7 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
                           <tr><td class="k">업종 평균 대비 폐업률</td><td class="v">{row_a['가중_초과실효폐업률']:+.2f}%p</td></tr>
                           <tr><td class="k">전체 점포 수 / 주변 집값</td><td class="v">{int(row_a['전체점포수']):,}개 / {row_a['아파트시가_억']:.1f}억</td></tr>
                           <tr><td class="k">가장 위험한 업종</td><td class="v" style="color:#DC2626">{culprit_a}</td></tr>
-                          <tr><td class="k">AI가 꼽은 주요 이유</td><td class="v" style="font-size:13.6px">{reason_a}</td></tr>
+                          <tr><td class="k">주요 판단 근거</td><td class="v" style="font-size:13.6px">{reason_a}</td></tr>
                         </table></div>"""
                     )
                 with x2:
@@ -1204,7 +1205,7 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
                           <tr><td class="k">업종 평균 대비 폐업률</td><td class="v">{row_b['가중_초과실효폐업률']:+.2f}%p</td></tr>
                           <tr><td class="k">전체 점포 수 / 주변 집값</td><td class="v">{int(row_b['전체점포수']):,}개 / {row_b['아파트시가_억']:.1f}억</td></tr>
                           <tr><td class="k">가장 위험한 업종</td><td class="v" style="color:#059669">{culprit_b}</td></tr>
-                          <tr><td class="k">AI가 꼽은 주요 이유</td><td class="v" style="font-size:13.6px">{reason_b}</td></tr>
+                          <tr><td class="k">주요 판단 근거</td><td class="v" style="font-size:13.6px">{reason_b}</td></tr>
                         </table></div>"""
                     )
                 with x2:
@@ -1464,7 +1465,7 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
                               </div>
                               <div style="display:flex;align-items:center;gap:14px;background:#FFF7ED;border:1px solid #FDBA74;border-radius:10px;padding:12px 16px;font-size:17px;line-height:1.45;">
                                 <span style="min-width:110px;font-weight:900;color:#C2410C;">D-3개월</span>
-                                <span style="color:#1B3328;">AI <strong>'경계·위험' 경보 발령</strong><br><span style="font-size:14.8px;color:#9A3412;">(매출 버팀 착시 막바지)</span></span>
+                                <span style="color:#1B3328;"><strong>'경계·위험' 조기 경보 발령</strong><br><span style="font-size:14.8px;color:#9A3412;">(매출 버팀 착시 막바지)</span></span>
                               </div>
                               <div style="display:flex;align-items:center;gap:14px;background:#FEF2F2;border:1px solid #FCA5A5;border-radius:10px;padding:12px 16px;font-size:17px;line-height:1.45;">
                                 <span style="min-width:110px;font-weight:900;color:#DC2626;">D-Day</span>
@@ -1561,7 +1562,7 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
                     <div style="background:#FFFBEB;border:1.5px solid #FDE68A;border-radius:14px;padding:24px 28px;font-size:19px;color:#78350F;line-height:1.72;word-break:keep-all;margin:0;">
                       <div style="font-size:22px;font-weight:900;color:#92400E;margin-bottom:14px;">⚠️ 꼭 함께 알아둘 데이터 한계와 올바른 해석 원칙 (4가지)</div>
                       <div style="margin-bottom:10px;"><strong>1. 상관관계 ≠ 인과관계:</strong>
-                      이 AI는 과거 데이터에서 먼저 나타난 <strong>위험 조짐(선행 신호)</strong>을 찾아낼 뿐, 특정 지표가 쇠퇴의 직접 원인이라고 단정하지 않습니다.</div>
+                      이 조기 경보 모델은 과거 데이터에서 먼저 나타난 <strong>위험 조짐(선행 신호)</strong>을 찾아낼 뿐, 특정 지표가 쇠퇴의 직접 원인이라고 단정하지 않습니다.</div>
                       <div style="margin-bottom:10px;"><strong>2. 공공데이터 밖 현장 3대 체크 필수:</strong>
                       개별 가게의 <strong>실제 월세 · 권리금 · 배달 앱 매출</strong>과 재개발·금리 같은 돌발 변수는 공공데이터에 없으므로 계약 전 반드시 현장을 직접 확인하세요.</div>
                       <div style="margin-bottom:10px;"><strong>3. 상권·업종 평균 진단 (개별 매장 예외):</strong>
