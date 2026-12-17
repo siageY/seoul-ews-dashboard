@@ -86,10 +86,15 @@ st.markdown(
         overflow-y: auto !important;
     }
     div[class*="st-key-card_"] .stElementContainer,
+    div[class*="st-key-card_"] div[data-testid="stMarkdownContainer"],
     div[class*="st-key-card_"] div[data-testid="stMarkdownContainer"] > p,
     div[class*="st-key-card_"] div[data-testid="stVegaLiteChart"],
     div[class*="st-key-card_"] div[data-testid="stDeckGlJsonChart"] {
         margin: 0 !important;
+        padding-bottom: 0 !important;
+    }
+    div[data-testid="stMarkdownContainer"] {
+        margin-bottom: 0 !important;
     }
     .nav-row-top {
         display: flex;
@@ -166,15 +171,15 @@ st.markdown(
     }
     .kpi-wrap {
         display: flex; justify-content: space-between; align-items: center;
-        gap: 12px;
+        gap: 10px;
         height: 102px;
         min-height: 102px;
         padding: 0;
         box-sizing: border-box;
     }
-    .kpi-k { font-size: 14.5px; font-weight: 800; color: #4A6357; letter-spacing: -0.1px; }
-    .kpi-v { font-size: 33px; font-weight: 900; color: #1B3328; line-height: 1.18; margin: 5px 0; letter-spacing: -0.5px; }
-    .kpi-s { font-size: 14px; color: #4A6357; font-weight: 500; }
+    .kpi-k { font-size: 13.8px; font-weight: 800; color: #4A6357; letter-spacing: -0.45px; white-space: nowrap; }
+    .kpi-v { font-size: 32px; font-weight: 900; color: #1B3328; line-height: 1.15; margin: 5px 0; letter-spacing: -0.5px; }
+    .kpi-s { font-size: 13.5px; color: #4A6357; font-weight: 500; white-space: nowrap; }
     .sec-head {
         font-size: 16.5px; font-weight: 900; color: #1B3328;
         display: flex; justify-content: space-between; align-items: center;
@@ -423,7 +428,7 @@ def _set_nav_mode(target: str) -> None:
 
 
 render_html(
-    '<div style="font-size:12.5px;font-weight:800;color:#4A6357;margin:0 0 0 2px;">👇 보고 싶은 화면을 골라 눌러 보세요</div>'
+    '<div style="font-size:13px;font-weight:800;color:#4A6357;margin:4px 0 0 2px;">👇 보고 싶은 화면을 골라 눌러 보세요</div>'
 )
 nav_cols = st.columns(3)
 for idx, label in enumerate(NAV_TABS):
@@ -710,7 +715,7 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
                     )
                     st.pydeck_chart(
                         deck,
-                        height=530,
+                        height=514,
                         selection_mode="single-object",
                         on_select="rerun",
                         key="seoul_map",
@@ -737,7 +742,7 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
                     }[m_type]
                     render_html(
                         f"""
-                        <div class="card-note" style="min-height:80px;display:flex;flex-direction:column;justify-content:center;">
+                        <div class="card-note" style="height:96px;display:flex;flex-direction:column;justify-content:center;">
                           <div style="margin-bottom:4px;">{type_guide}</div>
                           <div style="color:#5B7468;font-size:12.8px;">💡 자치구를 클릭하면 노란색으로 강조되며 오른쪽 아래에 위험 상권 TOP 7이 표시됩니다. (확대·축소는 마우스 스크롤)</div>
                         </div>
