@@ -188,16 +188,20 @@ st.markdown(
         box-shadow: 0 4px 12px rgba(46, 90, 68, 0.14) !important;
     }
     /* 2-line Preset Comparison Buttons in Tab 2 (Topic on Line 1, Regions on Line 2) */
-    div[class*="st-key-preset_cmp_"] button {
-        height: 68px !important;
-        min-height: 68px !important;
-        padding: 9px 14px !important;
+    div[class*="st-key-preset_cmp_"] div[data-testid="stButton"] > button[kind="secondary"],
+    div[class*="st-key-preset_cmp_"] button[data-testid="stBaseButton-secondary"] {
+        height: 74px !important;
+        min-height: 74px !important;
+        padding: 12px 16px !important;
+        border-radius: 12px !important;
     }
-    div[class*="st-key-preset_cmp_"] button p {
-        font-size: 14.5px !important;
-        line-height: 1.45 !important;
-        font-weight: 600 !important;
+    div[class*="st-key-preset_cmp_"] div[data-testid="stButton"] > button[kind="secondary"] p,
+    div[class*="st-key-preset_cmp_"] button[data-testid="stBaseButton-secondary"] p {
+        font-size: 14px !important;
+        line-height: 1.55 !important;
+        font-weight: 700 !important;
         color: #4A6357 !important;
+        margin: 0 !important;
     }
     div[class*="st-key-preset_cmp_"] button p strong {
         font-size: 16px !important;
@@ -1102,42 +1106,62 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
             """
         )
 
+        def svg_big_donut(pct: float, color: str, subtitle: str = "위험 지수", size: int = 186) -> str:
+            val = float(np.clip(pct, 0, 100))
+            r = 72
+            c = 2 * np.pi * r
+            dash = c * (val / 100.0)
+            return (
+                f'<div style="height:232px;display:flex;align-items:center;justify-content:center;">'
+                f'<svg width="{size}" height="{size}" viewBox="0 0 180 180" style="display:block;">'
+                f'<circle cx="90" cy="90" r="{r}" fill="none" stroke="#E6EEE9" stroke-width="16"/>'
+                f'<circle cx="90" cy="90" r="{r}" fill="none" stroke="{color}" stroke-width="16" '
+                f'stroke-dasharray="{dash:.1f} {c:.1f}" stroke-linecap="round" transform="rotate(-90 90 90)"/>'
+                f'<text x="90" y="88" text-anchor="middle" font-size="29" font-weight="900" fill="{color}">{val:.1f}점</text>'
+                f'<text x="90" y="112" text-anchor="middle" font-size="13.5" font-weight="700" fill="#64748B">{subtitle}</text>'
+                f'</svg></div>'
+            )
+
         c_a, c_b = st.columns(2)
         with c_a:
             with st.container(border=True, key="card_cmp_a", height=320):
                 ta = str(row_a["지도_위험등급"])
                 rk_a_tag = f" · 위험 {rank_map[trd_a]}위" if trd_a in rank_map and rank_map[trd_a] <= 20 else ""
                 st.markdown(f'<div class="sec-head" style="font-size:18px;">🔴 A. {trd_a} ({row_a["자치구_명"]} · {row_a["상권_구분_코드_명"]}{rk_a_tag}) <span class="pill p-{ta}" style="font-size:14px;">{ta}</span></div>', unsafe_allow_html=True)
-                x1, x2 = st.columns([1.9, 1])
+                x1, x2 = st.columns([1.65, 1])
                 with x1:
                     render_html(
-                        f"""<table class="mini-tbl">
+                        f"""<div style="height:232px;display:flex;align-items:center;">
+                        <table class="mini-tbl">
                           <tr><td class="k">업종 평균 대비 매출</td><td class="v">{row_a['가중_초과점포당매출_yoy']:+.1f}%p</td></tr>
                           <tr><td class="k">업종 평균 대비 폐업률</td><td class="v">{row_a['가중_초과실효폐업률']:+.2f}%p</td></tr>
                           <tr><td class="k">전체 점포 수 / 주변 집값</td><td class="v">{int(row_a['전체점포수']):,}개 / {row_a['아파트시가_억']:.1f}억</td></tr>
                           <tr><td class="k">가장 위험한 업종</td><td class="v" style="color:#DC2626">{culprit_a}</td></tr>
                           <tr><td class="k">AI가 꼽은 주요 이유</td><td class="v" style="font-size:13.6px">{reason_a}</td></tr>
-                        </table>"""
+                        </table></div>"""
                     )
-                x2.altair_chart(make_donut_gauge(row_a["종합위험확률_%"], "#DC2626", "위험 지수"), width="content")
+                with x2:
+                    render_html(svg_big_donut(row_a["종합위험확률_%"], "#DC2626", "위험 지수", size=186))
 
         with c_b:
             with st.container(border=True, key="card_cmp_b", height=320):
                 tb = str(row_b["지도_위험등급"])
                 rk_b_tag = f" · 위험 {rank_map[trd_b]}위" if trd_b in rank_map and rank_map[trd_b] <= 20 else ""
                 st.markdown(f'<div class="sec-head" style="font-size:18px;">🟢 B. {trd_b} ({row_b["자치구_명"]} · {row_b["상권_구분_코드_명"]}{rk_b_tag}) <span class="pill p-{tb}" style="font-size:14px;">{tb}</span></div>', unsafe_allow_html=True)
-                x1, x2 = st.columns([1.9, 1])
+                x1, x2 = st.columns([1.65, 1])
                 with x1:
                     render_html(
-                        f"""<table class="mini-tbl">
+                        f"""<div style="height:232px;display:flex;align-items:center;">
+                        <table class="mini-tbl">
                           <tr><td class="k">업종 평균 대비 매출</td><td class="v">{row_b['가중_초과점포당매출_yoy']:+.1f}%p</td></tr>
                           <tr><td class="k">업종 평균 대비 폐업률</td><td class="v">{row_b['가중_초과실효폐업률']:+.2f}%p</td></tr>
                           <tr><td class="k">전체 점포 수 / 주변 집값</td><td class="v">{int(row_b['전체점포수']):,}개 / {row_b['아파트시가_억']:.1f}억</td></tr>
                           <tr><td class="k">가장 위험한 업종</td><td class="v" style="color:#059669">{culprit_b}</td></tr>
                           <tr><td class="k">AI가 꼽은 주요 이유</td><td class="v" style="font-size:13.6px">{reason_b}</td></tr>
-                        </table>"""
+                        </table></div>"""
                     )
-                x2.altair_chart(make_donut_gauge(row_b["종합위험확률_%"], "#059669", "위험 지수"), width="content")
+                with x2:
+                    render_html(svg_big_donut(row_b["종합위험확률_%"], "#059669", "위험 지수", size=186))
 
         # Overlaid 5-Year Trajectory Comparison
         ha = hist[hist["상권_코드"] == row_a["상권_코드"]].groupby(["기준_년분기_코드", "분기라벨"], as_index=False).agg(매출=("점포당매출_만원", "median"), 폐업률=("실효폐업률", "mean"))
