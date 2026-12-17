@@ -243,15 +243,18 @@ st.markdown(
     }
     .kpi-wrap {
         display: flex; justify-content: space-between; align-items: center;
-        gap: 10px;
+        gap: 8px;
+        width: 100%;
         height: 102px;
         min-height: 102px;
         padding: 0;
         box-sizing: border-box;
     }
-    .kpi-k { font-size: 13.8px; font-weight: 800; color: #4A6357; letter-spacing: -0.45px; white-space: nowrap; }
+    .kpi-wrap > div:first-child { min-width: 0; flex: 1; }
+    .kpi-wrap > svg { flex-shrink: 0; margin-left: auto; }
+    .kpi-k { font-size: 13.6px; font-weight: 800; color: #4A6357; letter-spacing: -0.45px; white-space: nowrap; }
     .kpi-v { font-size: 32px; font-weight: 900; color: #1B3328; line-height: 1.15; margin: 5px 0; letter-spacing: -0.5px; }
-    .kpi-s { font-size: 13.5px; color: #4A6357; font-weight: 500; white-space: nowrap; }
+    .kpi-s { font-size: 12.6px; color: #4A6357; font-weight: 500; letter-spacing: -0.35px; white-space: nowrap; }
     .sec-head {
         font-size: 16.5px; font-weight: 900; color: #1B3328;
         display: flex; justify-content: space-between; align-items: center;
@@ -323,21 +326,16 @@ st.markdown(
     .mini-tbl td.k { color: #4A6357; font-weight: 600; white-space: nowrap; }
     .mini-tbl td.v { text-align: right; font-weight: 800; color: #1B3328; }
     .vs-txt { text-align: center; font-size: 20px; font-weight: 900; color: #4A6357; padding-top: 76px; }
-    /* Match multiselect tier tags to exact map dot colors */
-    div[class*="st-key-map_tiers"] span[data-baseweb="tag"] {
-        background-color: #E2ECE7 !important; color: #1B3328 !important; font-weight: 700 !important;
+    /* Neutral sage styling for multiselect tier tags so they are never misleadingly all-red */
+    div[class*="st-key-map_tiers"] span[data-baseweb="tag"],
+    div[data-testid="stMultiSelect"] span[data-baseweb="tag"] {
+        background-color: #EAF2EE !important;
+        color: #1B3328 !important;
+        border: 1px solid #C5D8CE !important;
+        font-weight: 700 !important;
     }
-    div[class*="st-key-map_tiers"] span[data-baseweb="tag"]:has(span[title="안정"]) {
-        background-color: #10B981 !important; color: #FFFFFF !important;
-    }
-    div[class*="st-key-map_tiers"] span[data-baseweb="tag"]:has(span[title="주의"]) {
-        background-color: #F59E0B !important; color: #FFFFFF !important;
-    }
-    div[class*="st-key-map_tiers"] span[data-baseweb="tag"]:has(span[title="경계"]) {
-        background-color: #F97316 !important; color: #FFFFFF !important;
-    }
-    div[class*="st-key-map_tiers"] span[data-baseweb="tag"]:has(span[title="위험"]) {
-        background-color: #DC2626 !important; color: #FFFFFF !important;
+    div[data-testid="stMultiSelect"] span[data-baseweb="tag"] svg {
+        fill: #4A6357 !important;
     }
     </style>
     """,
@@ -602,7 +600,7 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
                       <div>
                         <div class="kpi-k">위험 등급, 안정보다 더 많이 쇠퇴</div>
                         <div class="kpi-v" style="color:#059669">28.5배</div>
-                        <div class="kpi-s">위험 <strong>29.0%</strong> vs 안정 <strong>1.0%</strong> (버팀 31.4배)</div>
+                        <div class="kpi-s">위험 <strong>29.0%</strong> vs 안정 <strong>1.0%</strong> · 버팀 31.4배</div>
                       </div>
                       {svg_ring(92.0, "#059669", "28.5x", size=64)}
                     </div>"""
@@ -617,11 +615,11 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
                 top5 = summary["top5_2026h1"]
                 # Upgraded realistic alternatives (same district type + similar apt price + proximity + same culprit industry safe)
                 _alt_override = {
-                    "용산전자상가(용산역)": ("서울시청", 13.1, "중구 · 4.1km · 핸드폰 안정 · 아파트 3.6억"),
-                    "개화산역 1번": ("송정역 3번", 17.8, "강서구 · 1.7km · 호프 안정 · 아파트 1.3억"),
+                    "용산전자상가(용산역)": ("서울시청", 13.1, "중구 · 4.1km · 핸드폰 안정 · 3.6억"),
+                    "개화산역 1번": ("송정역 3번", 17.8, "강서구 · 1.7km · 호프 안정 · 1.3억"),
                     "발산역(마곡)": ("노량진역(노량진)", 15.2, "동작구 · 아파트 2.2억 · 2번 탭 비교"),
-                    "길음역 8번": ("송천초등학교", 11.1, "강북구 · 0.8km · 학원 안정 · 아파트 2.0억"),
-                    "유진상가": ("인왕시장(홍제)", 12.3, "서대문구 · 0.1km · 청과상 안정 · 아파트 2.2억"),
+                    "길음역 8번": ("송천초등학교", 11.1, "강북구 · 0.8km · 학원 안정 · 2.0억"),
+                    "유진상가": ("인왕시장(홍제)", 12.3, "서대문구 · 0.1km · 청과상 안정 · 2.2억"),
                 }
                 rows_html = []
                 for i, r in enumerate(top5, start=1):
@@ -633,7 +631,7 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
                         p_alt = r["대체상권_위험확률_%"]
                         alt_short = r["추천_안정대체상권"].split(" (")[0]
                         alt_meta = r["추천_안정대체상권"].split(" (")[1].rstrip(")") if " (" in r["추천_안정대체상권"] else ""
-                    # Compute exact culprit metrics from 2025Q4 industry scores
+                    # Compute exact culprit metrics from 2025Q4 industry scores (guaranteed 1-line concise format)
                     c_sub = ind[ind["상권_코드_명"] == cname].sort_values("위험확률_%", ascending=False)
                     if len(c_sub):
                         cr = c_sub.iloc[0]
@@ -643,13 +641,13 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
                         sy_v = float(cr["초과_점포당매출_yoy"])
                         vy_v = float(cr["초과_점포당건수_yoy"])
                         if c3_v >= 3:
-                            reason_txt = f"3분기 연속 초과폐업({cl_v:+.1f}%p) · 매출 {sy_v:+.1f}%p"
+                            reason_txt = f"3분기 연속 폐업 · 매출 {sy_v:+.1f}%p"
                         elif abs(vy_v) >= 15.0 and cl_v >= 2.0:
-                            reason_txt = f"초과폐업 {cl_v:+.1f}%p · 발길 {vy_v:+.1f}%p"
+                            reason_txt = f"폐업 {cl_v:+.1f}%p · 발길 {vy_v:+.1f}%p"
                         elif c3_v >= 2:
-                            reason_txt = f"초과폐업 {cl_v:+.1f}%p · {c3_v}분기 누적 · 매출 {sy_v:+.1f}%p"
+                            reason_txt = f"폐업 {cl_v:+.1f}%p({c3_v}분기) · 매출 {sy_v:+.1f}%p"
                         else:
-                            reason_txt = f"초과폐업 {cl_v:+.1f}%p · 매출 {sy_v:+.1f}%p"
+                            reason_txt = f"폐업 {cl_v:+.1f}%p · 매출 {sy_v:+.1f}%p"
                     else:
                         culprit_lbl = r["주범업종(위험확률)"].split(",")[0].replace("%", "점")
                         reason_txt = r["SHAP_핵심원인"].split(",")[0]
@@ -657,21 +655,21 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
                     rows_html.append(
                         f"""
                         <tr>
-                          <td style="width:28%">
-                            <strong style="font-size:19px;font-weight:900;color:#1B3328">{i}. {cname}</strong>{star}<br>
-                            <span style="font-size:13.8px;font-weight:500;color:#4A6357">{r['자치구_명']} · {r['상권_구분_코드_명']} · 주변 아파트 {r['아파트시가_억']:.1f}억</span>
+                          <td style="width:27%">
+                            <strong style="font-size:18.5px;font-weight:900;color:#1B3328">{i}. {cname}</strong>{star}<br>
+                            <span style="font-size:13.2px;font-weight:500;color:#4A6357;letter-spacing:-0.25px;white-space:nowrap;">{r['자치구_명']} · {r['상권_구분_코드_명']} · 아파트 {r['아파트시가_억']:.1f}억</span>
                           </td>
                           <td style="width:17%">
                             <strong style="color:#DC2626;font-size:18.5px;font-weight:900">{p_risk:.1f}점</strong> <span class="pill p-위험">위험</span>
                             <div class="bar-bg"><div class="bar-fill-red" style="width:{min(100, p_risk):.0f}%"></div></div>
                           </td>
-                          <td style="width:27%;color:#1E293B">
+                          <td style="width:28%;color:#1E293B">
                             <strong style="font-size:17px;font-weight:800">{culprit_lbl}</strong><br>
-                            <span style="font-size:13.6px;font-weight:500;color:#4A6357">{reason_txt}</span>
+                            <span style="font-size:13.2px;font-weight:500;color:#4A6357;letter-spacing:-0.25px;white-space:nowrap;">{reason_txt}</span>
                           </td>
                           <td style="width:28%">
                             <strong style="color:#059669;font-size:17.5px;font-weight:900">{alt_short}</strong> <span class="pill p-안정">안정 {p_alt:.1f}점</span><br>
-                            <span style="font-size:13.4px;font-weight:500;color:#4A6357">{alt_meta}</span>
+                            <span style="font-size:13.2px;font-weight:500;color:#4A6357;letter-spacing:-0.25px;white-space:nowrap;">{alt_meta}</span>
                             <div class="bar-bg"><div class="bar-fill-green" style="width:{min(100, p_alt):.0f}%"></div></div>
                           </td>
                         </tr>
@@ -874,11 +872,10 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
                     )
                     type_guide = {
                         "전체": (
-                            "<strong>📌 상권 유형별 위험 등급 비율 (주요 955곳):</strong> "
+                            "<strong>📌 상권 유형별 위험 등급 비율:</strong> "
                             "<strong>발달상권</strong> 7.3% (233곳) · "
                             "<strong>골목상권</strong> 5.1% (534곳) · "
-                            "<strong>전통시장</strong> 2.2% (182곳) · "
-                            "<strong>관광특구</strong> 0.0% (6곳)"
+                            "<strong>전통시장</strong> 2.2% (182곳)"
                         ),
                         "발달상권": (
                             "<strong>📌 발달상권 (233곳):</strong> "
@@ -939,9 +936,10 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
             )
             x_scale = alt.Scale(domain=[x_min, x_max], zero=False, nice=False)
             x_axis = alt.Axis(values=x_ticks, format="d", title=x_title, titleFontSize=11.5, titlePadding=6)
+            stem_col = "#E2B8A6" if use_tier_color else "#A7C4B5"
             stems = (
                 alt.Chart(top_n)
-                .mark_rule(strokeWidth=3.5, color="#E2B8A6", opacity=0.85)
+                .mark_rule(strokeWidth=3.5, color=stem_col, opacity=0.9)
                 .encode(y=y_enc, x=alt.X("기준평균:Q", scale=x_scale, axis=x_axis), x2="평균위험:Q")
             )
             avg_rule = (
@@ -965,7 +963,8 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
                     alt.Tooltip("주범업종:N", title="가장 위험한 업종"),
                 ]
             else:
-                dot_color = alt.Color("평균위험:Q", scale=alt.Scale(scheme="orangered"), legend=None)
+                # Neutral brand Deep Sage so district averages (31~35pt) never look like red '위험' (49.4pt+) dots
+                dot_color = alt.value("#2E5A44")
                 dot_tooltip = [
                     alt.Tooltip("지역명:N", title=entity_label),
                     alt.Tooltip("평균위험:Q", format=".1f", title="평균 위험 지수(점)"),
@@ -1025,32 +1024,44 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
                     width="stretch",
                 )
 
-            # Bottom Card (DYNAMIC): Selected Gu -> Top 7 Districts by Risk Score (default to #1 Gu so never empty!)
+            # Bottom Card (DYNAMIC): Selected Gu -> Top 7 Districts by Risk Score
             with st.container(border=True, key="card_dong_top7", height=388):
-                default_gu = str(gu_rank.iloc[0]["지역명"]) if len(gu_rank) else "강남구"
-                disp_gu = default_gu if m_gu == "서울 전체" else m_gu
-                gu_sub = sc_elig[sc_elig["자치구_명"] == disp_gu].copy()
-                trd_rank = (
-                    gu_sub[["상권_코드_명", "행정동_명", "지도_위험등급", "종합위험확률_%", "가중_초과점포당매출_yoy", "주범업종"]]
-                    .rename(columns={
-                        "상권_코드_명": "지역명",
-                        "행정동_명": "행정동",
-                        "지도_위험등급": "등급",
-                        "종합위험확률_%": "평균위험",
-                        "가중_초과점포당매출_yoy": "초과매출",
-                    })
-                    .sort_values("평균위험", ascending=False)
-                )
-                gu_avg = float(gu_sub["종합위험확률_%"].mean()) if len(gu_sub) else 30.0
-                gu_tag = f"기본: {disp_gu} · 지도 클릭 시 변경" if m_gu == "서울 전체" else f"{disp_gu} 평균 {gu_avg:.1f}점 대비"
-                st.markdown(
-                    f'<div class="sec-head" style="font-size:15.5px;">🚨 {disp_gu} 위험 점수 상위 {min(7, len(trd_rank))}곳 <span class="sec-tag">{gu_tag}</span></div>',
-                    unsafe_allow_html=True,
-                )
-                st.altair_chart(
-                    build_lollipop(trd_rank, gu_avg, f"{disp_gu} 상권 위험 지수 (점 · 색상은 지도 등급과 동일)", "상권명", height=298, use_tier_color=True),
-                    width="stretch",
-                )
+                if m_gu == "서울 전체":
+                    st.markdown(
+                        '<div class="sec-head" style="font-size:15.5px;">🚨 선택 자치구 위험 점수 상위 7곳 <span class="sec-tag">지도 연동</span></div>',
+                        unsafe_allow_html=True,
+                    )
+                    render_html(
+                        """
+                        <div style="height:298px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:#F5F8F6;border:1.5px dashed #C2D8CC;border-radius:12px;padding:18px;">
+                          <div style="font-size:28px;margin-bottom:10px;">👈</div>
+                          <div style="font-size:15.5px;font-weight:800;color:#1B3328;margin-bottom:6px;">왼쪽 지도에서 자치구를 클릭해 보세요</div>
+                          <div style="font-size:13.5px;color:#4A6357;line-height:1.55;">원하는 구를 클릭하거나 드롭다운에서 고르면,<br>해당 구의 <strong>위험 점수 상위 7곳</strong>이 여기에 표시됩니다.</div>
+                        </div>
+                        """
+                    )
+                else:
+                    gu_sub = sc_elig[sc_elig["자치구_명"] == m_gu].copy()
+                    trd_rank = (
+                        gu_sub[["상권_코드_명", "행정동_명", "지도_위험등급", "종합위험확률_%", "가중_초과점포당매출_yoy", "주범업종"]]
+                        .rename(columns={
+                            "상권_코드_명": "지역명",
+                            "행정동_명": "행정동",
+                            "지도_위험등급": "등급",
+                            "종합위험확률_%": "평균위험",
+                            "가중_초과점포당매출_yoy": "초과매출",
+                        })
+                        .sort_values("평균위험", ascending=False)
+                    )
+                    gu_avg = float(gu_sub["종합위험확률_%"].mean()) if len(gu_sub) else 30.0
+                    st.markdown(
+                        f'<div class="sec-head" style="font-size:15.5px;">🚨 {m_gu} 위험 점수 상위 {min(7, len(trd_rank))}곳 <span class="sec-tag">{m_gu} 평균 {gu_avg:.1f}점 대비</span></div>',
+                        unsafe_allow_html=True,
+                    )
+                    st.altair_chart(
+                        build_lollipop(trd_rank, gu_avg, f"{m_gu} 상권 위험 지수 (점 · 색상은 지도 등급과 동일)", "상권명", height=298, use_tier_color=True),
+                        width="stretch",
+                    )
 
         # ── ROW 3: Remaining 2 Summary Cards Side-by-Side (1/2 + 1/2) ──
         b2, b3 = st.columns([1, 1])
