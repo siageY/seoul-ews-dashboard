@@ -1576,21 +1576,15 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
                 (function() {
                   const pWin = window.parent;
                   const pDoc = pWin.document;
-                  if (pWin.__t3ExpanderScrollBound) return;
-                  pWin.__t3ExpanderScrollBound = true;
+                  if (pWin.__t3ExpanderScrollV2) return;
+                  pWin.__t3ExpanderScrollV2 = true;
                   pDoc.addEventListener("toggle", function(e) {
                     const el = e.target;
                     if (!el || el.tagName !== "DETAILS" || !el.open) return;
                     if (!el.closest('div[class*="st-key-tab_panel_2"]')) return;
                     setTimeout(function() {
-                      const rect = el.getBoundingClientRect();
-                      const vh = pWin.innerHeight || pDoc.documentElement.clientHeight;
-                      if (rect.height <= vh - 32) {
-                        el.scrollIntoView({ behavior: "smooth", block: "end" });
-                      } else {
-                        el.scrollIntoView({ behavior: "smooth", block: "start" });
-                      }
-                    }, 120);
+                      el.scrollIntoView({ behavior: "smooth", block: "end", inline: "nearest" });
+                    }, 180);
                   }, true);
                 })();
                 </script>
