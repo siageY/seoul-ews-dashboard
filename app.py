@@ -1573,6 +1573,64 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
                     """
                 )
 
+            # STEP 아코디언 클릭 시 해당 카드가 화면 맨 위로 부드럽게 스크롤되도록 메인 DOM에 직접 바인딩
+            _step_scroll_js = """
+            <script>
+            (function() {
+              if (window.__ewsStepScrollBound) return;
+              window.__ewsStepScrollBound = true;
+
+              function findScrollContainer(el) {
+                var cur = el ? el.parentElement : null;
+                while (cur && cur !== document.body && cur !== document.documentElement) {
+                  var st = window.getComputedStyle(cur);
+                  var oy = st.overflowY;
+                  if ((oy === 'auto' || oy === 'scroll') && cur.scrollHeight > cur.clientHeight + 10) {
+                    return cur;
+                  }
+                  cur = cur.parentElement;
+                }
+                return document.scrollingElement || document.documentElement;
+              }
+
+              function scrollExpanderToTop(exp) {
+                var scroller = findScrollContainer(exp);
+                var expRect = exp.getBoundingClientRect();
+                var hdr = document.querySelector('header[data-testid="stHeader"]');
+                var topOffset = (hdr ? hdr.getBoundingClientRect().height : 0) + 12;
+                if (scroller === document.documentElement || scroller === document.body) {
+                  var targetY = window.scrollY + expRect.top - topOffset;
+                  window.scrollTo({ top: Math.max(0, targetY), behavior: 'smooth' });
+                } else {
+                  var scRect = scroller.getBoundingClientRect();
+                  var targetY = scroller.scrollTop + (expRect.top - scRect.top) - topOffset;
+                  scroller.scrollTo({ top: Math.max(0, targetY), behavior: 'smooth' });
+                }
+              }
+
+              document.addEventListener('click', function(e) {
+                var target = e.target;
+                var summary = target && target.closest ? target.closest('summary') : null;
+                if (!summary) return;
+                var details = summary.closest('details');
+                if (!details) return;
+                var exp = details.closest('[data-testid="stExpander"]') || details;
+                var wasOpen = details.open;
+                if (wasOpen) return;
+                setTimeout(function() {
+                  if (details.open) {
+                    scrollExpanderToTop(exp);
+                  }
+                }, 180);
+              }, true);
+            })();
+            </script>
+            """
+            try:
+                st.html(_step_scroll_js, unsafe_allow_javascript=True)
+            except TypeError:
+                pass
+
 # ── Global Footer (Visible on ALL 3 Tabs) ──
 render_html(
     """
