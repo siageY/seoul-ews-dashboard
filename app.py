@@ -1254,11 +1254,11 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
 
         ic1, ic2 = st.columns(2)
         with ic1:
-            with st.container(border=True, key="card_ind_a", height=428):
+            with st.container(border=True, key="card_ind_a", height=462):
                 st.markdown(f'<div class="sec-head" style="font-size:17.5px;">🔴 {trd_a} 안에서 가장 위험한 업종 TOP {n_a}</div>', unsafe_allow_html=True)
                 render_html(render_ind_table(sub_a))
         with ic2:
-            with st.container(border=True, key="card_ind_b", height=428):
+            with st.container(border=True, key="card_ind_b", height=462):
                 st.markdown(f'<div class="sec-head" style="font-size:17.5px;">🟢 {trd_b} 안에서 가장 안정적인 업종 TOP {n_b}</div>', unsafe_allow_html=True)
                 render_html(render_ind_table(sub_b_safe))
 
@@ -1368,69 +1368,170 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
                     """
                 )
 
-        # STEP 3: 그래서 어떻게 행동해야 하나? (눈에 확 띄는 3색 액션 카드!)
+        # STEP 3: 데이터로 밝혀낸 4대 핵심 인사이트 (반직관 · 골든타임 · 쇠퇴유형별 처방)
         render_html(
             """
             <div style="margin:4px 0 0 0;">
               <span style="display:inline-block;background:#2E5A44;color:#FFFFFF;font-size:15.5px;font-weight:800;padding:6px 18px;border-radius:999px;">
-                STEP 3 · 그래서 지금 당장 어떻게 활용하면 좋을까?
+                STEP 3 · 데이터로 밝혀낸 핵심 인사이트 (왜 무너지고, 언제 막아야 하나?)
               </span>
             </div>
             """
         )
-        a1, a2, a3 = st.columns(3)
-        with a1:
-            with st.container(border=True, key="card_act_1", height=256):
+        i1, i2 = st.columns([1.05, 1.0])
+        with i1:
+            with st.container(border=True, key="card_ins_type", height=320):
+                st.markdown(
+                    '<div class="sec-head">⚡ 반직관 발견: 역세권 발달상권이 가장 위험 <span class="sec-tag">전통시장의 3.3배</span></div>',
+                    unsafe_allow_html=True,
+                )
                 render_html(
                     """
-                    <div style="border-top:4px solid #059669;padding-top:12px;height:214px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;">
-                      <div style="font-size:18px;font-weight:900;color:#065F46;">🏪 1. 예비 소자본 창업자</div>
-                      <div style="background:#FEF2F2;border-radius:8px;padding:10px 12px;font-size:13.2px;line-height:1.48;word-break:keep-all;">
-                        <strong style="color:#DC2626;">❌ 피할 것:</strong> '위험(빨강)' 상권과 가장 위험한 업종(예: 발산역 양식)은 창업 보류
+                    <div style="height:230px;display:flex;flex-direction:column;justify-content:space-between;box-sizing:border-box;">
+                      <div style="font-size:13.8px;color:#4A6357;line-height:1.48;word-break:keep-all;">
+                        흔히 전통시장·골목상권이 위험하다고 생각하지만, 서울 주요 955곳 실제 데이터는 정반대입니다.
                       </div>
-                      <div style="background:#ECFDF5;border-radius:8px;padding:10px 12px;font-size:13.2px;line-height:1.48;word-break:keep-all;">
-                        <strong style="color:#059669;">✅ 할 것:</strong> '2번 탭(1:1 비교)'에서 비슷한 규모·집값의 <strong>'안정' 대안 상권</strong>부터 먼저 답사
+                      <div style="display:flex;flex-direction:column;gap:12px;">
+                        <div>
+                          <div style="display:flex;justify-content:space-between;font-size:14.2px;"><span><strong>발달상권</strong> (역세권·오피스 233곳)</span><strong style="color:#DC2626">위험 7.3% (1위)</strong></div>
+                          <div class="bar-bg" style="height:10px;"><div class="bar-fill-red" style="width:100%;background:#DC2626"></div></div>
+                        </div>
+                        <div>
+                          <div style="display:flex;justify-content:space-between;font-size:14.2px;"><span><strong>골목상권</strong> (주거지 이면도로 534곳)</span><strong style="color:#EA580C">위험 5.1%</strong></div>
+                          <div class="bar-bg" style="height:10px;"><div class="bar-fill-red" style="width:70%;background:#F97316"></div></div>
+                        </div>
+                        <div>
+                          <div style="display:flex;justify-content:space-between;font-size:14.2px;"><span><strong>전통시장</strong> (재래·상가형 182곳)</span><strong style="color:#059669">위험 2.2% (최저)</strong></div>
+                          <div class="bar-bg" style="height:10px;"><div class="bar-fill-green" style="width:30%;background:#059669"></div></div>
+                        </div>
+                      </div>
+                      <div class="card-note" style="font-size:13.2px;padding:9px 12px;">
+                        💡 발달상권은 <strong>비싼 임대료와 프랜차이즈 과밀</strong> 탓에 겉매출은 버텨도 폐업 임계점이 가장 낮습니다.
                       </div>
                     </div>
                     """
                 )
-        with a2:
-            with st.container(border=True, key="card_act_2", height=256):
-                render_html(
-                    """
-                    <div style="border-top:4px solid #2563EB;padding-top:12px;height:214px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;">
-                      <div style="font-size:18px;font-weight:900;color:#1E40AF;">🏢 2. 프랜차이즈 본사 · 컨설턴트</div>
-                      <div style="background:#EFF6FF;border-radius:8px;padding:10px 12px;font-size:13.2px;line-height:1.48;word-break:keep-all;">
-                        <strong style="color:#1D4ED8;">📋 출점 심사 바꾸기:</strong> 유동인구·총매출만 보지 말고 <strong>3분기 누적 폐업과 손님 수 변화</strong>를 꼭 확인
-                      </div>
-                      <div style="background:#F8FAFC;border-radius:8px;padding:10px 12px;font-size:13.2px;line-height:1.48;word-break:keep-all;">
-                        <strong style="color:#0F172A;">🛡️ 미리 챙기기:</strong> '경계' 등급에 들어선 가맹점은 매출이 떨어지기 3~6개월 전에 할인·메뉴 개편을 미리 지원
-                      </div>
-                    </div>
-                    """
+        with i2:
+            with st.container(border=True, key="card_ins_golden", height=320):
+                st.markdown(
+                    '<div class="sec-head">⏱️ 개입 골든타임 타임라인 <span class="sec-tag">D-6개월이 마지막 기회</span></div>',
+                    unsafe_allow_html=True,
                 )
-        with a3:
-            with st.container(border=True, key="card_act_3", height=256):
                 render_html(
                     """
-                    <div style="border-top:4px solid #7C3AED;padding-top:12px;height:214px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;">
-                      <div style="font-size:18px;font-weight:900;color:#5B21B6;">🏛️ 3. 지자체 · 소상공인 지원기관</div>
-                      <div style="background:#F5F3FF;border-radius:8px;padding:10px 12px;font-size:13.2px;line-height:1.48;word-break:keep-all;">
-                        <strong style="color:#6D28D9;">🎯 지원 예산 집중:</strong> 모든 상권에 골고루 나누기보다 <strong>상위 20%(경계·위험)</strong>에 집중
-                      </div>
-                      <div style="background:#F8FAFC;border-radius:8px;padding:10px 12px;font-size:13.2px;line-height:1.48;word-break:keep-all;">
-                        <strong style="color:#0F172A;">📈 기대 효과:</strong> 상위 20%(상권×업종 기준)에 먼저 지원하면 실제로 무너질 곳의 약 <strong>69%</strong>를 미리 도울 수 있습니다
+                    <div style="height:230px;display:flex;flex-direction:column;justify-content:space-between;box-sizing:border-box;">
+                      <div style="display:flex;flex-direction:column;gap:8px;">
+                        <div style="display:flex;align-items:center;gap:10px;background:#F8FAF9;border:1px solid #DCE7E1;border-radius:8px;padding:8px 12px;font-size:13.5px;">
+                          <span style="min-width:68px;font-weight:900;color:#4A6357;">D-9개월</span>
+                          <span style="color:#1B3328;">동종업종 평균 대비 <strong>초과 폐업 첫 발생</strong> (겉매출은 정상)</span>
+                        </div>
+                        <div style="display:flex;align-items:center;gap:10px;background:#EAF2EE;border:1.5px solid #2E5A44;border-radius:8px;padding:9px 12px;font-size:13.5px;">
+                          <span style="min-width:68px;font-weight:900;color:#2E5A44;">D-6개월 ★</span>
+                          <span style="color:#1B3328;"><strong>[골든타임]</strong> 2~3분기 누적 폐업 + 손님 발길 감소 → <strong>창업 보류·선제 지원</strong></span>
+                        </div>
+                        <div style="display:flex;align-items:center;gap:10px;background:#FFF7ED;border:1px solid #FDBA74;border-radius:8px;padding:8px 12px;font-size:13.5px;">
+                          <span style="min-width:68px;font-weight:900;color:#C2410C;">D-3개월</span>
+                          <span style="color:#1B3328;">AI <strong>'경계·위험' 경보 발령</strong> (매출 버팀 착시 막바지)</span>
+                        </div>
+                        <div style="display:flex;align-items:center;gap:10px;background:#FEF2F2;border:1px solid #FCA5A5;border-radius:8px;padding:8px 12px;font-size:13.5px;">
+                          <span style="min-width:68px;font-weight:900;color:#DC2626;">D-Day</span>
+                          <span style="color:#1B3328;">점포당 매출 <strong>-15%p 이상 급락</strong> + 연쇄 폐업 (사후 대응 불가)</span>
+                        </div>
                       </div>
                     </div>
                     """
                 )
 
-        # STEP 4: 정직한 한계 ("이 분석이 말할 수 없는 것은?")
+        with st.container(border=True, key="card_ins_persona", height=224):
+            st.markdown(
+                '<div class="sec-head">🧩 같은 \'위험 TOP 5\'라도 쇠퇴 원인은 4가지 — 유형별 맞춤 처방 <span class="sec-tag">2026 상반기 경보</span></div>',
+                unsafe_allow_html=True,
+            )
+            render_html(
+                """
+                <div style="height:134px;display:grid;grid-template-columns:repeat(4, 1fr);gap:12px;box-sizing:border-box;">
+                  <div style="background:#FFF7ED;border:1px solid #FED7AA;border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;justify-content:space-between;">
+                    <div style="font-size:14.2px;font-weight:900;color:#9A3412;">① 임대료·경쟁 과열형</div>
+                    <div style="font-size:13px;color:#1B3328;line-height:1.45;word-break:keep-all;"><strong>발산역(마곡)</strong> · 매출 +0.9%p 버팀<br>양식(94.8점) 과밀 → <strong>노량진역 대안 이동</strong></div>
+                  </div>
+                  <div style="background:#FEF2F2;border:1px solid #FECACA;border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;justify-content:space-between;">
+                    <div style="font-size:14.2px;font-weight:900;color:#991B1B;">② 산업 구조 전환형</div>
+                    <div style="font-size:13px;color:#1B3328;line-height:1.45;word-break:keep-all;"><strong>용산전자상가</strong> · 위험 71.4점(1위)<br>핸드폰·컴퓨터 온라인 잠식 → <strong>업종 재편 필수</strong></div>
+                  </div>
+                  <div style="background:#F8FAF9;border:1px solid #DCE7E1;border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;justify-content:space-between;">
+                    <div style="font-size:14.2px;font-weight:900;color:#1B3328;">③ 주거 배후 피로형</div>
+                    <div style="font-size:13px;color:#1B3328;line-height:1.45;word-break:keep-all;"><strong>개화산역·길음역</strong> · 3분기 누적 폐업<br>호프·학원 과밀 → <strong>유사 업종 진입 금지</strong></div>
+                  </div>
+                  <div style="background:#F5F3FF;border:1px solid #DDD6FE;border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;justify-content:space-between;">
+                    <div style="font-size:14.2px;font-weight:900;color:#5B21B6;">④ 노후 상가 공동화형</div>
+                    <div style="font-size:13px;color:#1B3328;line-height:1.45;word-break:keep-all;"><strong>유진상가</strong> · 청과상(70.9점) 쇠퇴<br>전통시장 노후화 → <strong>시설 현대화·앵커 유치</strong></div>
+                  </div>
+                </div>
+                """
+            )
+
+        # STEP 4: 실전 활용 가이드 — 예비 소자본 창업자 메인 (80%) + 기관 확장 (20%)
+        render_html(
+            """
+            <div style="margin:4px 0 0 0;">
+              <span style="display:inline-block;background:#2E5A44;color:#FFFFFF;font-size:15.5px;font-weight:800;padding:6px 18px;border-radius:999px;">
+                STEP 4 · 실전 활용 가이드 (예비 소자본 창업자 메인 + 프랜차이즈·지자체 확장)
+              </span>
+            </div>
+            """
+        )
+        act_main, act_ext = st.columns([1.45, 1.0])
+        with act_main:
+            with st.container(border=True, key="card_act_main", height=326):
+                st.markdown(
+                    '<div class="sec-head">🏪 [메인] 예비 소자본 창업자 실전 3단계 공식 <span class="sec-tag" style="background:#D1FAE5;color:#059669;">쇠퇴 리스크 29.0% → 1.0% (-28.0%p)</span></div>',
+                    unsafe_allow_html=True,
+                )
+                render_html(
+                    """
+                    <div style="height:236px;display:flex;flex-direction:column;justify-content:space-between;box-sizing:border-box;">
+                      <div style="background:#FEF2F2;border:1px solid #FECACA;border-radius:10px;padding:11px 14px;font-size:13.8px;line-height:1.5;word-break:keep-all;">
+                        <strong style="color:#DC2626;">① 1단계 · 위험 상권·업종 피하기:</strong>
+                        1번 탭 '위험(빨강)' 상권과 주범 업종(예: 발산역 양식)은 겉매출이 버텨도 <strong>창업 보류</strong>
+                      </div>
+                      <div style="background:#ECFDF5;border:1px solid #A7F3D0;border-radius:10px;padding:11px 14px;font-size:13.8px;line-height:1.5;word-break:keep-all;">
+                        <strong style="color:#059669;">② 2단계 · 같은 예산의 '안정' 대안 갈아타기:</strong>
+                        2번 탭에서 비슷한 규모·집값의 <strong>'안정' 대안 상권</strong>과 그 안의 안정 업종부터 답사 (6개월 쇠퇴 리스크 <strong>1/28 축소</strong>)
+                      </div>
+                      <div style="background:#F5F8F6;border:1px solid #DCE7E1;border-radius:10px;padding:11px 14px;font-size:13.8px;line-height:1.5;word-break:keep-all;">
+                        <strong style="color:#2E5A44;">③ 3단계 · 계약 전 현장 최종 3대 체크:</strong>
+                        공공데이터에 없는 <strong>실제 월세 · 권리금 · 배달 앱 매출</strong> 3가지만 현장에서 확인하면 출점 검증 완료
+                      </div>
+                    </div>
+                    """
+                )
+        with act_ext:
+            with st.container(border=True, key="card_act_ext", height=326):
+                st.markdown(
+                    '<div class="sec-head">🏛️ [확장] 프랜차이즈·지자체 도입 효과 <span class="sec-tag">예산 효율 3.4배</span></div>',
+                    unsafe_allow_html=True,
+                )
+                render_html(
+                    """
+                    <div style="height:236px;display:flex;flex-direction:column;justify-content:space-between;box-sizing:border-box;">
+                      <div style="background:#EFF6FF;border:1px solid #BFDBFE;border-radius:10px;padding:12px 14px;font-size:13.6px;line-height:1.52;word-break:keep-all;">
+                        <strong style="color:#1D4ED8;">🏢 프랜차이즈 본사 · 컨설턴트</strong><br>
+                        유동인구·총매출 대신 <strong>3분기 누적 폐업·손님 발길</strong>로 출점 심사하고, '경계' 가맹점은 <strong>D-6개월</strong>에 메뉴·마케팅 선제 지원
+                      </div>
+                      <div style="background:#F5F3FF;border:1px solid #DDD6FE;border-radius:10px;padding:12px 14px;font-size:13.6px;line-height:1.52;word-break:keep-all;">
+                        <strong style="color:#6D28D9;">🏛️ 지자체 · 소상공인 지원기관</strong><br>
+                        전수 지원(위기 적중 3.8%) 대신 <strong>상위 20% 집중 지원</strong> 시 실제 쇠퇴의 <strong>68.9%</strong> 사전 포착 (적중률 <strong>13.1% · 예산 효율 3.4배</strong>)
+                      </div>
+                    </div>
+                    """
+                )
+
+        # STEP 5: 정직한 한계 ("이 분석이 말할 수 없는 것은?")
         render_html(
             """
             <div style="margin:4px 0 10px 0;">
               <span style="display:inline-block;background:#2E5A44;color:#FFFFFF;font-size:15.5px;font-weight:800;padding:6px 18px;border-radius:999px;">
-                STEP 4 · 꼭 함께 알아둘 한계 (데이터만으로 알 수 없는 것들)
+                STEP 5 · 꼭 함께 알아둘 한계 (데이터만으로 알 수 없는 것들)
               </span>
             </div>
             <div style="background:#FFFBEB;border:1px solid #FDE68A;border-radius:14px;padding:16px 20px;font-size:13.5px;color:#78350F;line-height:1.6;word-break:keep-all;margin:0;">
