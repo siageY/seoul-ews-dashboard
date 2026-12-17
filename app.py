@@ -96,6 +96,24 @@ st.markdown(
     div[data-testid="stMarkdownContainer"] {
         margin-bottom: 0 !important;
     }
+    /* Eliminate stale ghosting/flash of previous tab charts when switching tabs */
+    div[class*="st-key-tab_panel_"][data-stale="true"],
+    div[data-stale="true"]:has(> div[class*="st-key-tab_panel_"]),
+    div[class*="st-key-tab_panel_"][data-stale="true"] * {
+        display: none !important;
+        opacity: 0 !important;
+        visibility: hidden !important;
+        transition: none !important;
+    }
+    /* Larger, crisp typography for Tab 2 selectboxes */
+    div[class*="st-key-tab_panel_1"] label p {
+        font-size: 15px !important;
+        font-weight: 800 !important;
+        color: #1B3328 !important;
+    }
+    div[class*="st-key-tab_panel_1"] div[data-baseweb="select"] {
+        font-size: 15px !important;
+    }
     .nav-row-top {
         display: flex;
         justify-content: space-between;
@@ -169,6 +187,23 @@ st.markdown(
         transform: translateY(-1px) !important;
         box-shadow: 0 4px 12px rgba(46, 90, 68, 0.14) !important;
     }
+    /* 2-line Preset Comparison Buttons in Tab 2 (Topic on Line 1, Regions on Line 2) */
+    div[class*="st-key-preset_cmp_"] button {
+        height: 68px !important;
+        min-height: 68px !important;
+        padding: 9px 14px !important;
+    }
+    div[class*="st-key-preset_cmp_"] button p {
+        font-size: 14.5px !important;
+        line-height: 1.45 !important;
+        font-weight: 600 !important;
+        color: #4A6357 !important;
+    }
+    div[class*="st-key-preset_cmp_"] button p strong {
+        font-size: 16px !important;
+        font-weight: 900 !important;
+        color: #1B3328 !important;
+    }
     .kpi-wrap {
         display: flex; justify-content: space-between; align-items: center;
         gap: 10px;
@@ -232,8 +267,8 @@ st.markdown(
     .p-경계 { background: #FFEDD5; color: #9A3412; }
     .p-주의 { background: #FEF3C7; color: #92400E; }
     .p-안정 { background: #D1FAE5; color: #059669; }
-    .mini-tbl { width: 100%; border-collapse: collapse; font-size: 12.6px; word-break: keep-all; }
-    .mini-tbl td { padding: 6px 4px; border-bottom: 1px solid #EEF3F0; }
+    .mini-tbl { width: 100%; border-collapse: collapse; font-size: 15px; word-break: keep-all; }
+    .mini-tbl td { padding: 8px 4px; border-bottom: 1px solid #EEF3F0; }
     .mini-tbl td.k { color: #4A6357; font-weight: 600; white-space: nowrap; }
     .mini-tbl td.v { text-align: right; font-weight: 800; color: #1B3328; }
     .vs-txt { text-align: center; font-size: 20px; font-weight: 900; color: #4A6357; padding-top: 76px; }
@@ -256,7 +291,7 @@ def _calc_tip_shift(lon: float, lat: float) -> str:
 
 
 @st.cache_data(show_spinner=False)
-def load_data(cache_v: str = "v2.8"):
+def load_data(cache_v: str = "v2.9"):
     sc = pd.read_parquet(PROC_DIR / "ews_2025q4_scorecard.parquet")
     coords = pd.read_parquet(PROC_DIR / "ews_dashboard_coords.parquet")
     sc = sc.merge(coords, on="상권_코드", how="left")
@@ -264,7 +299,7 @@ def load_data(cache_v: str = "v2.8"):
     hist = pd.read_parquet(PROC_DIR / "ews_dashboard_history.parquet")
     summary = json.loads((INTERIM_DIR / "modeling_summary.json").read_text(encoding="utf-8"))
 
-    hist["분기라벨"] = hist["기준_년분기_코드"].astype(str).str[2:4] + "Q" + hist["기준_년분기_코드"].astype(str).str[4:]
+    hist["분기라벨"] = hist["기준_년분기_코드"].astype(str).str[2:4] + "년 " + hist["기준_년분기_코드"].astype(str).str[4:] + "분기"
     ind["위험확률_%"] = ind["ews_prob"] * 100.0
     ind["아파트시가_억"] = ind["아파트_평균_시가"] / 1e8
 
@@ -1002,16 +1037,16 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
     # MODE 2: Instant A vs B Side-by-Side Comparison ("비교가 확확 되게!")
     # ==============================================================================
     elif mode == "⚡ 2. 두 상권 1:1 나란히 비교하기":
-        render_html('<div style="font-size:19px;font-weight:900;color:#1B3328;margin:0;">⚡ 대표 사례 바로 비교하기 <span style="font-size:13.5px;font-weight:600;color:#4A6357;">(버튼을 누르면 두 상권을 바로 나란히 보여드립니다)</span></div>')
+        render_html('<div style="font-size:21px;font-weight:900;color:#1B3328;margin:0;">⚡ 대표 사례 바로 비교하기 <span style="font-size:15px;font-weight:600;color:#4A6357;">(버튼을 누르면 두 상권을 바로 나란히 보여드립니다)</span></div>')
         p1, p2, p3 = st.columns(3)
         if "cmp_a" not in st.session_state:
             st.session_state.cmp_a = "발산역(마곡)"
             st.session_state.cmp_b = "노량진역(노량진)"
-        if p1.button("🔥 발산역(마곡) vs 노량진역 (매출은 버티나 쇠퇴 위험 1위)", width="stretch"):
+        if p1.button("🔥 매출은 버티나 쇠퇴 위험 1위  \n**발산역(마곡) vs 노량진역**", key="preset_cmp_1", width="stretch"):
             st.session_state.cmp_a, st.session_state.cmp_b = "발산역(마곡)", "노량진역(노량진)"
-        if p2.button("🔥 용산전자상가 vs 명동(명동거리) (위험 1위 비교)", width="stretch"):
+        if p2.button("🚨 2026 상반기 종합 위험 1위  \n**용산전자상가 vs 명동(명동거리)**", key="preset_cmp_2", width="stretch"):
             st.session_state.cmp_a, st.session_state.cmp_b = "용산전자상가(용산역)", "명동(명동거리)"
-        if p3.button("🔥 개화산역 1번 vs 가오리역 2번 (골목상권 비교)", width="stretch"):
+        if p3.button("🏘️ 골목상권 위험·안전 대표 비교  \n**개화산역 1번 vs 가오리역 2번**", key="preset_cmp_3", width="stretch"):
             st.session_state.cmp_a, st.session_state.cmp_b = "개화산역 1번", "가오리역 2번"
 
         # Build rank lookup for eligible districts (1위~20위 위험 태그 표시)
@@ -1056,24 +1091,24 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
         diff_txt = f"A가 B보다 위험 지수 {abs(diff_p):.1f}점 높음" if diff_p >= 0 else f"B가 A보다 위험 지수 {abs(diff_p):.1f}점 높음"
         render_html(
             f"""
-            <div style="background:linear-gradient(90deg, #FEF2F2 0%, #FFFFFF 35%, #FFFFFF 65%, #ECFDF5 100%);border:1px solid #D4E2DA;border-radius:14px;padding:16px 20px;margin:0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;">
-              <div style="font-size:20px;font-weight:900;color:#DC2626;">🔴 {trd_a} <span style="font-size:22px;">{row_a['종합위험확률_%']:.1f}점</span></div>
+            <div style="background:linear-gradient(90deg, #FEF2F2 0%, #FFFFFF 35%, #FFFFFF 65%, #ECFDF5 100%);border:1px solid #D4E2DA;border-radius:14px;padding:18px 24px;margin:0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;">
+              <div style="font-size:23px;font-weight:900;color:#DC2626;">🔴 {trd_a} <span style="font-size:25px;">{row_a['종합위험확률_%']:.1f}점</span></div>
               <div style="text-align:center;">
-                <div style="display:inline-block;background:#2E5A44;color:#FFFFFF;font-size:20px;font-weight:900;padding:4px 20px;border-radius:999px;letter-spacing:1.5px;">VS</div>
-                <div style="font-size:13px;font-weight:800;color:#334155;margin-top:4px;">{diff_txt}</div>
+                <div style="display:inline-block;background:#2E5A44;color:#FFFFFF;font-size:22px;font-weight:900;padding:4px 22px;border-radius:999px;letter-spacing:1.5px;">VS</div>
+                <div style="font-size:14.8px;font-weight:800;color:#334155;margin-top:5px;">{diff_txt}</div>
               </div>
-              <div style="font-size:20px;font-weight:900;color:#059669;text-align:right;">🟢 {trd_b} <span style="font-size:22px;">{row_b['종합위험확률_%']:.1f}점</span></div>
+              <div style="font-size:23px;font-weight:900;color:#059669;text-align:right;">🟢 {trd_b} <span style="font-size:25px;">{row_b['종합위험확률_%']:.1f}점</span></div>
             </div>
             """
         )
 
         c_a, c_b = st.columns(2)
         with c_a:
-            with st.container(border=True, key="card_cmp_a", height=270):
+            with st.container(border=True, key="card_cmp_a", height=320):
                 ta = str(row_a["지도_위험등급"])
                 rk_a_tag = f" · 위험 {rank_map[trd_a]}위" if trd_a in rank_map and rank_map[trd_a] <= 20 else ""
-                st.markdown(f'<div class="sec-head">🔴 A. {trd_a} ({row_a["자치구_명"]} · {row_a["상권_구분_코드_명"]}{rk_a_tag}) <span class="pill p-{ta}">{ta}</span></div>', unsafe_allow_html=True)
-                x1, x2 = st.columns([1.85, 1])
+                st.markdown(f'<div class="sec-head" style="font-size:18px;">🔴 A. {trd_a} ({row_a["자치구_명"]} · {row_a["상권_구분_코드_명"]}{rk_a_tag}) <span class="pill p-{ta}" style="font-size:14px;">{ta}</span></div>', unsafe_allow_html=True)
+                x1, x2 = st.columns([1.9, 1])
                 with x1:
                     render_html(
                         f"""<table class="mini-tbl">
@@ -1081,17 +1116,17 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
                           <tr><td class="k">업종 평균 대비 폐업률</td><td class="v">{row_a['가중_초과실효폐업률']:+.2f}%p</td></tr>
                           <tr><td class="k">전체 점포 수 / 주변 집값</td><td class="v">{int(row_a['전체점포수']):,}개 / {row_a['아파트시가_억']:.1f}억</td></tr>
                           <tr><td class="k">가장 위험한 업종</td><td class="v" style="color:#DC2626">{culprit_a}</td></tr>
-                          <tr><td class="k">AI가 꼽은 주요 이유</td><td class="v" style="font-size:11.5px">{reason_a}</td></tr>
+                          <tr><td class="k">AI가 꼽은 주요 이유</td><td class="v" style="font-size:13.6px">{reason_a}</td></tr>
                         </table>"""
                     )
                 x2.altair_chart(make_donut_gauge(row_a["종합위험확률_%"], "#DC2626", "위험 지수"), width="content")
 
         with c_b:
-            with st.container(border=True, key="card_cmp_b", height=270):
+            with st.container(border=True, key="card_cmp_b", height=320):
                 tb = str(row_b["지도_위험등급"])
                 rk_b_tag = f" · 위험 {rank_map[trd_b]}위" if trd_b in rank_map and rank_map[trd_b] <= 20 else ""
-                st.markdown(f'<div class="sec-head">🟢 B. {trd_b} ({row_b["자치구_명"]} · {row_b["상권_구분_코드_명"]}{rk_b_tag}) <span class="pill p-{tb}">{tb}</span></div>', unsafe_allow_html=True)
-                x1, x2 = st.columns([1.85, 1])
+                st.markdown(f'<div class="sec-head" style="font-size:18px;">🟢 B. {trd_b} ({row_b["자치구_명"]} · {row_b["상권_구분_코드_명"]}{rk_b_tag}) <span class="pill p-{tb}" style="font-size:14px;">{tb}</span></div>', unsafe_allow_html=True)
+                x1, x2 = st.columns([1.9, 1])
                 with x1:
                     render_html(
                         f"""<table class="mini-tbl">
@@ -1099,7 +1134,7 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
                           <tr><td class="k">업종 평균 대비 폐업률</td><td class="v">{row_b['가중_초과실효폐업률']:+.2f}%p</td></tr>
                           <tr><td class="k">전체 점포 수 / 주변 집값</td><td class="v">{int(row_b['전체점포수']):,}개 / {row_b['아파트시가_억']:.1f}억</td></tr>
                           <tr><td class="k">가장 위험한 업종</td><td class="v" style="color:#059669">{culprit_b}</td></tr>
-                          <tr><td class="k">AI가 꼽은 주요 이유</td><td class="v" style="font-size:11.5px">{reason_b}</td></tr>
+                          <tr><td class="k">AI가 꼽은 주요 이유</td><td class="v" style="font-size:13.6px">{reason_b}</td></tr>
                         </table>"""
                     )
                 x2.altair_chart(make_donut_gauge(row_b["종합위험확률_%"], "#059669", "위험 지수"), width="content")
@@ -1110,54 +1145,65 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
         hb = hist[hist["상권_코드"] == row_b["상권_코드"]].groupby(["기준_년분기_코드", "분기라벨"], as_index=False).agg(매출=("점포당매출_만원", "median"), 폐업률=("실효폐업률", "mean"))
         hb["상권"] = f"B. {trd_b}"
         hab = pd.concat([ha, hb], ignore_index=True).sort_values("기준_년분기_코드")
-        q_ord_ab = sorted(hab["분기라벨"].unique().tolist())
+        q_ord_ab = (
+            hab[["기준_년분기_코드", "분기라벨"]]
+            .drop_duplicates()
+            .sort_values("기준_년분기_코드")["분기라벨"]
+            .tolist()
+        )
+        q_ticks_ab = [q for q in q_ord_ab if q.endswith("1분기")]
         col_scale_ab = alt.Scale(domain=[f"A. {trd_a}", f"B. {trd_b}"], range=["#DC2626", "#059669"])
 
         ov1, ov2 = st.columns(2)
         with ov1:
-            with st.container(border=True, key="card_trend_sales", height=350):
-                st.markdown('<div class="sec-head">📈 최근 5년 가게 1곳당 매출 비교 (만원) <span class="sec-tag">두 상권 겹쳐보기</span></div>', unsafe_allow_html=True)
+            with st.container(border=True, key="card_trend_sales", height=364):
+                st.markdown('<div class="sec-head" style="font-size:17.5px;">📈 최근 5년 가게 1곳당 매출 비교 (만원) <span class="sec-tag" style="font-size:13px;">두 상권 겹쳐보기</span></div>', unsafe_allow_html=True)
                 ch_s = (
                     alt.Chart(hab).mark_line(point=True, strokeWidth=2.8).encode(
-                        x=alt.X("분기라벨:N", sort=q_ord_ab, title=None, axis=alt.Axis(labelAngle=-45)),
-                        y=alt.Y("매출:Q", title="가게 1곳당 분기 매출 (만원)"),
-                        color=alt.Color("상권:N", scale=col_scale_ab, legend=alt.Legend(orient="top", title=None)),
-                        tooltip=["분기라벨", "상권", alt.Tooltip("매출:Q", format=",.0f", title="매출(만원)")],
-                    ).properties(height=260, autosize=alt.AutoSizeParams(type="fit", contains="padding"))
+                        x=alt.X("분기라벨:N", sort=q_ord_ab, title=None, axis=alt.Axis(values=q_ticks_ab, labelAngle=0, labelFontSize=12)),
+                        y=alt.Y("매출:Q", title="가게 1곳당 분기 매출 (만원)", axis=alt.Axis(labelFontSize=12, titleFontSize=13)),
+                        color=alt.Color("상권:N", scale=col_scale_ab, legend=alt.Legend(orient="top", title=None, labelFontSize=13.5)),
+                        tooltip=[alt.Tooltip("분기라벨:N", title="시기"), "상권", alt.Tooltip("매출:Q", format=",.0f", title="매출(만원)")],
+                    ).properties(height=274, autosize=alt.AutoSizeParams(type="fit", contains="padding"))
                 )
                 st.altair_chart(ch_s, width="stretch")
         with ov2:
-            with st.container(border=True, key="card_trend_close", height=350):
-                st.markdown('<div class="sec-head">📉 최근 5년 폐업률 비교 (%) <span class="sec-tag">낮을수록 안전</span></div>', unsafe_allow_html=True)
+            with st.container(border=True, key="card_trend_close", height=364):
+                st.markdown('<div class="sec-head" style="font-size:17.5px;">📉 최근 5년 폐업률 비교 (%) <span class="sec-tag" style="font-size:13px;">낮을수록 안전</span></div>', unsafe_allow_html=True)
                 ch_c = (
                     alt.Chart(hab).mark_line(point=True, strokeWidth=2.8).encode(
-                        x=alt.X("분기라벨:N", sort=q_ord_ab, title=None, axis=alt.Axis(labelAngle=-45)),
-                        y=alt.Y("폐업률:Q", title="분기별 폐업률 (%)"),
-                        color=alt.Color("상권:N", scale=col_scale_ab, legend=alt.Legend(orient="top", title=None)),
-                        tooltip=["분기라벨", "상권", alt.Tooltip("폐업률:Q", format=".1f", title="폐업률(%)")],
-                    ).properties(height=260, autosize=alt.AutoSizeParams(type="fit", contains="padding"))
+                        x=alt.X("분기라벨:N", sort=q_ord_ab, title=None, axis=alt.Axis(values=q_ticks_ab, labelAngle=0, labelFontSize=12)),
+                        y=alt.Y("폐업률:Q", title="분기별 폐업률 (%)", axis=alt.Axis(labelFontSize=12, titleFontSize=13)),
+                        color=alt.Color("상권:N", scale=col_scale_ab, legend=alt.Legend(orient="top", title=None, labelFontSize=13.5)),
+                        tooltip=[alt.Tooltip("분기라벨:N", title="시기"), "상권", alt.Tooltip("폐업률:Q", format=".1f", title="폐업률(%)")],
+                    ).properties(height=274, autosize=alt.AutoSizeParams(type="fit", contains="padding"))
                 )
                 st.altair_chart(ch_c, width="stretch")
 
+        sub_b_safe = sub_b.sort_values("위험확률_%", ascending=True)
+        disp_cols = ["서비스_업종_코드_명", "위험등급", "위험확률_%", "초과_점포당매출_yoy", "폐업초과_3분기누적"]
+        rename_cols = {
+            "서비스_업종_코드_명": "업종",
+            "위험등급": "등급",
+            "위험확률_%": "위험 지수(점)",
+            "초과_점포당매출_yoy": "업종 대비 매출(%p)",
+            "폐업초과_3분기누적": "3분기 누적 폐업",
+        }
+        tbl_a = sub_a[disp_cols].head(8).rename(columns=rename_cols).copy()
+        tbl_b = sub_b_safe[disp_cols].head(8).rename(columns=rename_cols).copy()
+        for tdf in (tbl_a, tbl_b):
+            tdf["위험 지수(점)"] = tdf["위험 지수(점)"].round(1)
+            tdf["업종 대비 매출(%p)"] = tdf["업종 대비 매출(%p)"].round(1)
+
         ic1, ic2 = st.columns(2)
         with ic1:
-            with st.container(border=True, key="card_ind_a", height=350):
-                st.markdown(f'<div class="sec-head">🔴 {trd_a} 안에서 가장 위험한 업종 순위</div>', unsafe_allow_html=True)
-                st.dataframe(
-                    sub_a[["서비스_업종_코드_명", "위험등급", "위험확률_%", "초과_점포당매출_yoy", "폐업초과_3분기누적"]].head(8).rename(
-                        columns={"서비스_업종_코드_명": "업종", "위험등급": "등급", "위험확률_%": "위험 지수(점)", "초과_점포당매출_yoy": "업종 대비 매출(%p)", "폐업초과_3분기누적": "3분기 누적 폐업"}
-                    ),
-                    width="stretch", hide_index=True, height=260,
-                )
+            with st.container(border=True, key="card_ind_a", height=412):
+                st.markdown(f'<div class="sec-head" style="font-size:17.5px;">🔴 {trd_a} 안에서 가장 위험한 업종 TOP {len(tbl_a)}</div>', unsafe_allow_html=True)
+                st.dataframe(tbl_a, width="stretch", hide_index=True, height=322)
         with ic2:
-            with st.container(border=True, key="card_ind_b", height=350):
-                st.markdown(f'<div class="sec-head">🟢 {trd_b} 안에서 가장 위험한 업종 순위</div>', unsafe_allow_html=True)
-                st.dataframe(
-                    sub_b[["서비스_업종_코드_명", "위험등급", "위험확률_%", "초과_점포당매출_yoy", "폐업초과_3분기누적"]].head(8).rename(
-                        columns={"서비스_업종_코드_명": "업종", "위험등급": "등급", "위험확률_%": "위험 지수(점)", "초과_점포당매출_yoy": "업종 대비 매출(%p)", "폐업초과_3분기누적": "3분기 누적 폐업"}
-                    ),
-                    width="stretch", hide_index=True, height=260,
-                )
+            with st.container(border=True, key="card_ind_b", height=412):
+                st.markdown(f'<div class="sec-head" style="font-size:17.5px;">🟢 {trd_b} 안에서 가장 안정적인 업종 TOP {len(tbl_b)}</div>', unsafe_allow_html=True)
+                st.dataframe(tbl_b, width="stretch", hide_index=True, height=322)
 
 
     # ==============================================================================
