@@ -271,6 +271,20 @@ st.markdown(
     .p-경계 { background: #FFEDD5; color: #9A3412; }
     .p-주의 { background: #FEF3C7; color: #92400E; }
     .p-안정 { background: #D1FAE5; color: #059669; }
+    .ind-tbl { width: 100%; border-collapse: collapse; font-size: 14.5px; table-layout: fixed; }
+    .ind-tbl th {
+        text-align: left; font-size: 13px; color: #4A6357; font-weight: 800;
+        background: #F5F8F6; border-bottom: 1.5px solid #DCE7E1;
+        padding: 9px 10px; white-space: nowrap;
+    }
+    .ind-tbl th.num, .ind-tbl td.num { text-align: right; }
+    .ind-tbl th.ctr, .ind-tbl td.ctr { text-align: center; }
+    .ind-tbl td {
+        padding: 8px 10px; border-bottom: 1px solid #EEF3F0;
+        color: #1B3328; font-weight: 600; vertical-align: middle;
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .ind-tbl tr:last-child td { border-bottom: none; }
     .mini-tbl { width: 100%; border-collapse: collapse; font-size: 15px; word-break: keep-all; }
     .mini-tbl td { padding: 8px 4px; border-bottom: 1px solid #EEF3F0; }
     .mini-tbl td.k { color: #4A6357; font-weight: 600; white-space: nowrap; }
@@ -1204,30 +1218,49 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
                 )
                 st.altair_chart(ch_c, width="stretch")
 
+        def render_ind_table(df_sub: pd.DataFrame) -> str:
+            rows = []
+            for _, rr in df_sub.head(8).iterrows():
+                tier = str(rr["위험등급"])
+                prob = float(rr["위험확률_%"])
+                sales = float(rr["초과_점포당매출_yoy"]) if pd.notna(rr["초과_점포당매출_yoy"]) else 0.0
+                c3 = int(rr["폐업초과_3분기누적"]) if pd.notna(rr["폐업초과_3분기누적"]) else 0
+                s_col = "#DC2626" if sales < 0 else "#059669"
+                rows.append(
+                    f"<tr>"
+                    f"<td title='{rr['서비스_업종_코드_명']}' style='font-weight:800;'>{rr['서비스_업종_코드_명']}</td>"
+                    f"<td class='ctr'><span class='pill p-{tier}' style='font-size:12px;padding:2px 8px;'>{tier}</span></td>"
+                    f"<td class='num' style='font-weight:800;'>{prob:.1f}점</td>"
+                    f"<td class='num' style='color:{s_col};font-weight:700;'>{sales:+.1f}%p</td>"
+                    f"<td class='num'>{c3}분기</td>"
+                    f"</tr>"
+                )
+            return (
+                "<div style='border:1px solid #E3ECE7;border-radius:10px;overflow:hidden;'>"
+                "<table class='ind-tbl'>"
+                "<colgroup>"
+                "<col style='width:34%;'><col style='width:14%;'><col style='width:17%;'><col style='width:20%;'><col style='width:15%;'>"
+                "</colgroup>"
+                "<thead><tr>"
+                "<th>업종</th><th class='ctr'>등급</th><th class='num'>위험 지수</th><th class='num'>업종 대비 매출</th><th class='num'>누적 폐업</th>"
+                "</tr></thead>"
+                f"<tbody>{''.join(rows)}</tbody>"
+                "</table></div>"
+            )
+
         sub_b_safe = sub_b.sort_values("위험확률_%", ascending=True)
-        disp_cols = ["서비스_업종_코드_명", "위험등급", "위험확률_%", "초과_점포당매출_yoy", "폐업초과_3분기누적"]
-        rename_cols = {
-            "서비스_업종_코드_명": "업종",
-            "위험등급": "등급",
-            "위험확률_%": "위험 지수(점)",
-            "초과_점포당매출_yoy": "업종 대비 매출(%p)",
-            "폐업초과_3분기누적": "3분기 누적 폐업",
-        }
-        tbl_a = sub_a[disp_cols].head(8).rename(columns=rename_cols).copy()
-        tbl_b = sub_b_safe[disp_cols].head(8).rename(columns=rename_cols).copy()
-        for tdf in (tbl_a, tbl_b):
-            tdf["위험 지수(점)"] = tdf["위험 지수(점)"].round(1)
-            tdf["업종 대비 매출(%p)"] = tdf["업종 대비 매출(%p)"].round(1)
+        n_a = min(8, len(sub_a))
+        n_b = min(8, len(sub_b_safe))
 
         ic1, ic2 = st.columns(2)
         with ic1:
-            with st.container(border=True, key="card_ind_a", height=412):
-                st.markdown(f'<div class="sec-head" style="font-size:17.5px;">🔴 {trd_a} 안에서 가장 위험한 업종 TOP {len(tbl_a)}</div>', unsafe_allow_html=True)
-                st.dataframe(tbl_a, width="stretch", hide_index=True, height=322)
+            with st.container(border=True, key="card_ind_a", height=428):
+                st.markdown(f'<div class="sec-head" style="font-size:17.5px;">🔴 {trd_a} 안에서 가장 위험한 업종 TOP {n_a}</div>', unsafe_allow_html=True)
+                render_html(render_ind_table(sub_a))
         with ic2:
-            with st.container(border=True, key="card_ind_b", height=412):
-                st.markdown(f'<div class="sec-head" style="font-size:17.5px;">🟢 {trd_b} 안에서 가장 안정적인 업종 TOP {len(tbl_b)}</div>', unsafe_allow_html=True)
-                st.dataframe(tbl_b, width="stretch", hide_index=True, height=322)
+            with st.container(border=True, key="card_ind_b", height=428):
+                st.markdown(f'<div class="sec-head" style="font-size:17.5px;">🟢 {trd_b} 안에서 가장 안정적인 업종 TOP {n_b}</div>', unsafe_allow_html=True)
+                render_html(render_ind_table(sub_b_safe))
 
 
     # ==============================================================================
