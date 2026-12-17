@@ -183,7 +183,7 @@ st.markdown(
 
 
 @st.cache_data(show_spinner=False)
-def load_data(cache_v: str = "v2.6"):
+def load_data(cache_v: str = "v2.7"):
     sc = pd.read_parquet(PROC_DIR / "ews_2025q4_scorecard.parquet")
     coords = pd.read_parquet(PROC_DIR / "ews_dashboard_coords.parquet")
     sc = sc.merge(coords, on="상권_코드", how="left")
@@ -261,6 +261,10 @@ def load_data(cache_v: str = "v2.6"):
                 tip_l1 = "-"
                 tip_l2 = ""
             for ring in rings:
+                c_lon = float(np.mean([pt[0] for pt in ring]))
+                c_lat = float(np.mean([pt[1] for pt in ring]))
+                tx = "-108%" if c_lon > 127.00 else "0%"
+                ty = "-108%" if c_lat < 37.515 else "0%"
                 gu_polys.append({
                     "gu_name": gname,
                     "polygon": ring,
@@ -268,6 +272,7 @@ def load_data(cache_v: str = "v2.6"):
                     "tip_bg": "#FFFFFF",
                     "tip_bd": "#2E5A44",
                     "tip_title_c": "#1B3328",
+                    "tip_shift": f"translate({tx}, {ty})",
                     "tip_title": gname,
                     "tip_sub": tip_sub,
                     "tip_line1": tip_l1,
@@ -401,11 +406,11 @@ if mode == "🎯 1. 위험 상권 TOP 5 & 서울 지도":
             )
         with st.container(border=True, height=144):
             render_html(
-                f"""<div class="kpi-wrap">
+                f"""<div class="kpi-wrap" title="2025년 실제 검증: AI 위험 상위 20%만 점검해도 실제 쇠퇴 상권의 68.9%(10곳 중 약 7곳)를 3~6개월 전 미리 발견">
                   <div>
-                    <div class="kpi-k">쇠퇴 상권 사전 포착 (상위20%)</div>
+                    <div class="kpi-k">실제 쇠퇴 미리 찾아낸 비율</div>
                     <div class="kpi-v" style="color:#0D9488">68.9%</div>
-                    <div class="kpi-s">매출 버티던 곳도 <strong>65.4%</strong> 포착</div>
+                    <div class="kpi-s">매출 버티던 곳도 <strong>65.4%</strong> 예측</div>
                   </div>
                   {svg_ring(68.9, "#0D9488", "69%", size=64)}
                 </div>"""
@@ -535,6 +540,10 @@ if mode == "🎯 1. 위험 상권 TOP 5 & 서울 지도":
             mdf["tip_bg"] = [tip_bg_map.get(str(x), "#FFFFFF") for x in mdf["지도_위험등급"]]
             mdf["tip_bd"] = [tip_bd_map.get(str(x), "#2E5A44") for x in mdf["지도_위험등급"]]
             mdf["tip_title_c"] = [tip_tc_map.get(str(x), "#1B3328") for x in mdf["지도_위험등급"]]
+            mdf["tip_shift"] = [
+                f"translate({'-108%' if lon > 127.00 else '0%'}, {'-108%' if lat < 37.515 else '0%'})"
+                for lon, lat in zip(mdf["lon"], mdf["lat"])
+            ]
             mdf["gu_name"] = mdf["자치구_명"].astype(str)
             mdf["tip_title"] = mdf["상권_코드_명"].astype(str)
             mdf["tip_sub"] = mdf["자치구_명"].astype(str) + " " + mdf["행정동_명"].astype(str) + " · " + mdf["상권_구분_코드_명"].astype(str)
@@ -586,7 +595,7 @@ if mode == "🎯 1. 위험 상권 TOP 5 & 서울 지도":
                 pts_layer = pdk.Layer(
                     "ScatterplotLayer",
                     id="pts-layer",
-                    data=mdf[["gu_name", "tip_bg", "tip_bd", "tip_title_c", "tip_title", "tip_sub", "tip_line1", "tip_line2", "lat", "lon", "color", "radius"]],
+                    data=mdf[["gu_name", "tip_bg", "tip_bd", "tip_title_c", "tip_shift", "tip_title", "tip_sub", "tip_line1", "tip_line2", "lat", "lon", "color", "radius"]],
                     get_position="[lon, lat]",
                     get_fill_color="color",
                     get_radius="radius",
@@ -614,7 +623,7 @@ if mode == "🎯 1. 위험 상권 TOP 5 & 서울 지도":
                     map_style="https://basemaps.cartocdn.com/gl/voyager-gl-style/style.json",
                     tooltip={
                         "html": (
-                            "<div style='background:{tip_bg};border:1.8px solid {tip_bd};border-radius:12px;padding:14px 18px;min-width:255px;box-shadow:0 10px 26px rgba(27,51,40,0.22);font-family:Pretendard,Apple SD Gothic Neo,Noto Sans KR,sans-serif;'>"
+                            "<div style='transform:{tip_shift};background:{tip_bg};border:1.8px solid {tip_bd};border-radius:12px;padding:14px 18px;min-width:255px;box-shadow:0 10px 26px rgba(27,51,40,0.22);font-family:Pretendard,Apple SD Gothic Neo,Noto Sans KR,sans-serif;'>"
                             "<div style='font-size:18.5px;font-weight:900;color:{tip_title_c};margin-bottom:3px;letter-spacing:-0.3px;'>{tip_title}</div>"
                             "<div style='font-size:12.5px;font-weight:700;color:{tip_bd};margin-bottom:8px;padding-bottom:7px;border-bottom:1px solid rgba(0,0,0,0.08);'>{tip_sub}</div>"
                             "<div style='font-size:13.8px;font-weight:700;color:#1E293B;margin-bottom:4px;'>{tip_line1}</div>"
