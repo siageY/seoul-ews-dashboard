@@ -1704,8 +1704,8 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
             with st.expander("⚠️ STEP 5 · 꼭 함께 알아둘 한계 — 상관≠인과 · 현장 3대 체크 · 점수 해석 주의", expanded=exp_all):
                 render_html(
                     """
-                    <div style="background:#FFFBEB;border:1.5px solid #FDE68A;border-radius:14px;padding:24px 28px;font-size:19px;color:#78350F;line-height:1.72;word-break:keep-all;margin:0;">
-                      <div style="font-size:22px;font-weight:900;color:#92400E;margin-bottom:14px;">⚠️ 꼭 함께 알아둘 데이터 한계와 올바른 해석 원칙 (5가지)</div>
+                    <div style="background:#FFFBEB;border:1.5px solid #FDE68A;border-radius:14px;padding:24px 28px;font-size:17px;color:#78350F;line-height:1.72;word-break:keep-all;margin:0;">
+                      <div style="font-size:20px;font-weight:900;color:#92400E;margin-bottom:14px;">⚠️ 꼭 함께 알아둘 데이터 한계와 올바른 해석 원칙 (5가지)</div>
                       <div style="margin-bottom:10px;"><strong>1. 상관관계 ≠ 인과관계:</strong>
                       이 조기 경보 모델은 과거 데이터에서 먼저 나타난 <strong>위험 조짐(선행 신호)</strong>을 찾아낼 뿐, 특정 지표가 쇠퇴의 직접 원인이라고 단정하지 않습니다.</div>
                       <div style="margin-bottom:10px;"><strong>2. 공공데이터 밖 현장 3대 체크 필수:</strong>
@@ -1716,7 +1716,7 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
                       위험 지수는 소수 위험 상권을 놓치지 않도록 가중치를 보정한 <strong>상대 점수</strong>이며, 실제 6개월 쇠퇴율은 백테스트 기준 <strong>안정 1.0% → 위험 29.0%</strong>로 해석해야 합니다.</div>
                       <div style="margin-bottom:12px;"><strong>5. 등급 차이는 집단 관측률:</strong>
                       29.0% 대 1.0%는 백테스트에서 등급별로 관측된 실제 쇠퇴율이며, 개별 창업자의 인과적 위험 감소를 보장하지 않습니다(상권 선택 편향 포함).</div>
-                      <div style="font-size:16.5px;color:#92400E;">(데이터 출처: 서울열린데이터광장 「서울시 상권분석서비스」)</div>
+                      <div style="font-size:14.5px;color:#92400E;">(데이터 출처: 서울열린데이터광장 「서울시 상권분석서비스」)</div>
                     </div>
                     """
                 )
