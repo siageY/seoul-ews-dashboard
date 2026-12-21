@@ -123,38 +123,37 @@ st.markdown(
     div[class*="st-key-tab_panel_1"] div[data-baseweb="select"] {
         font-size: 15px !important;
     }
-    /* Upgraded Inviting Deep Sage Accordion Expanders in Tab 3 */
+    /* Light, Editorial Accordion Expanders in Tab 3 */
     div[class*="st-key-tab_panel_2"] div[data-testid="stExpander"] {
         background: #FFFFFF !important;
-        border: 1.5px solid #C8DDD2 !important;
-        border-left: 5px solid #2E5A44 !important;
-        border-radius: 14px !important;
-        box-shadow: 0 3px 10px rgba(27, 51, 40, 0.06) !important;
+        border: 1px solid #D8E4DD !important;
+        border-radius: 13px !important;
+        box-shadow: 0 2px 6px rgba(27, 51, 40, 0.04) !important;
         overflow: hidden !important;
         transition: box-shadow 0.15s ease, border-color 0.15s ease !important;
     }
     div[class*="st-key-tab_panel_2"] div[data-testid="stExpander"]:hover {
         border-color: #2E5A44 !important;
-        box-shadow: 0 6px 16px rgba(46, 90, 68, 0.12) !important;
+        box-shadow: 0 4px 12px rgba(46, 90, 68, 0.09) !important;
     }
     div[class*="st-key-tab_panel_2"] div[data-testid="stExpander"] summary {
-        padding: 17px 22px !important;
+        padding: 16px 24px !important;
         background: #FFFFFF !important;
         transition: background 0.15s ease !important;
     }
     div[class*="st-key-tab_panel_2"] div[data-testid="stExpander"] summary:hover {
-        background: #EAF2EE !important;
+        background: #F4F8F6 !important;
     }
     div[class*="st-key-tab_panel_2"] div[data-testid="stExpander"] summary p {
-        font-size: 18px !important;
-        font-weight: 900 !important;
+        font-size: 16.5px !important;
+        font-weight: 800 !important;
         color: #1B3328 !important;
-        letter-spacing: -0.3px !important;
+        letter-spacing: -0.25px !important;
         margin: 0 !important;
     }
     div[class*="st-key-tab_panel_2"] div[data-testid="stExpanderDetails"] {
-        padding: 16px 20px 20px 20px !important;
-        border-top: 1px solid #E3ECE7 !important;
+        padding: 20px 26px 24px 26px !important;
+        border-top: 1px solid #E8F0EC !important;
     }
     .nav-row-top {
         display: flex;
@@ -1438,73 +1437,85 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
 
 
     # ==============================================================================
-    # MODE 3: Human-Thinking-Order Verification & High-Impact Action Guide
+    # MODE 3: Executive Summary Hero + 4 Editorial Accordions
     # ==============================================================================
     else:
-        # Top control bar: One-click Expand All / Collapse to STEP 1
         if "t3_expand_all" not in st.session_state:
             st.session_state.t3_expand_all = False
 
         def _toggle_t3_all() -> None:
             st.session_state.t3_expand_all = not st.session_state.t3_expand_all
 
-        tb_l, tb_r = st.columns([3.2, 1.0])
-        with tb_l:
-            render_html(
-                '<div style="font-size:15.5px;font-weight:800;color:#2E5A44;padding-top:10px;">👇 원하는 단계를 개별 클릭하거나, 오른쪽 버튼으로 5단계 전체를 한눈에 펼쳐 보세요</div>'
-            )
-        with tb_r:
-            st.button(
-                "📁 STEP 1만 접어보기" if st.session_state.t3_expand_all else "📂 5단계 전체 한눈에 펼치기",
-                key="t3_toggle_all_btn",
-                type="secondary",
-                width="stretch",
-                on_click=_toggle_t3_all,
-            )
-
         exp_all = bool(st.session_state.t3_expand_all)
-        with st.container(key=f"t3_acc_wrap_{int(exp_all)}"):
-            # STEP 1: 결론부터 한눈에! (기본 펼침) — 내부 중첩 박스 제거
-            with st.expander("✅ STEP 1 · 결론 먼저 보기 — '위험' 등급은 '안정'보다 실제로 28.5배 더 많이 쇠퇴했다", expanded=True):
+
+        # Top Fixed Executive Hero Banner (replaces STEP 1 accordion + floating toolbar)
+        with st.container(border=True, key="card_t3_hero"):
+            h_l, h_r = st.columns([3.4, 1.0], vertical_alignment="center")
+            with h_l:
                 render_html(
                     """
-                    <div style="padding:4px 4px 2px 4px;margin:0;">
-                      <div style="font-size:21px;font-weight:900;color:#1B3328;margin-bottom:8px;line-height:1.4;word-break:keep-all;">
-                        네. 2025년 실제 결과로 채점해 보니, '위험' 등급은 '안정'보다 실제로 <span style="color:#DC2626">28.5배</span> 더 많이 쇠퇴했습니다.
-                      </div>
-                      <div style="font-size:15.5px;color:#2B4538;line-height:1.65;word-break:keep-all;">
-                        특히 <strong>"지금은 매출이 유지되는 곳"만 따로 채점해도 31.4배 차이</strong>가 났습니다.
-                      </div>
-                      <div style="font-size:13.5px;color:#5B7468;margin-top:8px;padding-top:8px;border-top:1px solid #EEF3F0;word-break:keep-all;">
-                        검증 절차: 선택 학습(22Q1~23Q2) → 2분기 간격 → 검증(24Q1~Q2)으로 모델 선택 → 전체 재적합·24Q3 엠바고 → 2025년 최종 테스트 42,155건 1회 채점
+                    <div style="word-break:keep-all;">
+                      <div style="font-size:12.5px;font-weight:800;color:#2E5A44;letter-spacing:0.4px;margin-bottom:6px;">2025년 최종 테스트 42,155건 1회 검증 결론</div>
+                      <div style="font-size:21px;font-weight:900;color:#1B3328;line-height:1.38;">
+                        '위험' 등급은 '안정'보다 6개월 내 실제 쇠퇴 비율이 <span style="color:#DC2626">28.5배</span> 높았습니다.
                       </div>
                     </div>
                     """
                 )
+            with h_r:
+                st.button(
+                    "📁 4단계 모두 접기" if exp_all else "📂 4단계 전체 펼치기",
+                    key="t3_toggle_all_btn",
+                    type="secondary",
+                    width="stretch",
+                    on_click=_toggle_t3_all,
+                )
+            render_html(
+                """
+                <div style="display:grid;grid-template-columns:repeat(3, 1fr);gap:20px;margin-top:12px;padding-top:14px;border-top:1px solid #E8F0EC;word-break:keep-all;">
+                  <div>
+                    <div style="font-size:12.5px;font-weight:700;color:#5B7468;">위험 vs 안정 실제 쇠퇴 배수</div>
+                    <div style="font-size:24px;font-weight:900;color:#DC2626;margin:2px 0;">28.5배</div>
+                    <div style="font-size:13px;color:#4A6357;">위험 29.0% vs 안정 1.0%</div>
+                  </div>
+                  <div style="border-left:1px solid #E8F0EC;padding-left:20px;">
+                    <div style="font-size:12.5px;font-weight:700;color:#5B7468;">당시 매출 유지 구간만 채점</div>
+                    <div style="font-size:24px;font-weight:900;color:#1B3328;margin:2px 0;">31.4배</div>
+                    <div style="font-size:13px;color:#4A6357;">매출이 버티던 28,261건 분리 검증</div>
+                  </div>
+                  <div style="border-left:1px solid #E8F0EC;padding-left:20px;">
+                    <div style="font-size:12.5px;font-weight:700;color:#5B7468;">상위 20% 경보 사전 포착률</div>
+                    <div style="font-size:24px;font-weight:900;color:#2E5A44;margin:2px 0;">68.9%</div>
+                    <div style="font-size:13px;color:#4A6357;">22Q1~23Q2 학습 → 24Q1~Q2 검증 → 2025년 테스트</div>
+                  </div>
+                </div>
+                """
+            )
 
-            # STEP 2: 증거 확인 — 내부 카드 박스 없이 좌우 2단 플랫 레이아웃
-            with st.expander("📊 STEP 2 · 실제 성적표 — 안정 1.0% vs 위험 29.0% · 3단계 정확도 개선 과정", expanded=exp_all):
+        with st.container(key=f"t3_acc_wrap_{int(exp_all)}"):
+            # 01: 실제 성적표
+            with st.expander("📊 01 · 실제 성적표 — 안정 1.0% vs 위험 29.0%", expanded=exp_all):
                 v1, v2 = st.columns([1.05, 1.05], gap="large")
                 with v1:
                     st.markdown(
-                        '<div class="sec-head" style="font-size:17.5px;margin-bottom:10px !important;">① 2025년 실제 검증 성적표 <span class="sec-tag" style="font-size:12.5px;">안정 1.0% vs 위험 29.0%</span></div>',
+                        '<div class="sec-head" style="font-size:16.5px;margin-bottom:10px !important;">2025년 등급별 실제 쇠퇴율 <span class="sec-tag" style="font-size:12px;">안정 1.0% → 위험 29.0%</span></div>',
                         unsafe_allow_html=True,
                     )
                     cal_df = pd.DataFrame(summary["scorecard_calibration"])
                     cal_long = cal_df[["위험등급", "실제쇠퇴율_pct", "신규쇠퇴율_pct"]].rename(
-                        columns={"실제쇠퇴율_pct": "2025년 전체 (28.5배)", "신규쇠퇴율_pct": "당시 매출이 유지되던 곳 (31.4배)"}
+                        columns={"실제쇠퇴율_pct": "2025년 전체 (28.5배)", "신규쇠퇴율_pct": "매출 유지 구간 (31.4배)"}
                     ).melt("위험등급", var_name="구간", value_name="쇠퇴율")
                     base_c = alt.Chart(cal_long).encode(
-                        x=alt.X("위험등급:N", sort=["안정", "주의", "경계", "위험"], title=None, axis=alt.Axis(labelAngle=0, labelFontSize=14, labelFontWeight="bold")),
-                        y=alt.Y("쇠퇴율:Q", title="실제 1~2분기 뒤 쇠퇴율 (%)", scale=alt.Scale(domain=[0, 35]), axis=alt.Axis(labelFontSize=13, titleFontSize=13.5)),
+                        x=alt.X("위험등급:N", sort=["안정", "주의", "경계", "위험"], title=None, axis=alt.Axis(labelAngle=0, labelFontSize=13.5, labelFontWeight="bold")),
+                        y=alt.Y("쇠퇴율:Q", title="1~2분기 뒤 실제 쇠퇴율 (%)", scale=alt.Scale(domain=[0, 35]), axis=alt.Axis(labelFontSize=12.5, titleFontSize=13)),
                         xOffset="구간:N",
                     )
                     cal_tooltip = ["위험등급", "구간", alt.Tooltip("쇠퇴율:Q", format=".2f", title="실제 쇠퇴율(%)")]
                     bars_c = base_c.mark_bar(cornerRadiusTopLeft=5, cornerRadiusTopRight=5).encode(
                         color=alt.Color(
                             "구간:N",
-                            scale=alt.Scale(domain=["2025년 전체 (28.5배)", "당시 매출이 유지되던 곳 (31.4배)"], range=["#2E5A44", "#DC2626"]),
-                            legend=alt.Legend(orient="top", title=None, labelFontSize=13.5),
+                            scale=alt.Scale(domain=["2025년 전체 (28.5배)", "매출 유지 구간 (31.4배)"], range=["#2E5A44", "#DC2626"]),
+                            legend=alt.Legend(orient="top", title=None, labelFontSize=13),
                         ),
                         tooltip=cal_tooltip,
                     )
@@ -1513,112 +1524,105 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
                         tooltip=cal_tooltip,
                     )
                     st.altair_chart(
-                        (bars_c + txt_c).properties(height=290, autosize=alt.AutoSizeParams(type="fit", contains="padding")),
+                        (bars_c + txt_c).properties(height=280, autosize=alt.AutoSizeParams(type="fit", contains="padding")),
                         width="stretch",
                     )
                     render_html(
                         """
-                        <div style="border-left:3px solid #2E5A44;padding:4px 0 4px 12px;margin-top:6px;font-size:14px;color:#2B4538;line-height:1.6;word-break:keep-all;">
-                          등급이 올라갈수록 3~6개월 뒤 실제 쇠퇴율이 계단처럼 높아졌습니다.
-                          <strong>'위험'은 '안정'보다 28.5배</strong>, 당시 매출이 유지되던 곳만 채점해도 <strong>31.4배</strong> 차이입니다.
+                        <div style="border-left:3px solid #2E5A44;padding:3px 0 3px 12px;margin-top:4px;font-size:13.8px;color:#2B4538;line-height:1.58;word-break:keep-all;">
+                          등급이 올라갈수록 실제 쇠퇴율이 계단식으로 급증했습니다. <strong>매출이 유지되던 곳만 봐도 31.4배</strong> 차이입니다.
                         </div>
                         """
                     )
 
                 with v2:
                     st.markdown(
-                        '<div class="sec-head" style="font-size:17.5px;margin-bottom:10px !important;">② 지표 개선에 따른 정확도 변화 <span class="sec-tag" style="font-size:12.5px;">3단계 검증</span></div>',
+                        '<div class="sec-head" style="font-size:16.5px;margin-bottom:10px !important;">지표 선별에 따른 정확도 개선 <span class="sec-tag" style="font-size:12px;">검증 24Q1~Q2 기준</span></div>',
                         unsafe_allow_html=True,
                     )
                     render_html(
                         """
                         <div style="display:flex;flex-direction:column;gap:14px;padding-top:4px;">
-                          <div style="font-size:13px;color:#5B7468;line-height:1.45;word-break:keep-all;">
-                            ※ 검증 구간(24Q1~Q2) 위험 상위 20% 경보 기준 포착률 · 정밀도(PR-AUC · 최종 테스트 0.213은 무작위 대비 5.6배)
+                          <div style="font-size:12.8px;color:#5B7468;line-height:1.45;word-break:keep-all;">
+                            ※ 상위 20% 경보 포착률 · 정밀도(PR-AUC · 테스트 0.213은 무작위 대비 5.6배)
                           </div>
-                          <div style="padding:10px 0;border-bottom:1px solid #EEF3F0;">
-                            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14.5px;word-break:keep-all;">
-                              <span><strong>1단계</strong> · 핵심 선행 지표 6개만 사용</span>
-                              <span style="color:#64748B;font-weight:700;white-space:nowrap;">포착 62.8% · 정밀도 0.199</span>
+                          <div style="padding:8px 0;border-bottom:1px solid #EEF3F0;">
+                            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14.2px;">
+                              <span><strong>1단계</strong> · 핵심 선행 지표 6개</span>
+                              <span style="color:#64748B;font-weight:700;white-space:nowrap;">62.8% · 0.199</span>
                             </div>
-                            <div class="bar-bg" style="height:9px;margin-top:8px;"><div class="bar-fill-red" style="width:78%;background:#94A3B8"></div></div>
+                            <div class="bar-bg" style="height:8px;margin-top:8px;"><div class="bar-fill-red" style="width:78%;background:#94A3B8"></div></div>
                           </div>
-                          <div style="padding:10px 0;border-bottom:1px solid #EEF3F0;">
-                            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14.5px;word-break:keep-all;">
-                              <span><strong>2단계</strong> · 후보 27개 중 노이즈 6개 제거 (21개)</span>
-                              <span style="color:#334155;font-weight:700;white-space:nowrap;">포착 66.4% · 정밀도 0.195</span>
+                          <div style="padding:8px 0;border-bottom:1px solid #EEF3F0;">
+                            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14.2px;">
+                              <span><strong>2단계</strong> · 노이즈 6개 제거 (21개)</span>
+                              <span style="color:#334155;font-weight:700;white-space:nowrap;">66.4% · 0.195</span>
                             </div>
-                            <div class="bar-bg" style="height:9px;margin-top:8px;"><div class="bar-fill-red" style="width:88%;background:#5B7B69"></div></div>
+                            <div class="bar-bg" style="height:8px;margin-top:8px;"><div class="bar-fill-red" style="width:88%;background:#5B7B69"></div></div>
                           </div>
-                          <div style="padding:12px 14px;background:#F2F7F4;border-left:4px solid #2E5A44;border-radius:0 8px 8px 0;">
-                            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14.5px;word-break:keep-all;">
-                              <span style="color:#1B3328;"><strong>3단계 · 누적 폐업·결제 건수·전염 추가 (최종 31개) ✨</strong></span>
-                              <span style="color:#2E5A44;font-weight:900;white-space:nowrap;">검증 66.4% · 0.201 (테스트 0.213)</span>
+                          <div style="padding:11px 14px;background:#F2F7F4;border-left:4px solid #2E5A44;border-radius:0 8px 8px 0;">
+                            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14.2px;">
+                              <span style="color:#1B3328;"><strong>3단계 · 누적 폐업·결제 건수·전염 추가 (31개) ✨</strong></span>
+                              <span style="color:#2E5A44;font-weight:900;white-space:nowrap;">66.4% · 0.201 (테스트 0.213)</span>
                             </div>
-                            <div class="bar-bg" style="height:9px;margin-top:8px;"><div class="bar-fill-green" style="width:100%"></div></div>
+                            <div class="bar-bg" style="height:8px;margin-top:8px;"><div class="bar-fill-green" style="width:100%"></div></div>
                           </div>
-                          <div style="border-left:3px solid #2E5A44;padding:4px 0 4px 12px;margin-top:4px;font-size:14px;color:#2B4538;line-height:1.62;word-break:keep-all;">
-                            <strong>검증 과정에서 바로잡은 판단:</strong>
-                            유동인구 수 증감 자체는 무관 → <strong>1명당 쓰는 돈(유동인구당 매출)</strong>이 핵심이며,
-                            객단가 하락보다 <strong>점포당 결제 건수(손님 발길) 감소 · 3분기 누적 폐업</strong>이 훨씬 강한 신호였습니다.
+                          <div style="border-left:3px solid #2E5A44;padding:3px 0 3px 12px;margin-top:4px;font-size:13.8px;color:#2B4538;line-height:1.58;word-break:keep-all;">
+                            유동인구 총수보다 <strong>1명당 매출</strong>이, 객단가보다 <strong>점포당 결제 건수(발길)·3분기 누적 폐업</strong>이 핵심 신호였습니다.
                           </div>
                         </div>
                         """
                     )
 
-            # STEP 3: 핵심 인사이트 — 중첩 카드 제거, 막대 + 세로 타임라인 + 4열 상단 컬러바 스트립
-            with st.expander("💡 STEP 3 · 데이터로 밝혀낸 핵심 인사이트 — 발달상권 3.3배 위험 · D-6개월 골든타임 · 4대 쇠퇴 유형", expanded=exp_all):
+            # 02: 핵심 인사이트
+            with st.expander("💡 02 · 핵심 인사이트 — 발달상권 3.3배 · D-6개월 골든타임", expanded=exp_all):
                 i1, i2 = st.columns([1.05, 1.0], gap="large")
                 with i1:
                     st.markdown(
-                        '<div class="sec-head" style="font-size:17.5px;margin-bottom:14px !important;">⚡ 반직관 발견: 발달상권이 가장 위험 <span class="sec-tag" style="font-size:12.5px;">전통시장의 3.3배</span></div>',
+                        '<div class="sec-head" style="font-size:16.5px;margin-bottom:14px !important;">반직관 발견: 발달상권이 가장 위험 <span class="sec-tag" style="font-size:12px;">전통시장의 3.3배</span></div>',
                         unsafe_allow_html=True,
                     )
                     render_html(
                         """
-                        <div style="display:flex;flex-direction:column;gap:18px;padding-top:4px;">
+                        <div style="display:flex;flex-direction:column;gap:16px;padding-top:2px;">
                           <div>
-                            <div style="display:flex;justify-content:space-between;font-size:15.5px;margin-bottom:6px;"><span><strong>발달상권</strong> <span style="color:#5B7468;font-size:13.5px;">(역세권·오피스 233곳)</span></span><strong style="color:#DC2626">위험 7.3% (1위)</strong></div>
-                            <div class="bar-bg" style="height:12px;"><div class="bar-fill-red" style="width:100%;background:#DC2626"></div></div>
+                            <div style="display:flex;justify-content:space-between;font-size:15px;margin-bottom:6px;"><span><strong>발달상권</strong> <span style="color:#5B7468;font-size:13px;">(233곳)</span></span><strong style="color:#DC2626">위험 7.3% (1위)</strong></div>
+                            <div class="bar-bg" style="height:11px;"><div class="bar-fill-red" style="width:100%;background:#DC2626"></div></div>
                           </div>
                           <div>
-                            <div style="display:flex;justify-content:space-between;font-size:15.5px;margin-bottom:6px;"><span><strong>골목상권</strong> <span style="color:#5B7468;font-size:13.5px;">(주거지 이면도로 534곳)</span></span><strong style="color:#EA580C">위험 5.1%</strong></div>
-                            <div class="bar-bg" style="height:12px;"><div class="bar-fill-red" style="width:70%;background:#F97316"></div></div>
+                            <div style="display:flex;justify-content:space-between;font-size:15px;margin-bottom:6px;"><span><strong>골목상권</strong> <span style="color:#5B7468;font-size:13px;">(534곳)</span></span><strong style="color:#EA580C">위험 5.1%</strong></div>
+                            <div class="bar-bg" style="height:11px;"><div class="bar-fill-red" style="width:70%;background:#F97316"></div></div>
                           </div>
                           <div>
-                            <div style="display:flex;justify-content:space-between;font-size:15.5px;margin-bottom:6px;"><span><strong>전통시장</strong> <span style="color:#5B7468;font-size:13.5px;">(재래·상가형 182곳)</span></span><strong style="color:#059669">위험 2.2% (최저)</strong></div>
-                            <div class="bar-bg" style="height:12px;"><div class="bar-fill-green" style="width:30%;background:#059669"></div></div>
+                            <div style="display:flex;justify-content:space-between;font-size:15px;margin-bottom:6px;"><span><strong>전통시장</strong> <span style="color:#5B7468;font-size:13px;">(182곳)</span></span><strong style="color:#059669">위험 2.2% (최저)</strong></div>
+                            <div class="bar-bg" style="height:11px;"><div class="bar-fill-green" style="width:30%;background:#059669"></div></div>
                           </div>
-                          <div style="border-left:3px solid #2E5A44;padding:4px 0 4px 12px;margin-top:6px;font-size:14px;color:#2B4538;line-height:1.6;word-break:keep-all;">
-                            흔히 전통시장·골목이 위험하다고 생각하지만 서울 주요 955곳 실제 데이터는 정반대입니다.
-                            <strong>발달상권</strong>은 평균 위험 지수(<strong>34.4점</strong>)·위험 비율(<strong>7.3%</strong>) 모두 가장 높고, <strong>전통시장</strong>이 가장 낮았습니다(<strong>24.0점 · 2.2%</strong>).
+                          <div style="border-left:3px solid #2E5A44;padding:3px 0 3px 12px;margin-top:4px;font-size:13.8px;color:#2B4538;line-height:1.58;word-break:keep-all;">
+                            <strong>발달상권</strong>이 평균 위험 지수(<strong>34.4점</strong>)·위험 비율(<strong>7.3%</strong>) 모두 가장 높고, <strong>전통시장</strong>이 가장 낮았습니다(<strong>24.0점 · 2.2%</strong>).
                           </div>
                         </div>
                         """
                     )
                 with i2:
                     st.markdown(
-                        '<div class="sec-head" style="font-size:17.5px;margin-bottom:14px !important;">⏱️ 개입 골든타임 타임라인 (대응 흐름 예시) <span class="sec-tag" style="font-size:12.5px;">D-6개월이 마지막 기회</span></div>',
+                        '<div class="sec-head" style="font-size:16.5px;margin-bottom:14px !important;">개입 골든타임 (대응 흐름 예시) <span class="sec-tag" style="font-size:12px;">D-6개월이 마지막 기회</span></div>',
                         unsafe_allow_html=True,
                     )
                     render_html(
                         """
-                        <div style="display:flex;flex-direction:column;gap:10px;border-left:2px solid #D4E2DA;padding-left:18px;margin-left:6px;">
-                          <div style="padding:4px 0;">
-                            <div style="font-size:15px;color:#1B3328;"><strong style="color:#4A6357;margin-right:10px;">D-9개월</strong>업종 평균 대비 <strong>초과 폐업 첫 발생</strong></div>
-                            <div style="font-size:13.2px;color:#5B7468;margin-top:2px;">외형 매출은 정상 상태 유지</div>
+                        <div style="display:flex;flex-direction:column;gap:9px;border-left:2px solid #D4E2DA;padding-left:18px;margin-left:4px;">
+                          <div style="padding:3px 0;">
+                            <div style="font-size:14.5px;color:#1B3328;"><strong style="color:#4A6357;margin-right:10px;">D-9개월</strong>초과 폐업 첫 발생 <span style="font-size:13px;color:#5B7468;">(외형 매출은 정상)</span></div>
                           </div>
                           <div style="background:#ECFDF5;border-left:4px solid #16A34A;border-radius:0 8px 8px 0;padding:10px 14px;margin-left:-18px;padding-left:16px;">
-                            <div style="font-size:15px;color:#14532D;"><strong style="color:#15803D;margin-right:10px;">D-6개월 ⭐</strong><strong>[골든타임]</strong> 누적 폐업 + 결제 건수(발길) 감소</div>
-                            <div style="font-size:13.5px;color:#15803D;font-weight:800;margin-top:2px;">→ 창업 보류 · 대안 이동 / 선제 지원</div>
+                            <div style="font-size:14.8px;color:#14532D;"><strong style="color:#15803D;margin-right:10px;">D-6개월 ⭐</strong><strong>[골든타임]</strong> 누적 폐업 + 결제 건수(발길) 감소</div>
+                            <div style="font-size:13.2px;color:#15803D;font-weight:800;margin-top:2px;">→ 창업 보류 · 대안 이동 / 선제 지원</div>
                           </div>
-                          <div style="padding:4px 0;">
-                            <div style="font-size:15px;color:#1B3328;"><strong style="color:#C2410C;margin-right:10px;">D-3개월</strong><strong>'경계·위험' 조기 경보 발령</strong></div>
-                            <div style="font-size:13.2px;color:#9A3412;margin-top:2px;">매출 버팀 착시 막바지 구간</div>
+                          <div style="padding:3px 0;">
+                            <div style="font-size:14.5px;color:#1B3328;"><strong style="color:#C2410C;margin-right:10px;">D-3개월</strong><strong>'경계·위험' 조기 경보 발령</strong> <span style="font-size:13px;color:#9A3412;">(매출 버팀 막바지)</span></div>
                           </div>
-                          <div style="padding:4px 0;">
-                            <div style="font-size:15px;color:#1B3328;"><strong style="color:#DC2626;margin-right:10px;">D-Day</strong>점포당 매출 <strong>-15%p 급락 + 연쇄 폐업</strong></div>
-                            <div style="font-size:13.2px;color:#991B1B;margin-top:2px;">사후 대응 불가</div>
+                          <div style="padding:3px 0;">
+                            <div style="font-size:14.5px;color:#1B3328;"><strong style="color:#DC2626;margin-right:10px;">D-Day</strong>점포당 매출 <strong>-15%p 급락 + 연쇄 폐업</strong></div>
                           </div>
                         </div>
                         """
@@ -1626,126 +1630,122 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
 
                 render_html(
                     """
-                    <div style="margin-top:22px;padding-top:18px;border-top:1px solid #E3ECE7;">
-                      <div class="sec-head" style="font-size:17.5px;border-bottom:none;padding-bottom:0;margin-bottom:12px !important;height:auto;">
-                        <span>🧩 같은 '위험 TOP 5'라도 패턴은 4가지 — 유형별 대응 방향</span>
-                        <span class="sec-tag" style="font-size:12.5px;">2025Q4 기준 (실제 결과 미확인)</span>
+                    <div style="margin-top:20px;padding-top:16px;border-top:1px solid #E8F0EC;">
+                      <div class="sec-head" style="font-size:16.5px;border-bottom:none;padding-bottom:0;margin-bottom:12px !important;height:auto;">
+                        <span>위험 TOP 5의 4가지 쇠퇴 유형</span>
+                        <span class="sec-tag" style="font-size:12px;">2025Q4 기준 (실제 결과 미확인)</span>
                       </div>
                       <div style="display:grid;grid-template-columns:repeat(4, 1fr);gap:18px;">
-                        <div style="border-top:3px solid #EA580C;padding-top:10px;">
-                          <div style="font-size:15.5px;font-weight:900;color:#9A3412;margin-bottom:5px;">① 외형 유지·과밀형</div>
-                          <div style="font-size:14px;color:#1B3328;line-height:1.58;word-break:keep-all;"><strong>발산역(마곡)</strong> · 매출 +0.9%p<br>양식 3분기 폐업 → <strong>노량진역 검토</strong></div>
+                        <div style="border-top:3px solid #EA580C;padding-top:9px;">
+                          <div style="font-size:14.8px;font-weight:900;color:#9A3412;margin-bottom:4px;">① 외형 유지·과밀형</div>
+                          <div style="font-size:13.5px;color:#1B3328;line-height:1.55;word-break:keep-all;"><strong>발산역(마곡)</strong> · 매출 +0.9%p<br>양식 폐업 → <strong>노량진역 검토</strong></div>
                         </div>
-                        <div style="border-top:3px solid #DC2626;padding-top:10px;">
-                          <div style="font-size:15.5px;font-weight:900;color:#991B1B;margin-bottom:5px;">② 전자·통신 집중 쇠퇴형</div>
-                          <div style="font-size:14px;color:#1B3328;line-height:1.58;word-break:keep-all;"><strong>용산전자상가</strong> · 71.4점(1위)<br>핸드폰 -44.4%p → <strong>업종 전환 검토</strong></div>
+                        <div style="border-top:3px solid #DC2626;padding-top:9px;">
+                          <div style="font-size:14.8px;font-weight:900;color:#991B1B;margin-bottom:4px;">② 전자·통신 쇠퇴형</div>
+                          <div style="font-size:13.5px;color:#1B3328;line-height:1.55;word-break:keep-all;"><strong>용산전자상가</strong> · 71.4점(1위)<br>핸드폰 -44.4%p → <strong>업종 전환</strong></div>
                         </div>
-                        <div style="border-top:3px solid #2E5A44;padding-top:10px;">
-                          <div style="font-size:15.5px;font-weight:900;color:#1B3328;margin-bottom:5px;">③ 생활밀착 폐업 누적형</div>
-                          <div style="font-size:14px;color:#1B3328;line-height:1.58;word-break:keep-all;"><strong>개화산역·길음역</strong> · 폐업 누적<br>호프·학원 하락 → <strong>근접 대안 답사</strong></div>
+                        <div style="border-top:3px solid #2E5A44;padding-top:9px;">
+                          <div style="font-size:14.8px;font-weight:900;color:#1B3328;margin-bottom:4px;">③ 생활밀착 누적형</div>
+                          <div style="font-size:13.5px;color:#1B3328;line-height:1.55;word-break:keep-all;"><strong>개화산역·길음역</strong> · 폐업 누적<br>호프·학원 → <strong>근접 대안 답사</strong></div>
                         </div>
-                        <div style="border-top:3px solid #6D28D9;padding-top:10px;">
-                          <div style="font-size:15.5px;font-weight:900;color:#5B21B6;margin-bottom:5px;">④ 전통시장 활력 저하형</div>
-                          <div style="font-size:14px;color:#1B3328;line-height:1.58;word-break:keep-all;"><strong>유진상가</strong> · 청과상(70.9점)<br>결제 -15.6%p → <strong>인왕시장 비교</strong></div>
+                        <div style="border-top:3px solid #6D28D9;padding-top:9px;">
+                          <div style="font-size:14.8px;font-weight:900;color:#5B21B6;margin-bottom:4px;">④ 전통시장 활력 저하형</div>
+                          <div style="font-size:13.5px;color:#1B3328;line-height:1.55;word-break:keep-all;"><strong>유진상가</strong> · 청과상(70.9점)<br>결제 -15.6%p → <strong>인왕시장 비교</strong></div>
                         </div>
                       </div>
                     </div>
                     """
                 )
 
-            # STEP 4: 실전 활용 가이드 — 소자본 창업자(메인)만 강조, 프랜차이즈·지자체는 박스 없이 담백하게
-            with st.expander("🏪 STEP 4 · 실전 활용 가이드 — 예비 소자본 창업자 리스크 -28.0%p · 기관 예산 효율 3.4배", expanded=exp_all):
-                act_main, act_ext = st.columns([1.6, 1.0], gap="large")
+            # 03: 실전 활용 가이드
+            with st.expander("🏪 03 · 실전 활용 가이드 — 예비 소자본 창업자 3단계 공식", expanded=exp_all):
+                act_main, act_ext = st.columns([1.65, 1.0], gap="large")
                 with act_main:
                     st.markdown(
-                        '<div class="sec-head" style="font-size:18px;color:#143827;margin-bottom:14px !important;">🏪 [메인] 예비 소자본 창업자 3단계 공식 <span class="sec-tag" style="background:#2E5A44;color:#FFFFFF;font-size:12.5px;">쇠퇴 리스크 29.0% → 1.0%</span></div>',
+                        '<div class="sec-head" style="font-size:16.5px;color:#143827;margin-bottom:14px !important;">[메인] 예비 소자본 창업자 3단계 공식 <span class="sec-tag" style="background:#2E5A44;color:#FFFFFF;font-size:12px;">쇠퇴 리스크 29.0% → 1.0%</span></div>',
                         unsafe_allow_html=True,
                     )
                     render_html(
                         """
-                        <div style="display:flex;flex-direction:column;gap:12px;">
-                          <div style="background:#FEF2F2;border-left:4px solid #DC2626;border-radius:0 10px 10px 0;padding:13px 16px;font-size:15px;line-height:1.55;word-break:keep-all;">
-                            <div style="margin-bottom:3px;"><strong style="color:#B91C1C;font-size:16px;">① 위험 상권·업종 피하기</strong></div>
-                            <div>1번 탭 '위험(빨강)' 상권과 주범 업종(예: 발산역 양식)은 <strong>창업 보류</strong>하세요.</div>
-                            <div style="font-size:13.8px;color:#7F1D1D;margin-top:2px;">외형 매출이 플러스(+)여도 3분기 누적 폐업이 쌓였다면 6개월 내 쇠퇴 위험이 28배 이상 높습니다.</div>
+                        <div style="display:flex;flex-direction:column;gap:11px;">
+                          <div style="background:#FEF2F2;border-left:4px solid #DC2626;border-radius:0 9px 9px 0;padding:12px 16px;font-size:14.5px;line-height:1.55;word-break:keep-all;">
+                            <div style="margin-bottom:2px;"><strong style="color:#B91C1C;font-size:15.5px;">① 위험 상권·업종 피하기</strong></div>
+                            <div>1번 탭 '위험(빨강)' 상권과 주범 업종은 <strong>창업 보류</strong>하세요. 외형 매출이 유지돼도 3분기 누적 폐업이 쌓이면 6개월 내 쇠퇴 위험이 28배 이상 높습니다.</div>
                           </div>
-                          <div style="background:#ECFDF5;border-left:4px solid #059669;border-radius:0 10px 10px 0;padding:13px 16px;font-size:15px;line-height:1.55;word-break:keep-all;">
-                            <div style="margin-bottom:3px;"><strong style="color:#047857;font-size:16px;">② 같은 예산의 '안정' 대안 갈아타기</strong> <span style="font-size:13.5px;color:#047857;font-weight:700;">(등급별 실제 쇠퇴율 28.5배 차이)</span></div>
-                            <div>2번 탭에서 비슷한 집값·규모의 <strong>'안정' 대안 상권과 안정 업종</strong>부터 답사하세요.</div>
-                            <div style="font-size:13.8px;color:#065F46;margin-top:2px;">실제 2025년 테스트에서 '위험' 등급은 29.0%, '안정' 등급은 1.0%(-28.0%p 차이)로 관측되었습니다(집단 관측률).</div>
+                          <div style="background:#ECFDF5;border-left:4px solid #059669;border-radius:0 9px 9px 0;padding:12px 16px;font-size:14.5px;line-height:1.55;word-break:keep-all;">
+                            <div style="margin-bottom:2px;"><strong style="color:#047857;font-size:15.5px;">② 같은 예산의 '안정' 대안 갈아타기</strong> <span style="font-size:13px;color:#047857;font-weight:700;">(등급별 실제 쇠퇴율 28.5배 차이)</span></div>
+                            <div>2번 탭에서 비슷한 집값·규모의 <strong>'안정' 대안 상권</strong>부터 답사하세요. 2025년 테스트에서 '위험' 29.0% vs '안정' 1.0%로 관측되었습니다(집단 관측률).</div>
                           </div>
-                          <div style="background:#F2F7F4;border-left:4px solid #2E5A44;border-radius:0 10px 10px 0;padding:13px 16px;font-size:15px;line-height:1.55;word-break:keep-all;">
-                            <div style="margin-bottom:3px;"><strong style="color:#1B4332;font-size:16px;">③ 계약 전 현장 3대 최종 체크</strong></div>
-                            <div>공공데이터에 없는 <strong>실제 월세 · 권리금 · 배달 앱 매출</strong> 3가지를 현장에서 확인하세요.</div>
-                            <div style="font-size:13.8px;color:#3E574B;margin-top:2px;">특히 서울시청 같은 핵심 도심 상업지구는 주변 아파트 시가보다 상가 월세가 훨씬 높을 수 있어 발품 검증이 필수입니다.</div>
+                          <div style="background:#F2F7F4;border-left:4px solid #2E5A44;border-radius:0 9px 9px 0;padding:12px 16px;font-size:14.5px;line-height:1.55;word-break:keep-all;">
+                            <div style="margin-bottom:2px;"><strong style="color:#1B4332;font-size:15.5px;">③ 계약 전 현장 3대 최종 체크</strong></div>
+                            <div>공공데이터에 없는 <strong>실제 월세 · 권리금 · 배달 앱 매출</strong> 3가지는 반드시 현장 발품으로 확인하세요(특히 도심 상업지구).</div>
                           </div>
                         </div>
                         """
                     )
                 with act_ext:
                     st.markdown(
-                        '<div class="sec-head" style="font-size:18px;color:#52655B;margin-bottom:14px !important;">🏛️ [확장] 프랜차이즈·지자체 <span class="sec-tag" style="background:#F1F5F3;color:#52655B;font-size:12.5px;">예산 효율 3.4배</span></div>',
+                        '<div class="sec-head" style="font-size:16.5px;color:#52655B;margin-bottom:14px !important;">[확장] 프랜차이즈·지자체 <span class="sec-tag" style="background:#F1F5F3;color:#52655B;font-size:12px;">예산 효율 3.4배</span></div>',
                         unsafe_allow_html=True,
                     )
                     render_html(
                         """
-                        <div style="display:flex;flex-direction:column;gap:20px;border-left:1px solid #E3ECE7;padding-left:20px;padding-top:6px;">
-                          <div style="padding-bottom:18px;border-bottom:1px solid #EEF3F0;font-size:15px;color:#3E5248;line-height:1.65;word-break:keep-all;">
-                            <div style="margin-bottom:6px;"><strong style="color:#2D3F36;font-size:16px;">🏢 프랜차이즈 본사 · 컨설턴트</strong></div>
-                            <div><strong>3분기 누적 폐업 · 결제 건수(발길)</strong>로 출점 심사하고, '경계' 가맹점은 <strong>D-6개월</strong>에 메뉴·마케팅 선제 지원</div>
+                        <div style="display:flex;flex-direction:column;gap:18px;border-left:1px solid #E8F0EC;padding-left:20px;padding-top:4px;">
+                          <div style="padding-bottom:16px;border-bottom:1px solid #EEF3F0;font-size:14.5px;color:#3E5248;line-height:1.62;word-break:keep-all;">
+                            <div style="margin-bottom:4px;"><strong style="color:#2D3F36;font-size:15.5px;">프랜차이즈 본사 · 컨설턴트</strong></div>
+                            <div><strong>누적 폐업 · 결제 건수(발길)</strong>로 출점 심사, '경계' 가맹점은 <strong>D-6개월</strong> 선제 지원</div>
                           </div>
-                          <div style="font-size:15px;color:#3E5248;line-height:1.65;word-break:keep-all;">
-                            <div style="margin-bottom:6px;"><strong style="color:#2D3F36;font-size:16px;">🏛️ 지자체 · 소상공인 지원기관</strong></div>
-                            <div><strong>상위 20% 집중 지원</strong> 시 실제 쇠퇴 <strong>68.9%</strong> 사전 포착</div>
-                            <div style="font-size:13.8px;color:#52655B;font-weight:700;margin-top:4px;">(위기 적중 3.8% → 13.1% · 같은 예산으로 3.4배 구제)</div>
+                          <div style="font-size:14.5px;color:#3E5248;line-height:1.62;word-break:keep-all;">
+                            <div style="margin-bottom:4px;"><strong style="color:#2D3F36;font-size:15.5px;">지자체 · 소상공인 지원기관</strong></div>
+                            <div><strong>상위 20% 집중 지원</strong> 시 실제 쇠퇴 <strong>68.9%</strong> 포착 <span style="font-size:13.2px;color:#52655B;font-weight:700;">(적중률 3.8% → 13.1% · 3.4배 효율)</span></div>
                           </div>
                         </div>
                         """
                     )
 
-            # STEP 5: 정직한 한계 — 중첩 박스 없이 깔끔한 2열 번호 리스트
-            with st.expander("⚠️ STEP 5 · 꼭 함께 알아둘 한계 — 상관≠인과 · 현장 3대 체크 · 점수 해석 주의", expanded=exp_all):
+            # 04: 데이터 한계와 해석 원칙
+            with st.expander("⚠️ 04 · 데이터 한계와 해석 원칙 (5가지)", expanded=exp_all):
                 render_html(
                     """
-                    <div style="padding:2px 4px;word-break:keep-all;">
+                    <div style="padding:2px 2px;word-break:keep-all;">
                       <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px 28px;">
                         <div style="display:flex;gap:10px;align-items:flex-start;padding-bottom:12px;border-bottom:1px solid #EEF3F0;">
-                          <span style="display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:999px;background:#FEF3C7;color:#92400E;font-size:12px;font-weight:900;flex-shrink:0;margin-top:1px;">01</span>
+                          <span style="display:inline-flex;align-items:center;justify-content:center;width:23px;height:23px;border-radius:999px;background:#FEF3C7;color:#92400E;font-size:11.5px;font-weight:900;flex-shrink:0;margin-top:1px;">01</span>
                           <div>
-                            <div style="font-size:15px;font-weight:800;color:#78350F;margin-bottom:3px;">상관관계 ≠ 인과관계</div>
-                            <div style="font-size:13.8px;line-height:1.6;color:#3E5248;">과거 데이터에서 먼저 나타난 <strong>위험 조짐(선행 신호)</strong>을 찾아낼 뿐, 특정 지표가 쇠퇴의 직접 원인이라고 단정하지 않습니다.</div>
+                            <div style="font-size:14.5px;font-weight:800;color:#78350F;margin-bottom:2px;">상관관계 ≠ 인과관계</div>
+                            <div style="font-size:13.5px;line-height:1.58;color:#3E5248;">과거 데이터에서 먼저 나타난 <strong>선행 신호</strong>를 포착할 뿐, 특정 지표가 쇠퇴의 직접 원인이라고 단정하지 않습니다.</div>
                           </div>
                         </div>
                         <div style="display:flex;gap:10px;align-items:flex-start;padding-bottom:12px;border-bottom:1px solid #EEF3F0;">
-                          <span style="display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:999px;background:#FEF3C7;color:#92400E;font-size:12px;font-weight:900;flex-shrink:0;margin-top:1px;">02</span>
+                          <span style="display:inline-flex;align-items:center;justify-content:center;width:23px;height:23px;border-radius:999px;background:#FEF3C7;color:#92400E;font-size:11.5px;font-weight:900;flex-shrink:0;margin-top:1px;">02</span>
                           <div>
-                            <div style="font-size:15px;font-weight:800;color:#78350F;margin-bottom:3px;">현장 3대 체크 필수</div>
-                            <div style="font-size:13.8px;line-height:1.6;color:#3E5248;">개별 가게의 <strong>실제 월세 · 권리금 · 배달 앱 매출</strong>과 재개발·금리 변수는 공공데이터에 없으므로 계약 전 현장을 직접 확인하세요.</div>
+                            <div style="font-size:14.5px;font-weight:800;color:#78350F;margin-bottom:2px;">현장 3대 체크 필수</div>
+                            <div style="font-size:13.5px;line-height:1.58;color:#3E5248;"><strong>실제 월세 · 권리금 · 배달 앱 매출</strong>과 재개발·금리 변수는 공공데이터에 없으므로 현장 확인이 필수입니다.</div>
                           </div>
                         </div>
                         <div style="display:flex;gap:10px;align-items:flex-start;padding-bottom:12px;border-bottom:1px solid #EEF3F0;">
-                          <span style="display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:999px;background:#FEF3C7;color:#92400E;font-size:12px;font-weight:900;flex-shrink:0;margin-top:1px;">03</span>
+                          <span style="display:inline-flex;align-items:center;justify-content:center;width:23px;height:23px;border-radius:999px;background:#FEF3C7;color:#92400E;font-size:11.5px;font-weight:900;flex-shrink:0;margin-top:1px;">03</span>
                           <div>
-                            <div style="font-size:15px;font-weight:800;color:#78350F;margin-bottom:3px;">상권·업종 평균 진단</div>
-                            <div style="font-size:13.8px;line-height:1.6;color:#3E5248;">해당 상권·업종의 <strong>평균 체력</strong>을 보여주므로, 독보적 맛·브랜드나 단골 기반이 탄탄한 개별 매장은 예외가 될 수 있습니다.</div>
+                            <div style="font-size:14.5px;font-weight:800;color:#78350F;margin-bottom:2px;">상권·업종 평균 진단</div>
+                            <div style="font-size:13.5px;line-height:1.58;color:#3E5248;">해당 상권·업종의 <strong>평균 체력</strong>을 보여주므로, 경쟁력이 뚜렷한 개별 매장은 예외가 될 수 있습니다.</div>
                           </div>
                         </div>
                         <div style="display:flex;gap:10px;align-items:flex-start;padding-bottom:12px;border-bottom:1px solid #EEF3F0;">
-                          <span style="display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:999px;background:#FEF3C7;color:#92400E;font-size:12px;font-weight:900;flex-shrink:0;margin-top:1px;">04</span>
+                          <span style="display:inline-flex;align-items:center;justify-content:center;width:23px;height:23px;border-radius:999px;background:#FEF3C7;color:#92400E;font-size:11.5px;font-weight:900;flex-shrink:0;margin-top:1px;">04</span>
                           <div>
-                            <div style="font-size:15px;font-weight:800;color:#78350F;margin-bottom:3px;">위험 지수(0~100점) 해석 주의</div>
-                            <div style="font-size:13.8px;line-height:1.6;color:#3E5248;">소수 위험 상권을 놓치지 않도록 가중치를 보정한 <strong>상대 점수</strong>이며, 실제 6개월 쇠퇴율은 백테스트 기준 <strong>안정 1.0% → 위험 29.0%</strong>로 해석해야 합니다.</div>
+                            <div style="font-size:14.5px;font-weight:800;color:#78350F;margin-bottom:2px;">위험 지수(0~100점) 해석 주의</div>
+                            <div style="font-size:13.5px;line-height:1.58;color:#3E5248;">가중치를 보정한 <strong>상대 점수</strong>이며, 실제 6개월 쇠퇴율은 백테스트 기준 <strong>안정 1.0% → 위험 29.0%</strong>로 해석합니다.</div>
                           </div>
                         </div>
                         <div style="grid-column:span 2;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;">
                           <div style="display:flex;gap:10px;align-items:flex-start;flex:1;min-width:300px;">
-                            <span style="display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:999px;background:#FEF3C7;color:#92400E;font-size:12px;font-weight:900;flex-shrink:0;margin-top:1px;">05</span>
+                            <span style="display:inline-flex;align-items:center;justify-content:center;width:23px;height:23px;border-radius:999px;background:#FEF3C7;color:#92400E;font-size:11.5px;font-weight:900;flex-shrink:0;margin-top:1px;">05</span>
                             <div>
-                              <div style="font-size:15px;font-weight:800;color:#78350F;margin-bottom:3px;">등급 차이는 집단 관측률</div>
-                              <div style="font-size:13.8px;line-height:1.6;color:#3E5248;">29.0% 대 1.0%는 백테스트에서 등급별로 관측된 실제 쇠퇴율이며, 개별 창업자의 인과적 위험 감소를 보장하지 않습니다(상권 선택 편향 포함).</div>
+                              <div style="font-size:14.5px;font-weight:800;color:#78350F;margin-bottom:2px;">등급 차이는 집단 관측률</div>
+                              <div style="font-size:13.5px;line-height:1.58;color:#3E5248;">29.0% 대 1.0%는 등급별 관측 비율이며, 개별 창업자의 인과적 위험 감소를 보장하지 않습니다(상권 선택 편향 포함).</div>
                             </div>
                           </div>
-                          <div style="font-size:12.5px;color:#6B7F74;white-space:nowrap;">데이터 출처: 서울열린데이터광장 「서울시 상권분석서비스」</div>
+                          <div style="font-size:12.5px;color:#6B7F74;white-space:nowrap;">출처: 서울열린데이터광장 「서울시 상권분석서비스」</div>
                         </div>
                       </div>
                     </div>
