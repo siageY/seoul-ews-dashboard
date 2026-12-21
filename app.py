@@ -105,9 +105,13 @@ st.markdown(
     div[data-testid="stMarkdownContainer"] {
         margin-bottom: 0 !important;
     }
-    /* Eliminate stale ghosting/flash of previous tab charts when switching tabs */
+    /* Eliminate stale ghosting/flash of previous tab charts, maps, and cards when switching tabs */
     div[class*="st-key-tab_panel_"][data-stale="true"],
-    div[data-stale="true"]:has(> div[class*="st-key-tab_panel_"]),
+    div[class*="st-key-tab_panel_"] [data-stale="true"],
+    div[data-stale="true"]:has(div[class*="st-key-tab_panel_"]),
+    div[data-stale="true"]:has(div[class*="st-key-card_"]),
+    div[data-stale="true"]:has(div[data-testid="stVegaLiteChart"]),
+    div[data-stale="true"]:has(div[data-testid="stDeckGlJsonChart"]),
     div[class*="st-key-tab_panel_"][data-stale="true"] * {
         display: none !important;
         opacity: 0 !important;
