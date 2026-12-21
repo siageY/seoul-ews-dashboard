@@ -105,9 +105,12 @@ st.markdown(
     div[data-testid="stMarkdownContainer"] {
         margin-bottom: 0 !important;
     }
-    /* Eliminate stale ghosting/flash of previous tab charts, maps, and cards when switching tabs */
+    /* Eliminate stale ghosting/flash of previous tab charts, maps, AND their white card shells */
     div[class*="st-key-tab_panel_"][data-stale="true"],
     div[class*="st-key-tab_panel_"] [data-stale="true"],
+    div[class*="st-key-card_"][data-stale="true"],
+    div[class*="st-key-card_"]:has([data-stale="true"]),
+    div[data-testid="stVerticalBlockBorderWrapper"]:has([data-stale="true"]),
     div[data-stale="true"]:has(div[class*="st-key-tab_panel_"]),
     div[data-stale="true"]:has(div[class*="st-key-card_"]),
     div[data-stale="true"]:has(div[data-testid="stVegaLiteChart"]),
