@@ -1718,7 +1718,7 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
             )
 
         with st.container(key=f"t3_acc_wrap_{int(exp_all)}"):
-            st.markdown('<div id="t3-step-01-anchor" style="height:0;margin:0;padding:0;"></div>', unsafe_allow_html=True)
+            st.markdown('<div id="t3-step-01-anchor" style="height:0;margin:0;padding:0;scroll-margin-top:76px;"></div>', unsafe_allow_html=True)
             # 01: 실제 성적표
             with st.expander("📊 01 · 실제 성적표: 안정 1.0% vs 위험 29.0%", expanded=exp_all):
                 v1, v2 = st.columns([1.05, 1.05], gap="large")
@@ -1856,7 +1856,17 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
 
                 render_html(
                     """
-                    <div style="margin-top:20px;padding-top:16px;border-top:1px solid #E8F0EC;">
+                    <div class="mob-stack" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px;">
+                      <div style="background:#FFF7ED;border:1px solid #FED7AA;border-left:4px solid #EA580C;border-radius:0 9px 9px 0;padding:12px 15px;font-size:13.5px;color:#2B231E;line-height:1.58;word-break:keep-all;">
+                        <div style="font-size:14.2px;font-weight:900;color:#9A3412;margin-bottom:3px;">추가 반전 · 프랜차이즈 유입의 함정(H3)</div>
+                        비중 변화가 없는 곳(<strong>3.3%</strong>)보다 이탈(<strong>8.9%·7.3%</strong>)뿐 아니라 <strong>유입 확대(7.4%·6.9%)</strong>에서도 쇠퇴율이 2배 이상 높았습니다. 대형 프랜차이즈 입점은 안전 보장이 아니라 경쟁 과열·임대료 상승 신호일 수 있습니다.
+                      </div>
+                      <div style="background:#F2F7F4;border:1px solid #D4E2DA;border-left:4px solid #2E5A44;border-radius:0 9px 9px 0;padding:12px 15px;font-size:13.5px;color:#1B3328;line-height:1.58;word-break:keep-all;">
+                        <div style="font-size:14.2px;font-weight:900;color:#1B4332;margin-bottom:3px;">자치구 평균의 함정 · 마포구 사례</div>
+                        위험 상권 비율 1위 마포구(<strong>13.3%</strong>, 6/45곳) 안에도 안정 상권이 <strong>46.7%(21곳)</strong> 있습니다. 자치구 평균만 보고 구 전체를 피하기보다 옆 블록의 안정 상권으로 이동해야 합니다.
+                      </div>
+                    </div>
+                    <div style="margin-top:18px;padding-top:16px;border-top:1px solid #E8F0EC;">
                       <div class="sec-head" style="font-size:16.5px;border-bottom:none;padding-bottom:0;margin-bottom:12px !important;height:auto;">
                         <span>위험 TOP 5 사례별 특징과 대응 방향</span>
                         <span class="sec-tag" style="font-size:12px;">2025Q4 기준 (실제 결과 미확인)</span>
@@ -1888,44 +1898,45 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
                 act_main, act_ext = st.columns([1.65, 1.0], gap="large")
                 with act_main:
                     st.markdown(
-                        '<div class="sec-head" style="font-size:16.5px;color:#143827;margin-bottom:14px !important;">[메인] 예비 소자본 창업자 계약 전 점검 3단계 <span class="sec-tag" style="background:#2E5A44;color:#FFFFFF;font-size:12px;">등급별 실제 쇠퇴율 29.0% vs 1.0%</span></div>',
+                        '<div class="sec-head" style="font-size:16.5px;color:#143827;margin-bottom:14px !important;">[1순위 · 메인] 예비 소자본 창업자 계약 전 점검 3단계 <span class="sec-tag" style="background:#2E5A44;color:#FFFFFF;font-size:12px;">경계+위험 16.7% 회피 시 쇠퇴 64.1% 차단</span></div>',
                         unsafe_allow_html=True,
                     )
                     render_html(
                         """
                         <div style="display:flex;flex-direction:column;gap:11px;">
                           <div style="background:#FEF2F2;border-left:4px solid #DC2626;border-radius:0 9px 9px 0;padding:12px 16px;font-size:14.5px;line-height:1.55;word-break:keep-all;">
-                            <div style="margin-bottom:2px;"><strong style="color:#B91C1C;font-size:15.5px;">① 위험 상권·업종 피하기</strong></div>
-                            <div>1번 탭 '위험(빨강)' 상권과 가장 위험한 업종은 <strong>창업 보류</strong>하세요. 3분기 누적 폐업 등으로 '위험' 등급(상위 5%)에 해당하면 '안정' 등급 대비 6개월 내 실제 쇠퇴율이 28.5배 높았습니다.</div>
+                            <div style="margin-bottom:2px;"><strong style="color:#B91C1C;font-size:15.5px;">① 경계·위험 상권과 가장 위험한 업종 피하기</strong></div>
+                            <div>1번 탭 '경계·위험' 상권과 가장 위험한 업종은 외형 매출이 유지돼도 <strong>창업 보류</strong>하세요. 경계+위험(<strong>16.7%</strong>)만 피해도 실제 쇠퇴의 <strong>64.1%</strong>를 차단할 수 있습니다.</div>
                           </div>
                           <div style="background:#ECFDF5;border-left:4px solid #059669;border-radius:0 9px 9px 0;padding:12px 16px;font-size:14.5px;line-height:1.55;word-break:keep-all;">
-                            <div style="margin-bottom:2px;"><strong style="color:#047857;font-size:15.5px;">② 같은 예산의 '안정' 대안 상권 검토</strong> <span style="font-size:13px;color:#047857;font-weight:700;">(등급별 실제 쇠퇴율 28.5배 차이)</span></div>
-                            <div>2번 탭에서 비슷한 규모와 아파트 시가의 <strong>'안정' 대안 상권</strong>부터 답사하세요. 최종 테스트(24Q4~25Q2)에서 '위험' 29.0%, '안정' 1.0%로 관측되었습니다.</div>
+                            <div style="margin-bottom:2px;"><strong style="color:#047857;font-size:15.5px;">② 같은 예산의 '안정' 대안 상권 검토</strong> <span style="font-size:13px;color:#047857;font-weight:700;">(위험 29.0% vs 안정 1.0% · 28.5배 차이)</span></div>
+                            <div>2번 탭에서 비슷한 규모와 아파트 시가의 <strong>'안정' 대안 상권</strong>부터 답사하세요. 최종 테스트(24Q4~25Q2) 기준 안정 등급의 99.0%가 쇠퇴 없이 유지되었습니다.</div>
                           </div>
                           <div style="background:#F2F7F4;border-left:4px solid #2E5A44;border-radius:0 9px 9px 0;padding:12px 16px;font-size:14.5px;line-height:1.55;word-break:keep-all;">
-                            <div style="margin-bottom:2px;"><strong style="color:#1B4332;font-size:15.5px;">③ 계약 전 현장 3대 최종 체크</strong></div>
-                            <div>공공데이터에 없는 <strong>실제 임대료와 권리금, 배달 앱 매출</strong> 3가지는 반드시 현장 발품으로 확인하세요(특히 도심 상업지구).</div>
+                            <div style="margin-bottom:2px;"><strong style="color:#1B4332;font-size:15.5px;">③ 계약 전 현장 3대 체크리스트</strong></div>
+                            <div>공공데이터에 없는 <strong>① 실제 임대료·권리금 ② 배달·현금 매출 비중 ③ 반경 500m 돌발 변수(재개발·대형 집객 시설)</strong>는 반드시 현장 발품으로 확인하세요.</div>
                           </div>
                         </div>
                         """
                     )
                 with act_ext:
                     st.markdown(
-                        '<div class="sec-head" style="font-size:16.5px;color:#52655B;margin-bottom:14px !important;">[확장] 프랜차이즈·지자체 <span class="sec-tag" style="background:#F1F5F3;color:#52655B;font-size:12px;">예산 효율 3.4배</span></div>',
+                        '<div class="sec-head" style="font-size:16.5px;color:#52655B;margin-bottom:14px !important;">[2~3순위 · 확장] 지자체 · 프랜차이즈 <span class="sec-tag" style="background:#F1F5F3;color:#52655B;font-size:12px;">예산 효율 3.4~5.1배</span></div>',
                         unsafe_allow_html=True,
                     )
                     render_html(
                         """
-                        <div style="display:flex;flex-direction:column;gap:18px;border-left:1px solid #E8F0EC;padding-left:20px;padding-top:4px;">
-                          <div style="padding-bottom:16px;border-bottom:1px solid #EEF3F0;font-size:14.5px;color:#3E5248;line-height:1.68;word-break:keep-all;">
-                            <div style="margin-bottom:6px;"><strong style="color:#2D3F36;font-size:15.5px;">프랜차이즈 본사 · 컨설턴트</strong></div>
-                            <div>• <strong>누적 폐업과 결제 건수</strong>로 출점 심사</div>
-                            <div>• '경계' 가맹점은 <strong>D-6개월</strong> 선제 지원</div>
+                        <div style="display:flex;flex-direction:column;gap:16px;border-left:1px solid #E8F0EC;padding-left:20px;padding-top:4px;">
+                          <div style="padding-bottom:14px;border-bottom:1px solid #EEF3F0;font-size:14px;color:#3E5248;line-height:1.65;word-break:keep-all;">
+                            <div style="margin-bottom:6px;"><strong style="color:#2D3F36;font-size:15.2px;">2순위 · 지자체·소상공인 지원기관</strong></div>
+                            <div>• <strong>1단계 긴급(상위 10%)</strong>: 실제 쇠퇴 <strong>51.2%</strong> 포착 <strong style="color:#B45309;">(5.1배 효율)</strong></div>
+                            <div>• <strong>2단계 확대(상위 20%)</strong>: 실제 쇠퇴 <strong>68.9%</strong> 포착 <strong style="color:#2E5A44;">(3.4배 효율)</strong></div>
+                            <div style="font-size:12.8px;color:#52655B;font-weight:700;padding-left:11px;margin-top:2px;">적중률 3.8% → 13.1% · 지원 vs 미지원 2분기 뒤 폐업률 비교</div>
                           </div>
-                          <div style="font-size:14.5px;color:#3E5248;line-height:1.68;word-break:keep-all;">
-                            <div style="margin-bottom:6px;"><strong style="color:#2D3F36;font-size:15.5px;">지자체 · 소상공인 지원기관</strong></div>
-                            <div>• <strong>상위 20% 집중 지원</strong> 시 실제 쇠퇴 <strong>68.9%</strong> 포착</div>
-                            <div style="font-size:13.2px;color:#52655B;font-weight:700;padding-left:11px;margin-top:2px;">(적중률 3.8% → 13.1% · 3.4배 효율)</div>
+                          <div style="font-size:14px;color:#3E5248;line-height:1.65;word-break:keep-all;">
+                            <div style="margin-bottom:6px;"><strong style="color:#2D3F36;font-size:15.2px;">3순위 · 프랜차이즈 본사·컨설턴트</strong></div>
+                            <div>• 출점 심사표에 <strong>3분기 누적 초과 폐업·결제 건수</strong> 추가</div>
+                            <div>• '경계' 진입 가맹점은 <strong>D-6개월</strong> 선제 지원</div>
                           </div>
                         </div>
                         """
@@ -1974,6 +1985,20 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
                             </div>
                           </div>
                           <div style="font-size:12.5px;color:#6B7F74;">출처: 서울열린데이터광장 「서울시 상권분석서비스」</div>
+                        </div>
+                      </div>
+                      <div style="margin-top:16px;padding-top:14px;border-top:1px solid #E8F0EC;">
+                        <div style="font-size:14.2px;font-weight:900;color:#1B3328;margin-bottom:10px;">다음 분석 과제 (후속 분석 3가지)</div>
+                        <div class="mob-stack" style="display:grid;grid-template-columns:repeat(3, 1fr);gap:12px;">
+                          <div style="background:#F7FAF8;border:1px solid #DDE8E2;border-radius:8px;padding:10px 13px;font-size:13px;color:#2B4538;line-height:1.55;">
+                            <strong style="color:#1B3328;">① 2026 상반기 사후 검증</strong><br>실제 2026Q1~Q2 데이터 공개 시 TOP 5 예측 적중률을 검증하고 재학습
+                          </div>
+                          <div style="background:#F7FAF8;border:1px solid #DDE8E2;border-radius:8px;padding:10px 13px;font-size:13px;color:#2B4538;line-height:1.55;">
+                            <strong style="color:#1B3328;">② 현장 외부 데이터 결합</strong><br>상가 실임대료·권리금 시세, 배달 앱 비중, 재개발 구역 정보를 추가 결합
+                          </div>
+                          <div style="background:#F7FAF8;border:1px solid #DDE8E2;border-radius:8px;padding:10px 13px;font-size:13px;color:#2B4538;line-height:1.55;">
+                            <strong style="color:#1B3328;">③ 적용 범위 확장</strong><br>점포 5개 미만 소규모 업종과 연도별 상권 경계 변경 이력까지 추적 확대
+                          </div>
                         </div>
                       </div>
                     </div>
