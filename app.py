@@ -105,20 +105,13 @@ st.markdown(
     div[data-testid="stMarkdownContainer"] {
         margin-bottom: 0 !important;
     }
-    /* Eliminate stale ghosting/flash of previous tab charts, maps, AND their white card shells */
-    div[class*="st-key-tab_panel_"][data-stale="true"],
-    div[class*="st-key-tab_panel_"] [data-stale="true"],
-    div[class*="st-key-card_"][data-stale="true"],
-    div[class*="st-key-card_"]:has([data-stale="true"]),
-    div[data-testid="stVerticalBlockBorderWrapper"]:has([data-stale="true"]),
-    div[data-stale="true"]:has(div[class*="st-key-tab_panel_"]),
-    div[data-stale="true"]:has(div[class*="st-key-card_"]),
-    div[data-stale="true"]:has(div[data-testid="stVegaLiteChart"]),
-    div[data-stale="true"]:has(div[data-testid="stDeckGlJsonChart"]),
-    div[class*="st-key-tab_panel_"][data-stale="true"] * {
+    /* Hide ONLY an unmounting tab panel (prevents Tab 1 -> Tab 2 ghosting without flashing the active tab) */
+    div[class*="st-key-tab_panel_"][data-stale="true"] {
         display: none !important;
-        opacity: 0 !important;
-        visibility: hidden !important;
+    }
+    /* Keep active-tab map, charts, and cards solid (no white flash or dim flicker) during intra-tab clicks */
+    div[class*="st-key-tab_panel_"]:not([data-stale="true"]) [data-stale="true"] {
+        opacity: 1 !important;
         transition: none !important;
     }
     /* Larger, crisp typography for Tab 2 selectboxes */
@@ -344,55 +337,81 @@ st.markdown(
     .mini-tbl td.v { text-align: right; font-weight: 800; color: #1B3328; }
     .vs-txt { text-align: center; font-size: 20px; font-weight: 900; color: #4A6357; padding-top: 76px; }
     /* Per-tier semantic colors for multiselect '등급 표시' tags (안정=초록, 주의=노랑, 경계=주황, 위험=빨강) */
-    div[class*="st-key-map_tiers"] span[data-baseweb="tag"],
-    div[data-testid="stMultiSelect"] span[data-baseweb="tag"] {
-        background-color: #EAF2EE !important;
-        color: #1B3328 !important;
-        border: 1px solid #C5D8CE !important;
+    span[data-baseweb="tag"] {
         font-weight: 800 !important;
+        border-radius: 7px !important;
     }
-    div[data-testid="stMultiSelect"] span[data-baseweb="tag"] svg {
-        fill: #4A6357 !important;
-    }
-    div[class*="st-key-map_tiers"] span[data-baseweb="tag"][aria-label^="안정"],
-    div[class*="st-key-map_tiers"] span[data-baseweb="tag"]:has([title="안정"]) {
+    span[data-baseweb="tag"][aria-label*="안정"],
+    span[data-baseweb="tag"]:has([aria-label*="안정"]),
+    span[data-baseweb="tag"]:has([title="안정"]) {
         background-color: #D1FAE5 !important;
         color: #065F46 !important;
         border: 1px solid #6EE7B7 !important;
     }
-    div[class*="st-key-map_tiers"] span[data-baseweb="tag"][aria-label^="안정"] svg,
-    div[class*="st-key-map_tiers"] span[data-baseweb="tag"]:has([title="안정"]) svg {
-        fill: #065F46 !important;
+    span[data-baseweb="tag"][aria-label*="안정"] span,
+    span[data-baseweb="tag"]:has([aria-label*="안정"]) span,
+    span[data-baseweb="tag"]:has([title="안정"]) span {
+        color: #065F46 !important;
     }
-    div[class*="st-key-map_tiers"] span[data-baseweb="tag"][aria-label^="주의"],
-    div[class*="st-key-map_tiers"] span[data-baseweb="tag"]:has([title="주의"]) {
+    span[data-baseweb="tag"][aria-label*="안정"] svg,
+    span[data-baseweb="tag"]:has([aria-label*="안정"]) svg,
+    span[data-baseweb="tag"]:has([title="안정"]) svg {
+        fill: #065F46 !important;
+        color: #065F46 !important;
+    }
+    span[data-baseweb="tag"][aria-label*="주의"],
+    span[data-baseweb="tag"]:has([aria-label*="주의"]),
+    span[data-baseweb="tag"]:has([title="주의"]) {
         background-color: #FEF3C7 !important;
         color: #92400E !important;
         border: 1px solid #FCD34D !important;
     }
-    div[class*="st-key-map_tiers"] span[data-baseweb="tag"][aria-label^="주의"] svg,
-    div[class*="st-key-map_tiers"] span[data-baseweb="tag"]:has([title="주의"]) svg {
-        fill: #92400E !important;
+    span[data-baseweb="tag"][aria-label*="주의"] span,
+    span[data-baseweb="tag"]:has([aria-label*="주의"]) span,
+    span[data-baseweb="tag"]:has([title="주의"]) span {
+        color: #92400E !important;
     }
-    div[class*="st-key-map_tiers"] span[data-baseweb="tag"][aria-label^="경계"],
-    div[class*="st-key-map_tiers"] span[data-baseweb="tag"]:has([title="경계"]) {
+    span[data-baseweb="tag"][aria-label*="주의"] svg,
+    span[data-baseweb="tag"]:has([aria-label*="주의"]) svg,
+    span[data-baseweb="tag"]:has([title="주의"]) svg {
+        fill: #92400E !important;
+        color: #92400E !important;
+    }
+    span[data-baseweb="tag"][aria-label*="경계"],
+    span[data-baseweb="tag"]:has([aria-label*="경계"]),
+    span[data-baseweb="tag"]:has([title="경계"]) {
         background-color: #FFEDD5 !important;
         color: #9A3412 !important;
         border: 1px solid #FDBA74 !important;
     }
-    div[class*="st-key-map_tiers"] span[data-baseweb="tag"][aria-label^="경계"] svg,
-    div[class*="st-key-map_tiers"] span[data-baseweb="tag"]:has([title="경계"]) svg {
-        fill: #9A3412 !important;
+    span[data-baseweb="tag"][aria-label*="경계"] span,
+    span[data-baseweb="tag"]:has([aria-label*="경계"]) span,
+    span[data-baseweb="tag"]:has([title="경계"]) span {
+        color: #9A3412 !important;
     }
-    div[class*="st-key-map_tiers"] span[data-baseweb="tag"][aria-label^="위험"],
-    div[class*="st-key-map_tiers"] span[data-baseweb="tag"]:has([title="위험"]) {
+    span[data-baseweb="tag"][aria-label*="경계"] svg,
+    span[data-baseweb="tag"]:has([aria-label*="경계"]) svg,
+    span[data-baseweb="tag"]:has([title="경계"]) svg {
+        fill: #9A3412 !important;
+        color: #9A3412 !important;
+    }
+    span[data-baseweb="tag"][aria-label*="위험"],
+    span[data-baseweb="tag"]:has([aria-label*="위험"]),
+    span[data-baseweb="tag"]:has([title="위험"]) {
         background-color: #FEE2E2 !important;
         color: #991B1B !important;
         border: 1px solid #FCA5A5 !important;
     }
-    div[class*="st-key-map_tiers"] span[data-baseweb="tag"][aria-label^="위험"] svg,
-    div[class*="st-key-map_tiers"] span[data-baseweb="tag"]:has([title="위험"]) svg {
+    span[data-baseweb="tag"][aria-label*="위험"] span,
+    span[data-baseweb="tag"]:has([aria-label*="위험"]) span,
+    span[data-baseweb="tag"]:has([title="위험"]) span {
+        color: #991B1B !important;
+    }
+    span[data-baseweb="tag"][aria-label*="위험"] svg,
+    span[data-baseweb="tag"]:has([aria-label*="위험"]) svg,
+    span[data-baseweb="tag"]:has([title="위험"]) svg {
         fill: #991B1B !important;
+        color: #991B1B !important;
     }
     .mob-scroll-hint {
         display: none;
