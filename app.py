@@ -95,6 +95,11 @@ st.markdown(
     div[class*="st-key-card_top5"] {
         overflow-y: auto !important;
     }
+    @media (min-width: 769px) {
+        div[class*="st-key-card_top5"] { min-height: 624px !important; }
+        div[class*="st-key-card_cmp_a"],
+        div[class*="st-key-card_cmp_b"] { min-height: 320px !important; }
+    }
     div[class*="st-key-card_"] .stElementContainer,
     div[class*="st-key-card_"] div[data-testid="stMarkdownContainer"],
     div[class*="st-key-card_"] div[data-testid="stMarkdownContainer"] > p,
@@ -590,7 +595,7 @@ def _calc_tip_shift(lon: float, lat: float) -> str:
 
 
 @st.cache_data(show_spinner=False)
-def load_data(cache_v: str = "v3.0"):
+def load_data(cache_v: str = "v3.1"):
     sc = pd.read_parquet(PROC_DIR / "ews_2025q4_scorecard.parquet")
     coords = pd.read_parquet(PROC_DIR / "ews_dashboard_coords.parquet")
     sc = sc.merge(coords, on="상권_코드", how="left")
@@ -839,7 +844,7 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
                 )
 
         with r1_r:
-            with st.container(border=True, key="card_top5", height=624):
+            with st.container(border=True, key="card_top5"):
                 st.markdown(
                     '<div class="sec-head" style="font-size:19.5px;">🚨 위험 신호가 큰 상권 TOP 5 &amp; 위험 점수가 낮은 대안 <span class="sec-tag" style="font-size:13px;">2025Q4 기준 · 근거리·동일업종 안정 매칭</span></div>',
                     unsafe_allow_html=True,
@@ -863,7 +868,7 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
                         culprit_raw = r.get("최고위험업종(위험지수)", r.get("주범업종(위험확률)", "-"))
                         culprit_lbl = culprit_raw.split(",")[0]
                         reason_txt = r.get("SHAP_핵심원인", "-").split(",")[0]
-                    star = ' <span class="pill p-경계">버팀 중 1위</span>' if "발산역" in cname else ""
+                    star = ' <span class="pill p-경계" title="외형 매출이 유지되는 상권 중 위험 1위">★</span>' if "발산역" in cname else ""
                     rows_html.append(
                         f"""
                         <tr>
@@ -904,7 +909,7 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
                     </table>
                     </div>
                     <div style="font-size:13.8px;color:#2B4538;margin-top:20px;line-height:1.65;background:#F5F8F6;border:1px solid #DCE7E1;border-radius:10px;padding:12px 16px;word-break:keep-all;">
-                      <div><span class="pill p-경계">버팀 중 1위</span> <strong>발산역(마곡)</strong>: 전체 3위(64.9점)이나 외형 매출이 유지되는(+0.9%p) 상권 중에서는 위험 1위</div>
+                      <div><span class="pill p-경계">★</span> <strong>발산역(마곡)</strong>: 전체 3위(64.9점)이나 외형 매출이 유지되는(+0.9%p) 상권 중에서는 위험 1위</div>
                       <div style="margin-top:5px;color:#4A6357;font-size:13.4px;">※ <strong>점수 관계:</strong> 상권 점수는 상권 내 전체 분석 업종의 가중평균(상위 5%인 <strong>{risk_cut_95:.1f}점 이상 '위험'</strong>), 괄호 점수는 해당 업종 단독 점수입니다.</div>
                       <div style="margin-top:4px;color:#4A6357;font-size:13.4px;">※ <strong>2025년 4분기 기준 예측(2026년 실제 결과 미확인)</strong> · 대안 5곳은 동일 유형·근접 거리·동일 업종 안정 기준 수동 검토(발산역→노량진역은 근접 예외로 동일 유형·유사 집값 우선)이며, 도심 상업지구는 현장 상가 월세를 꼭 확인하세요.</div>
                     </div>
@@ -1562,7 +1567,7 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
 
         c_a, c_b = st.columns(2)
         with c_a:
-            with st.container(border=True, key="card_cmp_a", height=320):
+            with st.container(border=True, key="card_cmp_a"):
                 ta = str(row_a["지도_위험등급"])
                 rk_a_tag = f" · 위험 {rank_map[trd_a]}위" if trd_a in rank_map and rank_map[trd_a] <= 20 else ""
                 st.markdown(f'<div class="sec-head" style="font-size:18px;">🔴 A. {trd_a} ({row_a["자치구_명"]} · {row_a["상권_구분_코드_명"]}{rk_a_tag}) <span class="pill p-{ta}" style="font-size:14px;">{ta}</span></div>', unsafe_allow_html=True)
@@ -1582,7 +1587,7 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
                     render_html(svg_big_donut(row_a["종합위험확률_%"], "#DC2626", "위험 지수", size=186))
 
         with c_b:
-            with st.container(border=True, key="card_cmp_b", height=320):
+            with st.container(border=True, key="card_cmp_b"):
                 tb = str(row_b["지도_위험등급"])
                 rk_b_tag = f" · 위험 {rank_map[trd_b]}위" if trd_b in rank_map and rank_map[trd_b] <= 20 else ""
                 st.markdown(f'<div class="sec-head" style="font-size:18px;">🟢 B. {trd_b} ({row_b["자치구_명"]} · {row_b["상권_구분_코드_명"]}{rk_b_tag}) <span class="pill p-{tb}" style="font-size:14px;">{tb}</span></div>', unsafe_allow_html=True)
