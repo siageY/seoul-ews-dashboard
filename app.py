@@ -13,6 +13,7 @@ import numpy as np
 import pandas as pd
 import pydeck as pdk
 import streamlit as st
+import streamlit.components.v1 as components
 
 st.set_page_config(
     page_title="서울 상권 위험 신호 대시보드",
@@ -1667,6 +1668,8 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
 
         def _toggle_t3_all() -> None:
             st.session_state.t3_expand_all = not st.session_state.t3_expand_all
+            if st.session_state.t3_expand_all:
+                st.session_state["_t3_scroll_to_01"] = True
 
         exp_all = bool(st.session_state.t3_expand_all)
 
@@ -1715,6 +1718,7 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
             )
 
         with st.container(key=f"t3_acc_wrap_{int(exp_all)}"):
+            st.markdown('<div id="t3-step-01-anchor" style="height:0;margin:0;padding:0;"></div>', unsafe_allow_html=True)
             # 01: 실제 성적표
             with st.expander("📊 01 · 실제 성적표: 안정 1.0% vs 위험 29.0%", expanded=exp_all):
                 v1, v2 = st.columns([1.05, 1.05], gap="large")
@@ -2033,6 +2037,21 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
                 st.html(_step_scroll_js, unsafe_allow_javascript=True)
             except TypeError:
                 pass
+            if st.session_state.pop("_t3_scroll_to_01", False):
+                components.html(
+                    """
+                    <script>
+                    setTimeout(function() {
+                      const doc = window.parent ? window.parent.document : document;
+                      const el = doc.getElementById("t3-step-01-anchor");
+                      if (el) {
+                        el.scrollIntoView({ behavior: "smooth", block: "start" });
+                      }
+                    }, 120);
+                    </script>
+                    """,
+                    height=0,
+                )
 
 # ── Global Footer (Visible on ALL 3 Tabs) ──
 render_html(
