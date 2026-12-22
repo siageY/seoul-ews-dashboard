@@ -96,6 +96,7 @@ st.markdown(
         overflow-y: auto !important;
     }
     .mob-mini-ring { display: none; }
+    .mob-only-gu-top3 { display: none !important; }
     @media (min-width: 769px) {
         div[class*="st-key-card_kpi_"] {
             min-height: 184px !important;
@@ -514,6 +515,8 @@ st.markdown(
             height: 52px !important;
             margin: 0 !important;
         }
+        .mob-only-gu-top3 { display: flex !important; }
+        .desk-only-map-note { display: none !important; }
         .tbl-scroll {
             width: 100% !important;
             max-width: 100% !important;
@@ -1217,12 +1220,16 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
                             )
                         render_html(
                             f"""
-                            <div class="card-note" style="min-height:96px;display:flex;flex-direction:column;justify-content:center;gap:8px;background:#F2F7F4;border-color:#C7DCD0;">
+                            <div class="card-note mob-only-gu-top3" style="min-height:96px;flex-direction:column;justify-content:center;gap:8px;background:#F2F7F4;border-color:#C7DCD0;">
                               <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
                                 <strong style="color:#1B3328;font-size:13.6px;">📍 {m_gu} 위험 상권 TOP 3</strong>
                                 <span style="font-size:12.2px;color:#4A6357;font-weight:700;">주요 {_gu_n}곳 · 위험 <strong style="color:#DC2626;">{_gu_r}곳({_gu_rpct:.1f}%)</strong> · 평균 {_gu_avg_v:.1f}점</span>
                               </div>
                               <div style="display:flex;flex-wrap:wrap;gap:6px;">{''.join(_top3_items)}</div>
+                            </div>
+                            <div class="card-note desk-only-map-note" style="min-height:96px;display:flex;flex-direction:column;justify-content:center;">
+                              <div style="margin-bottom:4px;">{type_guide}</div>
+                              <div style="color:#5B7468;font-size:12.8px;">💡 자치구를 클릭하면 노란색으로 강조되며 오른쪽 아래에 해당 구의 위험 점수 상위 7곳이 표시됩니다. (확대·축소는 마우스 스크롤)</div>
                             </div>
                             """
                         )
@@ -1231,7 +1238,7 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
                             f"""
                             <div class="card-note" style="min-height:96px;display:flex;flex-direction:column;justify-content:center;">
                               <div style="margin-bottom:4px;">{type_guide}</div>
-                              <div style="color:#5B7468;font-size:12.8px;">💡 자치구를 클릭하면 노란색으로 강조되며 바로 아래에 해당 구의 위험 상권 TOP 3가 표시됩니다. (전체 TOP 7은 아래 그래프)</div>
+                              <div style="color:#5B7468;font-size:12.8px;">💡 자치구를 클릭하면 노란색으로 강조되며 오른쪽 아래에 해당 구의 위험 점수 상위 7곳이 표시됩니다. (확대·축소는 마우스 스크롤)</div>
                             </div>
                             """
                         )
