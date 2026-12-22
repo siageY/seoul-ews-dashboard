@@ -1183,14 +1183,43 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
                             f"위험 등급 비율 <strong>{_tour_pct:.1f}%</strong>({_tour_r}곳) · 평균 위험 지수 <strong>{_tour_avg:.1f}점</strong>입니다(소수 특수 상권)."
                         ),
                     }[m_type]
-                    render_html(
-                        f"""
-                        <div class="card-note" style="min-height:96px;display:flex;flex-direction:column;justify-content:center;">
-                          <div style="margin-bottom:4px;">{type_guide}</div>
-                          <div style="color:#5B7468;font-size:12.8px;">💡 자치구를 클릭하면 노란색으로 강조되며 오른쪽 아래에 해당 구의 위험 점수 상위 7곳이 표시됩니다. (확대·축소는 마우스 스크롤)</div>
-                        </div>
-                        """
-                    )
+                    if m_gu != "서울 전체":
+                        _gu_df = sc_elig[sc_elig["자치구_명"] == m_gu].sort_values("종합위험확률_%", ascending=False)
+                        _gu_n = len(_gu_df)
+                        _gu_r = int((_gu_df["지도_위험등급"] == "위험").sum())
+                        _gu_rpct = (_gu_r / _gu_n * 100.0) if _gu_n else 0.0
+                        _gu_avg_v = float(_gu_df["종합위험확률_%"].mean()) if _gu_n else 0.0
+                        _top3_items = []
+                        for _idx, (_, _gr) in enumerate(_gu_df.head(3).iterrows(), start=1):
+                            _gt = str(_gr["지도_위험등급"])
+                            _gp = float(_gr["종합위험확률_%"])
+                            _gcol = {"위험": "#DC2626", "경계": "#EA580C", "주의": "#CA8A04", "안정": "#059669"}.get(_gt, "#334155")
+                            _top3_items.append(
+                                f"<div style='background:#FFFFFF;border:1px solid #DCE7E1;border-radius:8px;padding:6px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex:1;min-width:145px;'>"
+                                f"<span style='font-weight:800;color:#1B3328;font-size:12.8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;'>{_idx}. {_gr['상권_코드_명']}</span>"
+                                f"<span style='display:flex;align-items:center;gap:4px;flex-shrink:0;'><strong style='color:{_gcol};font-size:12.8px;'>{_gp:.1f}점</strong><span class='pill p-{_gt}' style='font-size:10.5px;padding:1px 6px;'>{_gt}</span></span>"
+                                f"</div>"
+                            )
+                        render_html(
+                            f"""
+                            <div class="card-note" style="min-height:96px;display:flex;flex-direction:column;justify-content:center;gap:8px;background:#F2F7F4;border-color:#C7DCD0;">
+                              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+                                <strong style="color:#1B3328;font-size:13.6px;">📍 {m_gu} 위험 상권 TOP 3</strong>
+                                <span style="font-size:12.2px;color:#4A6357;font-weight:700;">주요 {_gu_n}곳 · 위험 <strong style="color:#DC2626;">{_gu_r}곳({_gu_rpct:.1f}%)</strong> · 평균 {_gu_avg_v:.1f}점</span>
+                              </div>
+                              <div style="display:flex;flex-wrap:wrap;gap:6px;">{''.join(_top3_items)}</div>
+                            </div>
+                            """
+                        )
+                    else:
+                        render_html(
+                            f"""
+                            <div class="card-note" style="min-height:96px;display:flex;flex-direction:column;justify-content:center;">
+                              <div style="margin-bottom:4px;">{type_guide}</div>
+                              <div style="color:#5B7468;font-size:12.8px;">💡 자치구를 클릭하면 노란색으로 강조되며 바로 아래에 해당 구의 위험 상권 TOP 3가 표시됩니다. (전체 TOP 7은 아래 그래프)</div>
+                            </div>
+                            """
+                        )
                 else:
                     st.info("표시할 상권이 없습니다.")
 
