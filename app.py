@@ -431,10 +431,10 @@ st.markdown(
     /* ── Mobile & Tablet Responsive Layout (<= 768px) ── */
     @media (max-width: 768px) {
         .block-container {
-            padding-top: 1.1rem !important;
+            padding-top: 4.0rem !important;
             padding-left: 0.75rem !important;
             padding-right: 0.75rem !important;
-            padding-bottom: 1.5rem !important;
+            padding-bottom: 2.2rem !important;
         }
         .nav-hero {
             padding: 18px 16px 16px 16px !important;
