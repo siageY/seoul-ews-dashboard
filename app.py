@@ -336,82 +336,63 @@ st.markdown(
     .mini-tbl td.k { color: #4A6357; font-weight: 600; white-space: nowrap; }
     .mini-tbl td.v { text-align: right; font-weight: 800; color: #1B3328; }
     .vs-txt { text-align: center; font-size: 20px; font-weight: 900; color: #4A6357; padding-top: 76px; }
-    /* Per-tier semantic colors for multiselect '등급 표시' tags (안정=초록, 주의=노랑, 경계=주황, 위험=빨강) */
+    /* Per-tier semantic colors for multiselect '등급 표시' tags (Streamlit 1.50+ [data-tag] & legacy [data-baseweb="tag"]) */
+    [data-tag],
     span[data-baseweb="tag"] {
         font-weight: 800 !important;
         border-radius: 7px !important;
     }
-    span[data-baseweb="tag"][aria-label*="안정"],
-    span[data-baseweb="tag"]:has([aria-label*="안정"]),
-    span[data-baseweb="tag"]:has([title="안정"]) {
-        background-color: #D1FAE5 !important;
-        color: #065F46 !important;
-        border: 1px solid #6EE7B7 !important;
+    [data-tag][aria-label="안정"],
+    span[data-baseweb="tag"]:has([title="안정"]),
+    span[data-baseweb="tag"]:has([aria-label*="안정"]) {
+        background-color: #10B981 !important;
+        color: #FFFFFF !important;
+        border: 1px solid #059669 !important;
     }
-    span[data-baseweb="tag"][aria-label*="안정"] span,
-    span[data-baseweb="tag"]:has([aria-label*="안정"]) span,
-    span[data-baseweb="tag"]:has([title="안정"]) span {
-        color: #065F46 !important;
+    [data-tag][aria-label="안정"] *,
+    span[data-baseweb="tag"]:has([title="안정"]) *,
+    span[data-baseweb="tag"]:has([aria-label*="안정"]) * {
+        color: #FFFFFF !important;
+        fill: #FFFFFF !important;
     }
-    span[data-baseweb="tag"][aria-label*="안정"] svg,
-    span[data-baseweb="tag"]:has([aria-label*="안정"]) svg,
-    span[data-baseweb="tag"]:has([title="안정"]) svg {
-        fill: #065F46 !important;
-        color: #065F46 !important;
+    [data-tag][aria-label="주의"],
+    span[data-baseweb="tag"]:has([title="주의"]),
+    span[data-baseweb="tag"]:has([aria-label*="주의"]) {
+        background-color: #F59E0B !important;
+        color: #FFFFFF !important;
+        border: 1px solid #D97706 !important;
     }
-    span[data-baseweb="tag"][aria-label*="주의"],
-    span[data-baseweb="tag"]:has([aria-label*="주의"]),
-    span[data-baseweb="tag"]:has([title="주의"]) {
-        background-color: #FEF3C7 !important;
-        color: #92400E !important;
-        border: 1px solid #FCD34D !important;
+    [data-tag][aria-label="주의"] *,
+    span[data-baseweb="tag"]:has([title="주의"]) *,
+    span[data-baseweb="tag"]:has([aria-label*="주의"]) * {
+        color: #FFFFFF !important;
+        fill: #FFFFFF !important;
     }
-    span[data-baseweb="tag"][aria-label*="주의"] span,
-    span[data-baseweb="tag"]:has([aria-label*="주의"]) span,
-    span[data-baseweb="tag"]:has([title="주의"]) span {
-        color: #92400E !important;
+    [data-tag][aria-label="경계"],
+    span[data-baseweb="tag"]:has([title="경계"]),
+    span[data-baseweb="tag"]:has([aria-label*="경계"]) {
+        background-color: #F97316 !important;
+        color: #FFFFFF !important;
+        border: 1px solid #EA580C !important;
     }
-    span[data-baseweb="tag"][aria-label*="주의"] svg,
-    span[data-baseweb="tag"]:has([aria-label*="주의"]) svg,
-    span[data-baseweb="tag"]:has([title="주의"]) svg {
-        fill: #92400E !important;
-        color: #92400E !important;
+    [data-tag][aria-label="경계"] *,
+    span[data-baseweb="tag"]:has([title="경계"]) *,
+    span[data-baseweb="tag"]:has([aria-label*="경계"]) * {
+        color: #FFFFFF !important;
+        fill: #FFFFFF !important;
     }
-    span[data-baseweb="tag"][aria-label*="경계"],
-    span[data-baseweb="tag"]:has([aria-label*="경계"]),
-    span[data-baseweb="tag"]:has([title="경계"]) {
-        background-color: #FFEDD5 !important;
-        color: #9A3412 !important;
-        border: 1px solid #FDBA74 !important;
+    [data-tag][aria-label="위험"],
+    span[data-baseweb="tag"]:has([title="위험"]),
+    span[data-baseweb="tag"]:has([aria-label*="위험"]) {
+        background-color: #DC2626 !important;
+        color: #FFFFFF !important;
+        border: 1px solid #B91C1C !important;
     }
-    span[data-baseweb="tag"][aria-label*="경계"] span,
-    span[data-baseweb="tag"]:has([aria-label*="경계"]) span,
-    span[data-baseweb="tag"]:has([title="경계"]) span {
-        color: #9A3412 !important;
-    }
-    span[data-baseweb="tag"][aria-label*="경계"] svg,
-    span[data-baseweb="tag"]:has([aria-label*="경계"]) svg,
-    span[data-baseweb="tag"]:has([title="경계"]) svg {
-        fill: #9A3412 !important;
-        color: #9A3412 !important;
-    }
-    span[data-baseweb="tag"][aria-label*="위험"],
-    span[data-baseweb="tag"]:has([aria-label*="위험"]),
-    span[data-baseweb="tag"]:has([title="위험"]) {
-        background-color: #FEE2E2 !important;
-        color: #991B1B !important;
-        border: 1px solid #FCA5A5 !important;
-    }
-    span[data-baseweb="tag"][aria-label*="위험"] span,
-    span[data-baseweb="tag"]:has([aria-label*="위험"]) span,
-    span[data-baseweb="tag"]:has([title="위험"]) span {
-        color: #991B1B !important;
-    }
-    span[data-baseweb="tag"][aria-label*="위험"] svg,
-    span[data-baseweb="tag"]:has([aria-label*="위험"]) svg,
-    span[data-baseweb="tag"]:has([title="위험"]) svg {
-        fill: #991B1B !important;
-        color: #991B1B !important;
+    [data-tag][aria-label="위험"] *,
+    span[data-baseweb="tag"]:has([title="위험"]) *,
+    span[data-baseweb="tag"]:has([aria-label*="위험"]) * {
+        color: #FFFFFF !important;
+        fill: #FFFFFF !important;
     }
     .mob-scroll-hint {
         display: none;
