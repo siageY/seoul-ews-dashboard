@@ -99,12 +99,12 @@ st.markdown(
     .mob-only-gu-top3 { display: none !important; }
     @media (min-width: 769px) {
         div[class*="st-key-card_kpi_"] {
-            min-height: 147px !important;
+            min-height: 166px !important;
             display: flex !important;
             flex-direction: column !important;
             justify-content: center !important;
         }
-        div[class*="st-key-card_top5"] { min-height: 636px !important; }
+        div[class*="st-key-card_top5"] { min-height: 712px !important; }
         div[class*="st-key-card_map"] { min-height: 792px !important; }
         div[class*="st-key-card_gu_top7"],
         div[class*="st-key-card_dong_top7"] { min-height: 388px !important; }
@@ -321,12 +321,12 @@ st.markdown(
         background: #EAF2EE; padding: 3px 10px; border-radius: 999px;
         white-space: nowrap;
     }
-    .cmp-tbl { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+    .cmp-tbl { width: 100%; border-collapse: collapse; font-size: 15.5px; }
     .cmp-tbl th {
-        text-align: left; font-size: 13px; color: #4A6357; font-weight: 800;
-        border-bottom: 2px solid #DCE7E1; padding: 8px 9px;
+        text-align: left; font-size: 13.8px; color: #4A6357; font-weight: 800;
+        border-bottom: 2px solid #DCE7E1; padding: 9px 9px;
     }
-    .cmp-tbl td { padding: 9px 9px; border-bottom: 1px solid #EEF3F0; vertical-align: middle; }
+    .cmp-tbl td { padding: 10px 9px; border-bottom: 1px solid #EEF3F0; vertical-align: middle; }
     .bar-bg {
         width: 100%; height: 9px; background: #E3ECE7; border-radius: 999px; overflow: hidden; margin-top: 6px;
     }
@@ -936,20 +936,20 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
                         f"""
                         <tr>
                           <td style="width:27%">
-                            <strong style="font-size:15.8px;font-weight:900;color:#1B3328">{i}. {cname}</strong>{star}<br>
-                            <span style="font-size:12px;font-weight:500;color:#4A6357;letter-spacing:-0.25px;white-space:nowrap;">{r['자치구_명']} · {r['상권_구분_코드_명']} · 아파트 {r['아파트시가_억']:.1f}억</span>
+                            <strong style="font-size:17.2px;font-weight:900;color:#1B3328">{i}. {cname}</strong>{star}<br>
+                            <span style="font-size:12.8px;font-weight:500;color:#4A6357;letter-spacing:-0.25px;white-space:nowrap;">{r['자치구_명']} · {r['상권_구분_코드_명']} · 아파트 {r['아파트시가_억']:.1f}억</span>
                           </td>
                           <td style="width:17%;white-space:nowrap;">
-                            <strong style="color:#DC2626;font-size:15.8px;font-weight:900;white-space:nowrap;">{p_risk:.1f}점</strong> <span class="pill p-위험" style="font-size:11.5px;padding:1px 7px;">위험</span>
+                            <strong style="color:#DC2626;font-size:17.2px;font-weight:900;white-space:nowrap;">{p_risk:.1f}점</strong> <span class="pill p-위험" style="font-size:12px;padding:2px 8px;">위험</span>
                             <div class="bar-bg"><div class="bar-fill-red" style="width:{min(100, p_risk):.0f}%"></div></div>
                           </td>
                           <td style="width:28%;color:#1E293B">
-                            <strong style="font-size:14.8px;font-weight:800">{culprit_lbl}</strong><br>
-                            <span style="font-size:12px;font-weight:500;color:#4A6357;letter-spacing:-0.25px;white-space:nowrap;">{reason_txt}</span>
+                            <strong style="font-size:16.2px;font-weight:800">{culprit_lbl}</strong><br>
+                            <span style="font-size:12.8px;font-weight:500;color:#4A6357;letter-spacing:-0.25px;white-space:nowrap;">{reason_txt}</span>
                           </td>
                           <td style="width:28%">
-                            <strong style="color:#059669;font-size:15.2px;font-weight:900">{alt_short}</strong> <span class="pill p-안정" style="font-size:11.5px;padding:1px 7px;">안정 {p_alt:.1f}점</span><br>
-                            <span style="font-size:12px;font-weight:500;color:#4A6357;letter-spacing:-0.25px;white-space:nowrap;">{alt_meta}</span>
+                            <strong style="color:#059669;font-size:16.5px;font-weight:900">{alt_short}</strong> <span class="pill p-안정" style="font-size:12px;padding:2px 8px;">안정 {p_alt:.1f}점</span><br>
+                            <span style="font-size:12.8px;font-weight:500;color:#4A6357;letter-spacing:-0.25px;white-space:nowrap;">{alt_meta}</span>
                             <div class="bar-bg"><div class="bar-fill-green" style="width:{min(100, p_alt):.0f}%"></div></div>
                           </td>
                         </tr>
@@ -971,10 +971,10 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
                       <tbody>{''.join(rows_html)}</tbody>
                     </table>
                     </div>
-                    <div style="font-size:12.4px;color:#2B4538;margin-top:12px;line-height:1.58;background:#F5F8F6;border:1px solid #DCE7E1;border-radius:10px;padding:10px 14px;word-break:keep-all;">
+                    <div style="font-size:13px;color:#2B4538;margin-top:14px;line-height:1.58;background:#F5F8F6;border:1px solid #DCE7E1;border-radius:10px;padding:10px 14px;word-break:keep-all;">
                       <div><span class="pill p-경계" style="font-size:10px;padding:1px 5px;vertical-align:middle;line-height:1.2;">★</span> <strong>발산역(마곡)</strong>: 전체 3위(64.9점)이나 외형 매출이 유지되는(+0.9%p) 상권 중에서는 위험 1위</div>
-                      <div style="margin-top:4px;color:#4A6357;font-size:12px;">※ <strong>점수 관계:</strong> 상권 점수는 상권 내 전체 분석 업종의 가중평균(상위 5%인 <strong>{risk_cut_95:.1f}점 이상 '위험'</strong>), 괄호 점수는 해당 업종 단독 점수입니다.</div>
-                      <div style="margin-top:3px;color:#4A6357;font-size:12px;">※ <strong>2025년 4분기 기준 예측(2026년 실제 결과 미확인)</strong> · 대안 5곳은 동일 유형·근접 거리·동일 업종 안정 기준 수동 검토(발산역→노량진역은 근접 예외로 동일 유형·유사 집값 우선)이며, 도심 상업지구는 현장 상가 월세를 꼭 확인하세요.</div>
+                      <div style="margin-top:4px;color:#4A6357;font-size:12.5px;">※ <strong>점수 관계:</strong> 상권 점수는 상권 내 전체 분석 업종의 가중평균(상위 5%인 <strong>{risk_cut_95:.1f}점 이상 '위험'</strong>), 괄호 점수는 해당 업종 단독 점수입니다.</div>
+                      <div style="margin-top:3px;color:#4A6357;font-size:12.5px;">※ <strong>2025년 4분기 기준 예측(2026년 실제 결과 미확인)</strong> · 대안 5곳은 동일 유형·근접 거리·동일 업종 안정 기준 수동 검토(발산역→노량진역은 근접 예외로 동일 유형·유사 집값 우선)이며, 도심 상업지구는 현장 상가 월세를 꼭 확인하세요.</div>
                     </div>
                     """
                 )
