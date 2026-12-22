@@ -1227,18 +1227,18 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
                               </div>
                               <div style="display:flex;flex-wrap:wrap;gap:6px;">{''.join(_top3_items)}</div>
                             </div>
-                            <div class="card-note desk-only-map-note" style="min-height:96px;display:flex;flex-direction:column;justify-content:center;">
-                              <div style="margin-bottom:4px;">{type_guide}</div>
-                              <div style="color:#5B7468;font-size:12.8px;">💡 자치구를 클릭하면 노란색으로 강조되며 오른쪽 아래에 해당 구의 위험 점수 상위 7곳이 표시됩니다. (확대·축소는 마우스 스크롤)</div>
+                            <div class="card-note desk-only-map-note" style="min-height:74px;padding:10px 14px;display:flex;flex-direction:column;justify-content:center;">
+                              <div style="margin-bottom:4px;font-size:12.5px;letter-spacing:-0.35px;">{type_guide}</div>
+                              <div style="color:#5B7468;font-size:12.2px;letter-spacing:-0.2px;">💡 자치구를 클릭하면 노란색으로 강조되며 오른쪽 아래에 해당 구의 위험 점수 상위 7곳이 표시됩니다. (확대·축소는 마우스 스크롤)</div>
                             </div>
                             """
                         )
                     else:
                         render_html(
                             f"""
-                            <div class="card-note" style="min-height:96px;display:flex;flex-direction:column;justify-content:center;">
-                              <div style="margin-bottom:4px;">{type_guide}</div>
-                              <div style="color:#5B7468;font-size:12.8px;">💡 자치구를 클릭하면 노란색으로 강조되며 오른쪽 아래에 해당 구의 위험 점수 상위 7곳이 표시됩니다. (확대·축소는 마우스 스크롤)</div>
+                            <div class="card-note" style="min-height:74px;padding:10px 14px;display:flex;flex-direction:column;justify-content:center;">
+                              <div style="margin-bottom:4px;font-size:12.5px;letter-spacing:-0.35px;">{type_guide}</div>
+                              <div style="color:#5B7468;font-size:12.2px;letter-spacing:-0.2px;">💡 자치구를 클릭하면 노란색으로 강조되며 오른쪽 아래에 해당 구의 위험 점수 상위 7곳이 표시됩니다. (확대·축소는 마우스 스크롤)</div>
                             </div>
                             """
                         )
