@@ -517,6 +517,18 @@ st.markdown(
         }
         .mob-only-gu-top3 { display: flex !important; }
         .desk-only-map-note { display: none !important; }
+        .t3-kpi-div {
+            border-left: none !important;
+            padding-left: 0 !important;
+            border-top: 1px solid #E8F0EC !important;
+            padding-top: 10px !important;
+        }
+        .t3-ext-div {
+            border-left: none !important;
+            padding-left: 0 !important;
+            border-top: 1px solid #E8F0EC !important;
+            padding-top: 14px !important;
+        }
         .tbl-scroll {
             width: 100% !important;
             max-width: 100% !important;
@@ -1849,15 +1861,15 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
                     <div style="font-size:24px;font-weight:900;color:#DC2626;margin:2px 0;">28.5배</div>
                     <div style="font-size:13px;color:#4A6357;">위험 29.0% vs 안정 1.0%</div>
                   </div>
-                  <div style="border-left:1px solid #E8F0EC;padding-left:20px;">
+                  <div class="t3-kpi-div" style="border-left:1px solid #E8F0EC;padding-left:20px;">
                     <div style="font-size:12.5px;font-weight:700;color:#5B7468;">당시 매출 유지 구간만 채점</div>
                     <div style="font-size:24px;font-weight:900;color:#1B3328;margin:2px 0;">31.4배</div>
                     <div style="font-size:13px;color:#4A6357;">매출이 버티던 28,261건 분리 검증</div>
                   </div>
-                  <div style="border-left:1px solid #E8F0EC;padding-left:20px;">
+                  <div class="t3-kpi-div" style="border-left:1px solid #E8F0EC;padding-left:20px;">
                     <div style="font-size:12.5px;font-weight:700;color:#5B7468;">상위 20% 경보 사전 포착률</div>
                     <div style="font-size:24px;font-weight:900;color:#2E5A44;margin:2px 0;">68.9%</div>
-                    <div style="font-size:13px;color:#4A6357;">24Q1~Q2 검증 선택 → 22Q1~24Q2 학습(24Q3 완충) → 24Q4~25Q2 테스트</div>
+                    <div style="font-size:13px;color:#4A6357;">무작위 대비 5.6배 · PR-AUC 0.213</div>
                   </div>
                 </div>
                 """
@@ -2017,22 +2029,22 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
                         <span>위험 TOP 5 사례별 특징과 대응 방향</span>
                         <span class="sec-tag" style="font-size:12px;">2025Q4 기준 (실제 결과 미확인)</span>
                       </div>
-                      <div class="mob-stack" style="display:grid;grid-template-columns:repeat(4, 1fr);gap:18px;">
-                        <div style="border-top:3px solid #EA580C;padding-top:9px;">
-                          <div style="font-size:14.8px;font-weight:900;color:#9A3412;margin-bottom:4px;">① 외형 유지·과밀형</div>
-                          <div style="font-size:13.5px;color:#1B3328;line-height:1.55;word-break:keep-all;"><strong>발산역(마곡)</strong> · 매출 +0.9%p<br>양식 폐업 → <strong>노량진역 검토</strong></div>
+                      <div class="mob-stack" style="display:grid;grid-template-columns:repeat(2, 1fr);gap:12px 14px;">
+                        <div style="background:#FAFDFB;border:1px solid #E3ECE7;border-top:3px solid #EA580C;border-radius:8px;padding:11px 14px;">
+                          <div style="font-size:14.2px;font-weight:900;color:#9A3412;margin-bottom:4px;">① 외형 유지·과밀형</div>
+                          <div style="font-size:13.3px;color:#1B3328;line-height:1.55;word-break:keep-all;"><strong>발산역(마곡)</strong> · 매출 +0.9%p · 양식 폐업 누적 → <strong>노량진역 검토</strong></div>
                         </div>
-                        <div style="border-top:3px solid #DC2626;padding-top:9px;">
-                          <div style="font-size:14.8px;font-weight:900;color:#991B1B;margin-bottom:4px;">② 전자·통신 쇠퇴형</div>
-                          <div style="font-size:13.5px;color:#1B3328;line-height:1.55;word-break:keep-all;"><strong>용산전자상가</strong> · 71.4점(1위)<br>핸드폰 -44.4%p → <strong>업종 전환</strong></div>
+                        <div style="background:#FAFDFB;border:1px solid #E3ECE7;border-top:3px solid #DC2626;border-radius:8px;padding:11px 14px;">
+                          <div style="font-size:14.2px;font-weight:900;color:#991B1B;margin-bottom:4px;">② 전자·통신 쇠퇴형</div>
+                          <div style="font-size:13.3px;color:#1B3328;line-height:1.55;word-break:keep-all;"><strong>용산전자상가</strong> · 71.4점(1위) · 핸드폰 -44.4%p → <strong>업종 전환</strong></div>
                         </div>
-                        <div style="border-top:3px solid #2E5A44;padding-top:9px;">
-                          <div style="font-size:14.8px;font-weight:900;color:#1B3328;margin-bottom:4px;">③ 생활밀착 누적형</div>
-                          <div style="font-size:13.5px;color:#1B3328;line-height:1.55;word-break:keep-all;"><strong>개화산역·길음역</strong> · 폐업 누적<br>호프·학원 → <strong>근접 대안 답사</strong></div>
+                        <div style="background:#FAFDFB;border:1px solid #E3ECE7;border-top:3px solid #2E5A44;border-radius:8px;padding:11px 14px;">
+                          <div style="font-size:14.2px;font-weight:900;color:#1B3328;margin-bottom:4px;">③ 생활밀착 누적형</div>
+                          <div style="font-size:13.3px;color:#1B3328;line-height:1.55;word-break:keep-all;"><strong>개화산역·길음역</strong> · 호프·학원 폐업 누적 → <strong>근접 대안 답사</strong></div>
                         </div>
-                        <div style="border-top:3px solid #6D28D9;padding-top:9px;">
-                          <div style="font-size:14.8px;font-weight:900;color:#5B21B6;margin-bottom:4px;">④ 전통시장 활력 저하형</div>
-                          <div style="font-size:13.5px;color:#1B3328;line-height:1.55;word-break:keep-all;"><strong>유진상가</strong> · 청과상(70.9점)<br>결제 -15.6%p → <strong>인왕시장 비교</strong></div>
+                        <div style="background:#FAFDFB;border:1px solid #E3ECE7;border-top:3px solid #6D28D9;border-radius:8px;padding:11px 14px;">
+                          <div style="font-size:14.2px;font-weight:900;color:#5B21B6;margin-bottom:4px;">④ 전통시장 활력 저하형</div>
+                          <div style="font-size:13.3px;color:#1B3328;line-height:1.55;word-break:keep-all;"><strong>유진상가</strong> · 청과상(70.9점) · 결제 -15.6%p → <strong>인왕시장 비교</strong></div>
                         </div>
                       </div>
                     </div>
@@ -2072,7 +2084,7 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
                     )
                     render_html(
                         """
-                        <div style="display:flex;flex-direction:column;gap:16px;border-left:1px solid #E8F0EC;padding-left:20px;padding-top:4px;">
+                        <div class="t3-ext-div" style="display:flex;flex-direction:column;gap:16px;border-left:1px solid #E8F0EC;padding-left:20px;padding-top:4px;">
                           <div style="padding-bottom:14px;border-bottom:1px solid #EEF3F0;font-size:14px;color:#3E5248;line-height:1.65;word-break:keep-all;">
                             <div style="margin-bottom:6px;"><strong style="color:#2D3F36;font-size:15.2px;">2순위 · 지자체·소상공인 지원기관</strong></div>
                             <div>• <strong>1단계 긴급(상위 10%)</strong>: 실제 쇠퇴 <strong>51.2%</strong> 포착 <strong style="color:#B45309;">(5.1배 효율)</strong></div>
