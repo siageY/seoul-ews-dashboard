@@ -590,7 +590,7 @@ def _calc_tip_shift(lon: float, lat: float) -> str:
 
 
 @st.cache_data(show_spinner=False)
-def load_data(cache_v: str = "v2.9"):
+def load_data(cache_v: str = "v3.0"):
     sc = pd.read_parquet(PROC_DIR / "ews_2025q4_scorecard.parquet")
     coords = pd.read_parquet(PROC_DIR / "ews_dashboard_coords.parquet")
     sc = sc.merge(coords, on="상권_코드", how="left")
