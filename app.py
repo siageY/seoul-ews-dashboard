@@ -520,6 +520,28 @@ st.markdown(
             height: 360px !important;
             max-height: 360px !important;
         }
+        div[data-testid="stDeckGlJsonChart"] .deck-tooltip {
+            left: 50% !important;
+            top: 8px !important;
+            transform: translateX(-50%) !important;
+            width: calc(100% - 16px) !important;
+            max-width: 310px !important;
+            pointer-events: none !important;
+            z-index: 20 !important;
+        }
+        div[data-testid="stDeckGlJsonChart"] .ews-map-tip {
+            transform: none !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            padding: 10px 12px !important;
+            box-sizing: border-box !important;
+        }
+        div[data-testid="stDeckGlJsonChart"] .ews-map-tip > div:first-child {
+            font-size: 15px !important;
+        }
+        div[data-testid="stDeckGlJsonChart"] .ews-map-tip > div {
+            font-size: 11.8px !important;
+        }
         div[data-testid="stButton"] > button[kind="primary"],
         button[data-testid="stBaseButton-primary"],
         div[data-testid="stButton"] > button[kind="secondary"],
@@ -1110,7 +1132,7 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
                         map_style="https://basemaps.cartocdn.com/gl/voyager-gl-style/style.json",
                         tooltip={
                             "html": (
-                                "<div style='transform:{tip_shift};background:{tip_bg};border:1.8px solid {tip_bd};border-radius:12px;padding:13px 16px;width:260px;max-width:260px;white-space:normal;word-break:keep-all;box-shadow:0 10px 26px rgba(27,51,40,0.22);font-family:Pretendard,Apple SD Gothic Neo,Noto Sans KR,sans-serif;'>"
+                                "<div class='ews-map-tip' style='transform:{tip_shift};background:{tip_bg};border:1.8px solid {tip_bd};border-radius:12px;padding:13px 16px;width:260px;max-width:260px;white-space:normal;word-break:keep-all;box-shadow:0 10px 26px rgba(27,51,40,0.22);font-family:Pretendard,Apple SD Gothic Neo,Noto Sans KR,sans-serif;'>"
                                 "<div style='font-size:18.5px;font-weight:900;color:{tip_title_c};margin-bottom:3px;letter-spacing:-0.3px;'>{tip_title}</div>"
                                 "<div style='font-size:12.5px;font-weight:700;color:{tip_bd};margin-bottom:8px;padding-bottom:7px;border-bottom:1px solid rgba(0,0,0,0.08);'>{tip_sub}</div>"
                                 "<div style='font-size:13.8px;font-weight:700;color:#1E293B;margin-bottom:4px;'>{tip_line1}</div>"
