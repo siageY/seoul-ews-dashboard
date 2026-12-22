@@ -103,8 +103,17 @@ st.markdown(
             justify-content: center !important;
         }
         div[class*="st-key-card_top5"] { min-height: 752px !important; }
+        div[class*="st-key-card_map"] { min-height: 792px !important; }
+        div[class*="st-key-card_gu_top7"],
+        div[class*="st-key-card_dong_top7"] { min-height: 388px !important; }
+        div[class*="st-key-card_ind_top7"],
+        div[class*="st-key-card_shap"] { min-height: 448px !important; }
         div[class*="st-key-card_cmp_a"],
         div[class*="st-key-card_cmp_b"] { min-height: 320px !important; }
+        div[class*="st-key-card_trend_sales"],
+        div[class*="st-key-card_trend_close"] { min-height: 364px !important; }
+        div[class*="st-key-card_ind_a"],
+        div[class*="st-key-card_ind_b"] { min-height: 462px !important; }
     }
     div[class*="st-key-card_"] .stElementContainer,
     div[class*="st-key-card_"] div[data-testid="stMarkdownContainer"],
@@ -500,8 +509,16 @@ st.markdown(
         .mini-tbl td { padding: 7px 4px !important; }
         .mini-tbl td.k { font-size: 13px !important; }
         .mini-tbl td.v { font-size: 13.2px !important; word-break: keep-all !important; }
-        div[data-testid="stDeckGlJsonChart"] {
-            height: 340px !important;
+        div[data-testid="stElementContainer"]:has(div[data-testid="stDeckGlJsonChart"]) {
+            height: 360px !important;
+            max-height: 360px !important;
+            overflow: hidden !important;
+            margin: 4px 0 !important;
+        }
+        div[data-testid="stDeckGlJsonChart"],
+        div[data-testid="stDeckGlJsonChart"] > div {
+            height: 360px !important;
+            max-height: 360px !important;
         }
         div[data-testid="stButton"] > button[kind="primary"],
         button[data-testid="stBaseButton-primary"],
@@ -962,7 +979,7 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
         r2_l, r2_r = st.columns([3, 2])
 
         with r2_l:
-            with st.container(border=True, key="card_map", height=792):
+            with st.container(border=True, key="card_map"):
                 st.markdown(
                     f'<div class="sec-head">🗺️ 서울 주요 상권 {len(sc_elig):,}개 위험 지도 <span class="sec-tag">자치구 클릭 시 위험 상권 비교</span></div>',
                     unsafe_allow_html=True,
@@ -977,7 +994,7 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
                 _q60, _q80, _q95 = np.quantile(sc_elig["종합위험확률_%"], [0.60, 0.80, 0.95])
                 render_html(
                     f"""
-                    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;background:#F5F8F6;border:1px solid #DCE7E1;border-radius:8px;padding:5px 12px;font-size:12.5px;color:#2B4538;">
+                    <div style="position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;background:#F5F8F6;border:1px solid #DCE7E1;border-radius:8px;padding:8px 12px;font-size:12.5px;color:#2B4538;margin-bottom:4px;">
                       <span style="font-weight:800;color:#1B3328;">등급 범례 (상권 위험 지수)</span>
                       <span style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
                         <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#10B981;margin-right:4px;"></span><strong>안정</strong> &lt;{_q60:.1f}점</span>
@@ -1258,7 +1275,7 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
 
         with r2_r:
             # Top Card (ALWAYS FIXED): Seoul 25-Gu TOP 7
-            with st.container(border=True, key="card_gu_top7", height=388):
+            with st.container(border=True, key="card_gu_top7"):
                 gu_rank = (
                     sc_elig.groupby("자치구_명", as_index=False)
                     .agg(
@@ -1340,7 +1357,7 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
                 )
 
             # Bottom Card (DYNAMIC): Selected Gu -> Top 7 Districts by Risk Score
-            with st.container(border=True, key="card_dong_top7", height=388):
+            with st.container(border=True, key="card_dong_top7"):
                 if m_gu == "서울 전체":
                     st.markdown(
                         '<div class="sec-head" style="font-size:15.5px;">🚨 선택 자치구 위험 점수 상위 7곳 <span class="sec-tag">지도 · 그래프 연동</span></div>',
@@ -1382,7 +1399,7 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
         b2, b3 = st.columns([1, 1])
 
         with b2:
-            with st.container(border=True, key="card_ind_top7", height=448):
+            with st.container(border=True, key="card_ind_top7"):
                 ind_agg = (
                     ind.groupby("서비스_업종_코드_명", as_index=False)
                     .agg(
@@ -1447,7 +1464,7 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
                 )
 
         with b3:
-            with st.container(border=True, key="card_shap", height=448):
+            with st.container(border=True, key="card_shap"):
                 st.markdown(
                     '<div class="sec-head">🔍 위험 판단 핵심 기준 TOP 4 <span class="sec-tag" title="테스트 42,155건 중 5,000건 무작위 표본 SHAP 절댓값 평균 기준, 1위=100 상대 지수">테스트 5,000건 무작위 표본</span></div>',
                     unsafe_allow_html=True,
@@ -1631,7 +1648,7 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
 
         ov1, ov2 = st.columns(2)
         with ov1:
-            with st.container(border=True, key="card_trend_sales", height=364):
+            with st.container(border=True, key="card_trend_sales"):
                 st.markdown('<div class="sec-head" style="font-size:17.5px;">📈 최근 5년 가게 1곳당 매출 비교 (만원) <span class="sec-tag" style="font-size:13px;">두 상권 겹쳐보기</span></div>', unsafe_allow_html=True)
                 ch_s = (
                     alt.Chart(hab).mark_line(point=True, strokeWidth=2.8).encode(
@@ -1643,7 +1660,7 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
                 )
                 st.altair_chart(ch_s, width="stretch")
         with ov2:
-            with st.container(border=True, key="card_trend_close", height=364):
+            with st.container(border=True, key="card_trend_close"):
                 st.markdown('<div class="sec-head" style="font-size:17.5px;">📉 최근 5년 폐업률 비교 (%) <span class="sec-tag" style="font-size:13px;">낮을수록 안전</span></div>', unsafe_allow_html=True)
                 ch_c = (
                     alt.Chart(hab).mark_line(point=True, strokeWidth=2.8).encode(
@@ -1692,11 +1709,11 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
 
         ic1, ic2 = st.columns(2)
         with ic1:
-            with st.container(border=True, key="card_ind_a", height=462):
+            with st.container(border=True, key="card_ind_a"):
                 st.markdown(f'<div class="sec-head" style="font-size:17.5px;">🔴 {trd_a} 안에서 가장 위험한 업종 TOP {n_a}</div>', unsafe_allow_html=True)
                 render_html(render_ind_table(sub_a))
         with ic2:
-            with st.container(border=True, key="card_ind_b", height=462):
+            with st.container(border=True, key="card_ind_b"):
                 st.markdown(f'<div class="sec-head" style="font-size:17.5px;">🟢 {trd_b} 안에서 가장 안정적인 업종 TOP {n_b}</div>', unsafe_allow_html=True)
                 render_html(render_ind_table(sub_b_safe))
 
