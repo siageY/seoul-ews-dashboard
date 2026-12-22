@@ -456,8 +456,39 @@ st.markdown(
             min-height: 0 !important;
             max-height: none !important;
             padding: 14px !important;
+            overflow: hidden !important;
+        }
+        div[class*="st-key-card_"] > div,
+        div[class*="st-key-card_"] div[data-testid="stVerticalBlockBorderWrapper"],
+        div[class*="st-key-card_"] div[data-testid="stVerticalBlock"],
+        div[class*="st-key-card_"] div[data-testid="stLayoutWrapper"],
+        div[data-testid="stVerticalBlockBorderWrapper"][style*="height"] {
+            height: auto !important;
+            min-height: 0 !important;
+            max-height: none !important;
             overflow: visible !important;
         }
+        div[class*="st-key-card_cmp_"] div[style*="height:232px"] {
+            height: auto !important;
+            min-height: 0 !important;
+            display: flex !important;
+            justify-content: center !important;
+        }
+        div[class*="st-key-card_cmp_"] svg {
+            width: 148px !important;
+            height: 148px !important;
+            margin: 8px auto 2px auto !important;
+        }
+        .tbl-scroll {
+            width: 100% !important;
+            max-width: 100% !important;
+            overflow-x: auto !important;
+            -webkit-overflow-scrolling: touch !important;
+        }
+        .mini-tbl { font-size: 13.5px !important; table-layout: auto !important; }
+        .mini-tbl td { padding: 7px 4px !important; }
+        .mini-tbl td.k { font-size: 13px !important; }
+        .mini-tbl td.v { font-size: 13.2px !important; word-break: keep-all !important; }
         div[data-testid="stDeckGlJsonChart"] {
             height: 340px !important;
         }
@@ -508,7 +539,7 @@ st.markdown(
         }
         .vs-txt { padding-top: 4px !important; padding-bottom: 4px !important; }
         .mob-scroll-hint { display: block !important; }
-        .cmp-tbl { min-width: 600px !important; font-size: 13px !important; }
+        .cmp-tbl { min-width: 680px !important; font-size: 13px !important; }
         .cmp-tbl th { font-size: 12.2px !important; padding: 8px 7px !important; }
         .cmp-tbl td { padding: 9px 7px !important; }
         .ind-tbl { min-width: 410px !important; font-size: 12.8px !important; }
@@ -840,8 +871,8 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
                             <strong style="font-size:18.5px;font-weight:900;color:#1B3328">{i}. {cname}</strong>{star}<br>
                             <span style="font-size:13.2px;font-weight:500;color:#4A6357;letter-spacing:-0.25px;white-space:nowrap;">{r['자치구_명']} · {r['상권_구분_코드_명']} · 아파트 {r['아파트시가_억']:.1f}억</span>
                           </td>
-                          <td style="width:17%">
-                            <strong style="color:#DC2626;font-size:18.5px;font-weight:900">{p_risk:.1f}점</strong> <span class="pill p-위험">위험</span>
+                          <td style="width:17%;white-space:nowrap;">
+                            <strong style="color:#DC2626;font-size:18.5px;font-weight:900;white-space:nowrap;">{p_risk:.1f}점</strong> <span class="pill p-위험">위험</span>
                             <div class="bar-bg"><div class="bar-fill-red" style="width:{min(100, p_risk):.0f}%"></div></div>
                           </td>
                           <td style="width:28%;color:#1E293B">
@@ -1976,15 +2007,15 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
                             <div style="font-size:13.5px;line-height:1.58;color:#3E5248;">가중치를 보정한 <strong>상대 점수</strong>이며, 실제 6개월 쇠퇴율은 최종 테스트(24Q4~25Q2) 기준 <strong>안정 1.0% → 위험 29.0%</strong>로 해석합니다.</div>
                           </div>
                         </div>
-                        <div style="grid-column:span 2;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;">
-                          <div style="display:flex;gap:10px;align-items:flex-start;flex:1;min-width:0;">
+                        <div style="grid-column:span 2;display:flex;flex-direction:column;gap:10px;">
+                          <div style="display:flex;gap:10px;align-items:flex-start;">
                             <span style="display:inline-flex;align-items:center;justify-content:center;width:23px;height:23px;border-radius:999px;background:#FEF3C7;color:#92400E;font-size:11.5px;font-weight:900;flex-shrink:0;margin-top:1px;">05</span>
                             <div>
                               <div style="font-size:14.5px;font-weight:800;color:#78350F;margin-bottom:2px;">등급 차이는 집단 관측률</div>
                               <div style="font-size:13.5px;line-height:1.58;color:#3E5248;">29.0% 대 1.0%는 등급별 관측 비율이며, 개별 창업자의 인과적 위험 감소를 보장하지 않습니다(상권 선택 편향 포함).</div>
                             </div>
                           </div>
-                          <div style="font-size:12.5px;color:#6B7F74;">출처: 서울열린데이터광장 「서울시 상권분석서비스」</div>
+                          <div style="font-size:12.5px;color:#6B7F74;text-align:right;">출처: 서울열린데이터광장 「서울시 상권분석서비스」</div>
                         </div>
                       </div>
                       <div style="margin-top:16px;padding-top:14px;border-top:1px solid #E8F0EC;">
