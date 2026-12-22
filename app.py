@@ -1869,7 +1869,7 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
                   <div class="t3-kpi-div" style="border-left:1px solid #E8F0EC;padding-left:20px;">
                     <div style="font-size:12.5px;font-weight:700;color:#5B7468;">상위 20% 경보 사전 포착률</div>
                     <div style="font-size:24px;font-weight:900;color:#2E5A44;margin:2px 0;">68.9%</div>
-                    <div style="font-size:13px;color:#4A6357;">무작위 대비 5.6배 · PR-AUC 0.213</div>
+                    <div style="font-size:13px;color:#4A6357;">점검 효율 3.4배 · PR-AUC 0.213 (기준선 대비 5.6배)</div>
                   </div>
                 </div>
                 """
