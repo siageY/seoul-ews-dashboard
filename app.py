@@ -394,85 +394,149 @@ st.markdown(
     div[class*="st-key-map_tiers"] span[data-baseweb="tag"]:has([title="위험"]) svg {
         fill: #991B1B !important;
     }
+    .mob-scroll-hint {
+        display: none;
+        font-size: 11.8px;
+        font-weight: 700;
+        color: #5B7468;
+        margin-bottom: 6px;
+        text-align: right;
+    }
+    .tbl-scroll {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
     /* ── Mobile & Tablet Responsive Layout (<= 768px) ── */
     @media (max-width: 768px) {
         .block-container {
-            padding-top: 1.2rem !important;
-            padding-left: 0.85rem !important;
-            padding-right: 0.85rem !important;
+            padding-top: 1.1rem !important;
+            padding-left: 0.75rem !important;
+            padding-right: 0.75rem !important;
             padding-bottom: 1.5rem !important;
         }
         .nav-hero {
-            padding: 20px 18px 18px 18px !important;
+            padding: 18px 16px 16px 16px !important;
             border-radius: 12px !important;
         }
         .nav-row-top, .nav-row-bot {
             flex-direction: column !important;
             align-items: flex-start !important;
-            gap: 10px !important;
+            gap: 9px !important;
         }
-        .nav-row-top { margin-bottom: 14px !important; }
-        .nav-row-bot { padding-top: 14px !important; }
+        .nav-row-top { margin-bottom: 12px !important; }
+        .nav-row-bot { padding-top: 12px !important; }
         .nav-title {
-            font-size: 22px !important;
+            font-size: 21px !important;
             line-height: 1.28 !important;
             word-break: keep-all !important;
         }
         .nav-sub {
-            font-size: 13.8px !important;
+            font-size: 13.5px !important;
             line-height: 1.5 !important;
             word-break: keep-all !important;
         }
         .nav-pill {
             white-space: normal !important;
-            font-size: 11.8px !important;
+            font-size: 11.6px !important;
             line-height: 1.4 !important;
             padding: 6px 12px !important;
             max-width: 100% !important;
         }
         .nav-meta {
             white-space: normal !important;
-            font-size: 11.5px !important;
+            font-size: 11.4px !important;
+        }
+        div[data-testid="stHorizontalBlock"] {
+            gap: 10px !important;
         }
         div[class*="st-key-card_"] {
+            height: auto !important;
+            min-height: 0 !important;
+            max-height: none !important;
             padding: 14px !important;
-            overflow-x: auto !important;
+            overflow: visible !important;
+        }
+        div[data-testid="stDeckGlJsonChart"] {
+            height: 340px !important;
+        }
+        div[data-testid="stButton"] > button[kind="primary"],
+        button[data-testid="stBaseButton-primary"],
+        div[data-testid="stButton"] > button[kind="secondary"],
+        button[data-testid="stBaseButton-secondary"] {
+            min-height: 38px !important;
+            height: auto !important;
+            padding: 8px 10px !important;
+        }
+        div[data-testid="stButton"] > button p,
+        button[data-testid^="stBaseButton-"] p {
+            font-size: 13.5px !important;
+        }
+        div[class*="st-key-preset_cmp_"] div[data-testid="stButton"] > button[kind="secondary"],
+        div[class*="st-key-preset_cmp_"] button[data-testid="stBaseButton-secondary"] {
+            height: auto !important;
+            min-height: 58px !important;
+            padding: 10px 12px !important;
+        }
+        div[class*="st-key-preset_cmp_"] button p strong {
+            font-size: 14.5px !important;
         }
         .kpi-wrap {
             height: auto !important;
             min-height: auto !important;
-            padding: 4px 0 !important;
+            padding: 2px 0 !important;
         }
-        .kpi-k, .kpi-s { white-space: normal !important; }
-        .kpi-v { font-size: 26px !important; }
+        .kpi-k, .kpi-s { white-space: normal !important; font-size: 12.2px !important; }
+        .kpi-v { font-size: 25px !important; }
         .sec-head {
             height: auto !important;
             flex-wrap: wrap !important;
             gap: 6px !important;
-            font-size: 15px !important;
+            font-size: 14.8px !important;
             padding-bottom: 8px !important;
         }
         .sec-tag {
             white-space: normal !important;
-            font-size: 11.5px !important;
+            font-size: 11.2px !important;
         }
-        .card-note-eq { height: auto !important; }
-        .vs-txt { padding-top: 6px !important; padding-bottom: 6px !important; }
-        .cmp-tbl, .ind-tbl { font-size: 13px !important; }
-        .cmp-tbl th, .cmp-tbl td, .ind-tbl th, .ind-tbl td { padding: 7px 6px !important; }
+        .card-note, .card-note-eq {
+            height: auto !important;
+            min-height: 0 !important;
+            font-size: 12.6px !important;
+            padding: 10px 12px !important;
+        }
+        .vs-txt { padding-top: 4px !important; padding-bottom: 4px !important; }
+        .mob-scroll-hint { display: block !important; }
+        .cmp-tbl { min-width: 600px !important; font-size: 13px !important; }
+        .cmp-tbl th { font-size: 12.2px !important; padding: 8px 7px !important; }
+        .cmp-tbl td { padding: 9px 7px !important; }
+        .ind-tbl { min-width: 410px !important; font-size: 12.8px !important; }
+        .ind-tbl th, .ind-tbl td { padding: 7px 6px !important; }
         .mob-stack {
             grid-template-columns: 1fr !important;
             gap: 12px !important;
             text-align: left !important;
+            padding: 14px 16px !important;
+        }
+        .mob-stack > * {
+            grid-column: auto !important;
+            text-align: left !important;
+        }
+        .mob-stack div[style*="font-size:23px"] {
+            font-size: 18px !important;
+        }
+        .mob-stack span[style*="font-size:25px"] {
+            font-size: 20px !important;
         }
         div[class*="st-key-tab_panel_2"] div[data-testid="stExpander"] summary {
-            padding: 13px 16px !important;
+            padding: 12px 14px !important;
         }
         div[class*="st-key-tab_panel_2"] div[data-testid="stExpander"] summary p {
-            font-size: 14.5px !important;
+            font-size: 14.2px !important;
+            line-height: 1.4 !important;
         }
         div[class*="st-key-tab_panel_2"] div[data-testid="stExpanderDetails"] {
-            padding: 14px 16px 18px 16px !important;
+            padding: 12px 14px 16px 14px !important;
         }
     }
     </style>
@@ -791,6 +855,8 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
                     )
                 render_html(
                     f"""
+                    <div class="mob-scroll-hint">← 좌우로 밀어 전체 표 보기 →</div>
+                    <div class="tbl-scroll">
                     <table class="cmp-tbl">
                       <thead>
                         <tr>
@@ -802,7 +868,8 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
                       </thead>
                       <tbody>{''.join(rows_html)}</tbody>
                     </table>
-                    <div style="font-size:13.8px;color:#2B4538;margin-top:26px;line-height:1.65;background:#F5F8F6;border:1px solid #DCE7E1;border-radius:10px;padding:12px 16px;word-break:keep-all;">
+                    </div>
+                    <div style="font-size:13.8px;color:#2B4538;margin-top:20px;line-height:1.65;background:#F5F8F6;border:1px solid #DCE7E1;border-radius:10px;padding:12px 16px;word-break:keep-all;">
                       <div><span class="pill p-경계">버팀 중 1위</span> <strong>발산역(마곡)</strong>: 전체 3위(64.9점)이나 외형 매출이 유지되는(+0.9%p) 상권 중에서는 위험 1위</div>
                       <div style="margin-top:5px;color:#4A6357;font-size:13.4px;">※ <strong>점수 관계:</strong> 상권 점수는 상권 내 전체 분석 업종의 가중평균(상위 5%인 <strong>{risk_cut_95:.1f}점 이상 '위험'</strong>), 괄호 점수는 해당 업종 단독 점수입니다.</div>
                       <div style="margin-top:4px;color:#4A6357;font-size:13.4px;">※ <strong>2025년 4분기 기준 예측(2026년 실제 결과 미확인)</strong> · 대안 5곳은 동일 유형·근접 거리·동일 업종 안정 기준 수동 검토(발산역→노량진역은 근접 예외로 동일 유형·유사 집값 우선)이며, 도심 상업지구는 현장 상가 월세를 꼭 확인하세요.</div>
@@ -1034,7 +1101,7 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
                     }[m_type]
                     render_html(
                         f"""
-                        <div class="card-note" style="height:96px;display:flex;flex-direction:column;justify-content:center;">
+                        <div class="card-note" style="min-height:96px;display:flex;flex-direction:column;justify-content:center;">
                           <div style="margin-bottom:4px;">{type_guide}</div>
                           <div style="color:#5B7468;font-size:12.8px;">💡 자치구를 클릭하면 노란색으로 강조되며 오른쪽 아래에 해당 구의 위험 점수 상위 7곳이 표시됩니다. (확대·축소는 마우스 스크롤)</div>
                         </div>
@@ -1561,7 +1628,8 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
                     f"</tr>"
                 )
             return (
-                "<div style='border:1px solid #E3ECE7;border-radius:10px;overflow:hidden;'>"
+                "<div class='mob-scroll-hint'>← 좌우로 밀어 전체 열 보기 →</div>"
+                "<div class='tbl-scroll' style='border:1px solid #E3ECE7;border-radius:10px;'>"
                 "<table class='ind-tbl'>"
                 "<colgroup>"
                 "<col style='width:34%;'><col style='width:14%;'><col style='width:17%;'><col style='width:20%;'><col style='width:15%;'>"
@@ -1892,14 +1960,14 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
                           </div>
                         </div>
                         <div style="grid-column:span 2;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;">
-                          <div style="display:flex;gap:10px;align-items:flex-start;flex:1;min-width:300px;">
+                          <div style="display:flex;gap:10px;align-items:flex-start;flex:1;min-width:0;">
                             <span style="display:inline-flex;align-items:center;justify-content:center;width:23px;height:23px;border-radius:999px;background:#FEF3C7;color:#92400E;font-size:11.5px;font-weight:900;flex-shrink:0;margin-top:1px;">05</span>
                             <div>
                               <div style="font-size:14.5px;font-weight:800;color:#78350F;margin-bottom:2px;">등급 차이는 집단 관측률</div>
                               <div style="font-size:13.5px;line-height:1.58;color:#3E5248;">29.0% 대 1.0%는 등급별 관측 비율이며, 개별 창업자의 인과적 위험 감소를 보장하지 않습니다(상권 선택 편향 포함).</div>
                             </div>
                           </div>
-                          <div style="font-size:12.5px;color:#6B7F74;white-space:nowrap;">출처: 서울열린데이터광장 「서울시 상권분석서비스」</div>
+                          <div style="font-size:12.5px;color:#6B7F74;">출처: 서울열린데이터광장 「서울시 상권분석서비스」</div>
                         </div>
                       </div>
                     </div>
