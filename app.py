@@ -2014,37 +2014,43 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
 
                 render_html(
                     """
-                    <div class="mob-stack" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px;">
-                      <div style="background:#FFF7ED;border:1px solid #FED7AA;border-left:4px solid #EA580C;border-radius:0 9px 9px 0;padding:12px 15px;font-size:13.5px;color:#2B231E;line-height:1.58;word-break:keep-all;">
-                        <div style="font-size:14.2px;font-weight:900;color:#9A3412;margin-bottom:3px;">추가 반전 · 프랜차이즈 유입의 함정(H3)</div>
-                        비중 변화가 없는 곳(<strong>3.3%</strong>)보다 이탈(<strong>8.9%·7.3%</strong>)뿐 아니라 <strong>유입 확대(7.4%·6.9%)</strong>에서도 쇠퇴율이 2배 이상 높았습니다. 대형 프랜차이즈 입점은 안전 보장이 아니라 경쟁 과열·임대료 상승 신호일 수 있습니다.
+                    <div class="mob-stack" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px;">
+                      <div style="background:#F7FAF8;border:1px solid #E2EAE5;border-radius:10px;padding:14px 16px;font-size:13.4px;color:#2B4538;line-height:1.6;word-break:keep-all;">
+                        <div style="display:flex;align-items:center;gap:8px;margin-bottom:5px;">
+                          <span style="background:#FEE2E2;color:#B91C1C;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;">추가 반전</span>
+                          <strong style="font-size:14.2px;color:#1B3328;">프랜차이즈 유입의 함정(H3)</strong>
+                        </div>
+                        비중 변화가 없는 곳(<strong>3.3%</strong>)보다 이탈(<strong style="color:#DC2626;">8.9%·7.3%</strong>)뿐 아니라 유입 확대(<strong style="color:#DC2626;">7.4%·6.9%</strong>)에서도 쇠퇴율이 2배 이상 높았습니다. 대형 브랜드 입점은 안전이 아니라 경쟁 과열 신호일 수 있습니다.
                       </div>
-                      <div style="background:#F2F7F4;border:1px solid #D4E2DA;border-left:4px solid #2E5A44;border-radius:0 9px 9px 0;padding:12px 15px;font-size:13.5px;color:#1B3328;line-height:1.58;word-break:keep-all;">
-                        <div style="font-size:14.2px;font-weight:900;color:#1B4332;margin-bottom:3px;">자치구 평균의 함정 · 마포구 사례</div>
-                        위험 상권 비율 1위 마포구(<strong>13.3%</strong>, 6/45곳) 안에도 안정 상권이 <strong>46.7%(21곳)</strong> 있습니다. 자치구 평균만 보고 구 전체를 피하기보다 옆 블록의 안정 상권으로 이동해야 합니다.
+                      <div style="background:#F7FAF8;border:1px solid #E2EAE5;border-radius:10px;padding:14px 16px;font-size:13.4px;color:#2B4538;line-height:1.6;word-break:keep-all;">
+                        <div style="display:flex;align-items:center;gap:8px;margin-bottom:5px;">
+                          <span style="background:#EAF2EE;color:#2E5A44;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;">평균의 함정</span>
+                          <strong style="font-size:14.2px;color:#1B3328;">마포구 사례</strong>
+                        </div>
+                        위험 상권 비율 1위 마포구(<strong style="color:#DC2626;">13.3%</strong>, 6/45곳) 안에도 안정 상권이 <strong style="color:#2E5A44;">46.7%(21곳)</strong> 있습니다. 자치구 평균만 보고 구 전체를 피하기보다 옆 블록의 안정 상권으로 이동해야 합니다.
                       </div>
                     </div>
-                    <div style="margin-top:18px;padding-top:16px;border-top:1px solid #E8F0EC;">
-                      <div class="sec-head" style="font-size:16.5px;border-bottom:none;padding-bottom:0;margin-bottom:12px !important;height:auto;">
+                    <div style="margin-top:20px;padding-top:16px;border-top:1px solid #E8F0EC;">
+                      <div class="sec-head" style="font-size:16px;border-bottom:none;padding-bottom:0;margin-bottom:12px !important;height:auto;">
                         <span>위험 TOP 5 사례별 특징과 대응 방향</span>
                         <span class="sec-tag" style="font-size:12px;">2025Q4 기준 (실제 결과 미확인)</span>
                       </div>
                       <div class="mob-stack" style="display:grid;grid-template-columns:repeat(2, 1fr);gap:12px 14px;">
-                        <div style="background:#FAFDFB;border:1px solid #E3ECE7;border-top:3px solid #EA580C;border-radius:8px;padding:11px 14px;">
-                          <div style="font-size:14.2px;font-weight:900;color:#9A3412;margin-bottom:4px;">① 외형 유지·과밀형</div>
-                          <div style="font-size:13.3px;color:#1B3328;line-height:1.55;word-break:keep-all;"><strong>발산역(마곡)</strong> · 매출 +0.9%p · 양식 폐업 누적 → <strong>노량진역 검토</strong></div>
+                        <div style="background:#FFFFFF;border:1px solid #E2EAE5;border-radius:10px;padding:13px 16px;">
+                          <div style="font-size:13.8px;font-weight:900;color:#1B3328;margin-bottom:4px;"><span style="color:#DC2626;margin-right:6px;">01</span>외형 유지·과밀형</div>
+                          <div style="font-size:13.2px;color:#3E574B;line-height:1.55;word-break:keep-all;"><strong style="color:#1B3328;">발산역(마곡)</strong> · 매출 +0.9%p · 양식 폐업 누적 → <strong style="color:#2E5A44;">노량진역 검토</strong></div>
                         </div>
-                        <div style="background:#FAFDFB;border:1px solid #E3ECE7;border-top:3px solid #DC2626;border-radius:8px;padding:11px 14px;">
-                          <div style="font-size:14.2px;font-weight:900;color:#991B1B;margin-bottom:4px;">② 전자·통신 쇠퇴형</div>
-                          <div style="font-size:13.3px;color:#1B3328;line-height:1.55;word-break:keep-all;"><strong>용산전자상가</strong> · 71.4점(1위) · 핸드폰 -44.4%p → <strong>업종 전환</strong></div>
+                        <div style="background:#FFFFFF;border:1px solid #E2EAE5;border-radius:10px;padding:13px 16px;">
+                          <div style="font-size:13.8px;font-weight:900;color:#1B3328;margin-bottom:4px;"><span style="color:#DC2626;margin-right:6px;">02</span>전자·통신 쇠퇴형</div>
+                          <div style="font-size:13.2px;color:#3E574B;line-height:1.55;word-break:keep-all;"><strong style="color:#1B3328;">용산전자상가</strong> · 71.4점(1위) · 핸드폰 -44.4%p → <strong style="color:#2E5A44;">업종 전환</strong></div>
                         </div>
-                        <div style="background:#FAFDFB;border:1px solid #E3ECE7;border-top:3px solid #2E5A44;border-radius:8px;padding:11px 14px;">
-                          <div style="font-size:14.2px;font-weight:900;color:#1B3328;margin-bottom:4px;">③ 생활밀착 누적형</div>
-                          <div style="font-size:13.3px;color:#1B3328;line-height:1.55;word-break:keep-all;"><strong>개화산역·길음역</strong> · 호프·학원 폐업 누적 → <strong>근접 대안 답사</strong></div>
+                        <div style="background:#FFFFFF;border:1px solid #E2EAE5;border-radius:10px;padding:13px 16px;">
+                          <div style="font-size:13.8px;font-weight:900;color:#1B3328;margin-bottom:4px;"><span style="color:#2E5A44;margin-right:6px;">03</span>생활밀착 누적형</div>
+                          <div style="font-size:13.2px;color:#3E574B;line-height:1.55;word-break:keep-all;"><strong style="color:#1B3328;">개화산역·길음역</strong> · 호프·학원 폐업 누적 → <strong style="color:#2E5A44;">근접 대안 답사</strong></div>
                         </div>
-                        <div style="background:#FAFDFB;border:1px solid #E3ECE7;border-top:3px solid #6D28D9;border-radius:8px;padding:11px 14px;">
-                          <div style="font-size:14.2px;font-weight:900;color:#5B21B6;margin-bottom:4px;">④ 전통시장 활력 저하형</div>
-                          <div style="font-size:13.3px;color:#1B3328;line-height:1.55;word-break:keep-all;"><strong>유진상가</strong> · 청과상(70.9점) · 결제 -15.6%p → <strong>인왕시장 비교</strong></div>
+                        <div style="background:#FFFFFF;border:1px solid #E2EAE5;border-radius:10px;padding:13px 16px;">
+                          <div style="font-size:13.8px;font-weight:900;color:#1B3328;margin-bottom:4px;"><span style="color:#2E5A44;margin-right:6px;">04</span>전통시장 활력 저하형</div>
+                          <div style="font-size:13.2px;color:#3E574B;line-height:1.55;word-break:keep-all;"><strong style="color:#1B3328;">유진상가</strong> · 청과상(70.9점) · 결제 -15.6%p → <strong style="color:#2E5A44;">인왕시장 비교</strong></div>
                         </div>
                       </div>
                     </div>
