@@ -95,6 +95,7 @@ st.markdown(
     div[class*="st-key-card_top5"] {
         overflow-y: auto !important;
     }
+    .mob-mini-ring { display: none; }
     @media (min-width: 769px) {
         div[class*="st-key-card_kpi_"] {
             min-height: 184px !important;
@@ -491,13 +492,27 @@ st.markdown(
         div[class*="st-key-card_cmp_"] div[style*="height:232px"] {
             height: auto !important;
             min-height: 0 !important;
-            display: flex !important;
-            justify-content: center !important;
+            display: block !important;
         }
-        div[class*="st-key-card_cmp_"] svg {
-            width: 148px !important;
-            height: 148px !important;
-            margin: 8px auto 2px auto !important;
+        div[class*="st-key-card_cmp_"] div[data-testid="stColumn"]:last-child {
+            display: none !important;
+        }
+        div[class*="st-key-card_cmp_"] .sec-head {
+            flex-wrap: nowrap !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            gap: 10px !important;
+        }
+        div[class*="st-key-card_cmp_"] .mob-mini-ring {
+            display: inline-flex !important;
+            align-items: center !important;
+            gap: 6px !important;
+            flex-shrink: 0 !important;
+        }
+        div[class*="st-key-card_cmp_"] .mob-mini-ring svg {
+            width: 52px !important;
+            height: 52px !important;
+            margin: 0 !important;
         }
         .tbl-scroll {
             width: 100% !important;
@@ -1644,7 +1659,14 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
             with st.container(border=True, key="card_cmp_a"):
                 ta = str(row_a["지도_위험등급"])
                 rk_a_tag = f" · 위험 {rank_map[trd_a]}위" if trd_a in rank_map and rank_map[trd_a] <= 20 else ""
-                st.markdown(f'<div class="sec-head" style="font-size:18px;">🔴 A. {trd_a} ({row_a["자치구_명"]} · {row_a["상권_구분_코드_명"]}{rk_a_tag}) <span class="pill p-{ta}" style="font-size:14px;">{ta}</span></div>', unsafe_allow_html=True)
+                _ring_a = svg_ring(row_a["종합위험확률_%"], "#DC2626", f"{row_a['종합위험확률_%']:.1f}", size=52)
+                st.markdown(
+                    f'<div class="sec-head" style="font-size:18px;">'
+                    f'<span style="line-height:1.35;">🔴 A. {trd_a} ({row_a["자치구_명"]} · {row_a["상권_구분_코드_명"]}{rk_a_tag}) <span class="pill p-{ta}" style="font-size:13px;">{ta}</span></span>'
+                    f'<span class="mob-mini-ring">{_ring_a}</span>'
+                    f'</div>',
+                    unsafe_allow_html=True,
+                )
                 x1, x2 = st.columns([1.65, 1])
                 with x1:
                     render_html(
@@ -1664,7 +1686,14 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
             with st.container(border=True, key="card_cmp_b"):
                 tb = str(row_b["지도_위험등급"])
                 rk_b_tag = f" · 위험 {rank_map[trd_b]}위" if trd_b in rank_map and rank_map[trd_b] <= 20 else ""
-                st.markdown(f'<div class="sec-head" style="font-size:18px;">🟢 B. {trd_b} ({row_b["자치구_명"]} · {row_b["상권_구분_코드_명"]}{rk_b_tag}) <span class="pill p-{tb}" style="font-size:14px;">{tb}</span></div>', unsafe_allow_html=True)
+                _ring_b = svg_ring(row_b["종합위험확률_%"], "#059669", f"{row_b['종합위험확률_%']:.1f}", size=52)
+                st.markdown(
+                    f'<div class="sec-head" style="font-size:18px;">'
+                    f'<span style="line-height:1.35;">🟢 B. {trd_b} ({row_b["자치구_명"]} · {row_b["상권_구분_코드_명"]}{rk_b_tag}) <span class="pill p-{tb}" style="font-size:13px;">{tb}</span></span>'
+                    f'<span class="mob-mini-ring">{_ring_b}</span>'
+                    f'</div>',
+                    unsafe_allow_html=True,
+                )
                 x1, x2 = st.columns([1.65, 1])
                 with x1:
                     render_html(
