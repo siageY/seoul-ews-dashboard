@@ -97,12 +97,12 @@ st.markdown(
     }
     @media (min-width: 769px) {
         div[class*="st-key-card_kpi_"] {
-            min-height: 176px !important;
+            min-height: 184px !important;
             display: flex !important;
             flex-direction: column !important;
             justify-content: center !important;
         }
-        div[class*="st-key-card_top5"] { min-height: 752px !important; }
+        div[class*="st-key-card_top5"] { min-height: 784px !important; }
         div[class*="st-key-card_map"] { min-height: 792px !important; }
         div[class*="st-key-card_gu_top7"],
         div[class*="st-key-card_dong_top7"] { min-height: 388px !important; }
@@ -891,7 +891,7 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
                         culprit_raw = r.get("최고위험업종(위험지수)", r.get("주범업종(위험확률)", "-"))
                         culprit_lbl = culprit_raw.split(",")[0]
                         reason_txt = r.get("SHAP_핵심원인", "-").split(",")[0]
-                    star = ' <span class="pill p-경계" title="외형 매출이 유지되는 상권 중 위험 1위">★</span>' if "발산역" in cname else ""
+                    star = ' <span class="pill p-경계" style="font-size:10px;padding:1px 5px;vertical-align:middle;line-height:1.2;" title="외형 매출이 유지되는 상권 중 위험 1위">★</span>' if "발산역" in cname else ""
                     rows_html.append(
                         f"""
                         <tr>
@@ -932,7 +932,7 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
                     </table>
                     </div>
                     <div style="font-size:13.8px;color:#2B4538;margin-top:20px;line-height:1.65;background:#F5F8F6;border:1px solid #DCE7E1;border-radius:10px;padding:12px 16px;word-break:keep-all;">
-                      <div><span class="pill p-경계">★</span> <strong>발산역(마곡)</strong>: 전체 3위(64.9점)이나 외형 매출이 유지되는(+0.9%p) 상권 중에서는 위험 1위</div>
+                      <div><span class="pill p-경계" style="font-size:10px;padding:1px 5px;vertical-align:middle;line-height:1.2;">★</span> <strong>발산역(마곡)</strong>: 전체 3위(64.9점)이나 외형 매출이 유지되는(+0.9%p) 상권 중에서는 위험 1위</div>
                       <div style="margin-top:5px;color:#4A6357;font-size:13.4px;">※ <strong>점수 관계:</strong> 상권 점수는 상권 내 전체 분석 업종의 가중평균(상위 5%인 <strong>{risk_cut_95:.1f}점 이상 '위험'</strong>), 괄호 점수는 해당 업종 단독 점수입니다.</div>
                       <div style="margin-top:4px;color:#4A6357;font-size:13.4px;">※ <strong>2025년 4분기 기준 예측(2026년 실제 결과 미확인)</strong> · 대안 5곳은 동일 유형·근접 거리·동일 업종 안정 기준 수동 검토(발산역→노량진역은 근접 예외로 동일 유형·유사 집값 우선)이며, 도심 상업지구는 현장 상가 월세를 꼭 확인하세요.</div>
                     </div>
