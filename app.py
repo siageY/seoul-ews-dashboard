@@ -812,14 +812,15 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
                     '<div class="sec-head" style="font-size:19.5px;">🚨 위험 신호가 큰 상권 TOP 5 &amp; 위험 점수가 낮은 대안 <span class="sec-tag" style="font-size:13px;">2025Q4 기준 · 근거리·동일업종 안정 매칭</span></div>',
                     unsafe_allow_html=True,
                 )
-                top5 = summary["top5_2025q4"]
+                top5 = summary.get("top5_2025q4") or summary.get("top5_2026h1") or []
                 rows_html = []
                 for i, r in enumerate(top5, start=1):
-                    p_risk = r["종합위험지수"]
+                    p_risk = float(r.get("종합위험지수", r.get("종합위험확률_%", 0.0)))
                     cname = r["상권_코드_명"]
-                    p_alt = r["대체상권_위험지수"]
-                    alt_short = r["추천_안정대체상권"].split(" (")[0]
-                    alt_meta = r["추천_안정대체상권"].split(" (")[1].rstrip(")") if " (" in r["추천_안정대체상권"] else ""
+                    p_alt = float(r.get("대체상권_위험지수", r.get("대체상권_위험확률_%", 0.0)))
+                    alt_raw = r.get("추천_안정대체상권", "-")
+                    alt_short = alt_raw.split(" (")[0]
+                    alt_meta = alt_raw.split(" (")[1].rstrip(")") if " (" in alt_raw else ""
                     # Compute exact culprit metrics from 2025Q4 industry scores (guaranteed 1-line concise format)
                     c_sub = ind[ind["상권_코드_명"] == cname].sort_values("위험확률_%", ascending=False)
                     if len(c_sub):
@@ -827,8 +828,9 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
                         culprit_lbl = f"{cr['서비스_업종_코드_명']}({cr['위험확률_%']:.1f}점)"
                         reason_txt = format_culprit_signal(cr)
                     else:
-                        culprit_lbl = r["최고위험업종(위험지수)"].split(",")[0]
-                        reason_txt = r["SHAP_핵심원인"].split(",")[0]
+                        culprit_raw = r.get("최고위험업종(위험지수)", r.get("주범업종(위험확률)", "-"))
+                        culprit_lbl = culprit_raw.split(",")[0]
+                        reason_txt = r.get("SHAP_핵심원인", "-").split(",")[0]
                     star = ' <span class="pill p-경계">버팀 중 1위</span>' if "발산역" in cname else ""
                     rows_html.append(
                         f"""
