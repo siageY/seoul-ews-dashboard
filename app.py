@@ -2110,60 +2110,66 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
             with st.expander("⚠️ 04 · 데이터 한계와 해석 원칙 (5가지)", expanded=exp_all):
                 render_html(
                     """
-                    <div style="padding:2px 2px;word-break:keep-all;">
-                      <div class="mob-stack" style="display:grid;grid-template-columns:1fr 1fr;gap:14px 28px;">
-                        <div style="display:flex;gap:10px;align-items:flex-start;padding-bottom:12px;border-bottom:1px solid #EEF3F0;">
-                          <span style="display:inline-flex;align-items:center;justify-content:center;width:23px;height:23px;border-radius:999px;background:#FEF3C7;color:#92400E;font-size:11.5px;font-weight:900;flex-shrink:0;margin-top:1px;">01</span>
-                          <div>
-                            <div style="font-size:14.5px;font-weight:800;color:#78350F;margin-bottom:2px;">상관관계 ≠ 인과관계</div>
-                            <div style="font-size:13.5px;line-height:1.58;color:#3E5248;">과거 데이터에서 먼저 나타난 <strong>선행 신호</strong>를 포착할 뿐, 특정 지표가 쇠퇴의 직접 원인이라고 단정하지 않습니다.</div>
-                          </div>
-                        </div>
-                        <div style="display:flex;gap:10px;align-items:flex-start;padding-bottom:12px;border-bottom:1px solid #EEF3F0;">
-                          <span style="display:inline-flex;align-items:center;justify-content:center;width:23px;height:23px;border-radius:999px;background:#FEF3C7;color:#92400E;font-size:11.5px;font-weight:900;flex-shrink:0;margin-top:1px;">02</span>
-                          <div>
-                            <div style="font-size:14.5px;font-weight:800;color:#78350F;margin-bottom:2px;">현장 3대 체크 필수</div>
-                            <div style="font-size:13.5px;line-height:1.58;color:#3E5248;"><strong>실제 월세 · 권리금 · 배달 앱 매출</strong>과 재개발·금리 변수는 공공데이터에 없으므로 현장 확인이 필수입니다.</div>
-                          </div>
-                        </div>
-                        <div style="display:flex;gap:10px;align-items:flex-start;padding-bottom:12px;border-bottom:1px solid #EEF3F0;">
-                          <span style="display:inline-flex;align-items:center;justify-content:center;width:23px;height:23px;border-radius:999px;background:#FEF3C7;color:#92400E;font-size:11.5px;font-weight:900;flex-shrink:0;margin-top:1px;">03</span>
-                          <div>
-                            <div style="font-size:14.5px;font-weight:800;color:#78350F;margin-bottom:2px;">상권·업종 평균 진단</div>
-                            <div style="font-size:13.5px;line-height:1.58;color:#3E5248;">해당 상권·업종의 <strong>평균 체력</strong>을 보여주므로, 경쟁력이 뚜렷한 개별 매장은 예외가 될 수 있습니다.</div>
-                          </div>
-                        </div>
-                        <div style="display:flex;gap:10px;align-items:flex-start;padding-bottom:12px;border-bottom:1px solid #EEF3F0;">
-                          <span style="display:inline-flex;align-items:center;justify-content:center;width:23px;height:23px;border-radius:999px;background:#FEF3C7;color:#92400E;font-size:11.5px;font-weight:900;flex-shrink:0;margin-top:1px;">04</span>
-                          <div>
-                            <div style="font-size:14.5px;font-weight:800;color:#78350F;margin-bottom:2px;">위험 지수(0~100점) 해석 주의</div>
-                            <div style="font-size:13.5px;line-height:1.58;color:#3E5248;">가중치를 보정한 <strong>상대 점수</strong>이며, 실제 6개월 쇠퇴율은 최종 테스트(24Q4~25Q2) 기준 <strong>안정 1.0% → 위험 29.0%</strong>로 해석합니다.</div>
-                          </div>
-                        </div>
-                        <div style="grid-column:span 2;display:flex;flex-direction:column;gap:10px;">
-                          <div style="display:flex;gap:10px;align-items:flex-start;">
-                            <span style="display:inline-flex;align-items:center;justify-content:center;width:23px;height:23px;border-radius:999px;background:#FEF3C7;color:#92400E;font-size:11.5px;font-weight:900;flex-shrink:0;margin-top:1px;">05</span>
+                    <div class="mob-stack" style="display:grid;grid-template-columns:1.35fr 1fr;gap:22px;padding:2px;word-break:keep-all;align-items:start;">
+                      <div>
+                        <div style="font-size:14.5px;font-weight:900;color:#1B3328;margin-bottom:10px;padding-bottom:8px;border-bottom:1.5px solid #DCE7E1;">해석 시 유의할 5가지 원칙</div>
+                        <div style="display:flex;flex-direction:column;gap:10px;">
+                          <div style="display:flex;gap:10px;align-items:flex-start;padding-bottom:10px;border-bottom:1px solid #EEF3F0;">
+                            <span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;background:#EAF2EE;color:#2E5A44;font-size:11px;font-weight:900;flex-shrink:0;margin-top:1px;">01</span>
                             <div>
-                              <div style="font-size:14.5px;font-weight:800;color:#78350F;margin-bottom:2px;">등급 차이는 집단 관측률</div>
-                              <div style="font-size:13.5px;line-height:1.58;color:#3E5248;">29.0% 대 1.0%는 등급별 관측 비율이며, 개별 창업자의 인과적 위험 감소를 보장하지 않습니다(상권 선택 편향 포함).</div>
+                              <div style="font-size:14px;font-weight:800;color:#1B3328;margin-bottom:2px;">상관관계 ≠ 인과관계</div>
+                              <div style="font-size:13.2px;line-height:1.55;color:#3E5248;">과거 데이터에서 먼저 나타난 <strong>선행 신호</strong>를 포착할 뿐, 특정 지표가 쇠퇴의 직접 원인이라고 단정하지 않습니다.</div>
                             </div>
                           </div>
-                          <div style="font-size:12.5px;color:#6B7F74;text-align:right;">출처: 서울열린데이터광장 「서울시 상권분석서비스」</div>
+                          <div style="display:flex;gap:10px;align-items:flex-start;padding-bottom:10px;border-bottom:1px solid #EEF3F0;">
+                            <span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;background:#EAF2EE;color:#2E5A44;font-size:11px;font-weight:900;flex-shrink:0;margin-top:1px;">02</span>
+                            <div>
+                              <div style="font-size:14px;font-weight:800;color:#1B3328;margin-bottom:2px;">현장 3대 체크 필수</div>
+                              <div style="font-size:13.2px;line-height:1.55;color:#3E5248;"><strong>실제 월세 · 권리금 · 배달 앱 매출</strong>과 재개발·금리 변수는 공공데이터에 없으므로 현장 확인이 필수입니다.</div>
+                            </div>
+                          </div>
+                          <div style="display:flex;gap:10px;align-items:flex-start;padding-bottom:10px;border-bottom:1px solid #EEF3F0;">
+                            <span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;background:#EAF2EE;color:#2E5A44;font-size:11px;font-weight:900;flex-shrink:0;margin-top:1px;">03</span>
+                            <div>
+                              <div style="font-size:14px;font-weight:800;color:#1B3328;margin-bottom:2px;">상권·업종 평균 진단</div>
+                              <div style="font-size:13.2px;line-height:1.55;color:#3E5248;">해당 상권·업종의 <strong>평균 체력</strong>을 보여주므로, 경쟁력이 뚜렷한 개별 매장은 예외가 될 수 있습니다.</div>
+                            </div>
+                          </div>
+                          <div style="display:flex;gap:10px;align-items:flex-start;padding-bottom:10px;border-bottom:1px solid #EEF3F0;">
+                            <span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;background:#EAF2EE;color:#2E5A44;font-size:11px;font-weight:900;flex-shrink:0;margin-top:1px;">04</span>
+                            <div>
+                              <div style="font-size:14px;font-weight:800;color:#1B3328;margin-bottom:2px;">위험 지수(0~100점) 해석 주의</div>
+                              <div style="font-size:13.2px;line-height:1.55;color:#3E5248;">가중치를 보정한 <strong>상대 점수</strong>이며, 실제 6개월 쇠퇴율은 최종 테스트(24Q4~25Q2) 기준 <strong>안정 1.0% → 위험 29.0%</strong>로 해석합니다.</div>
+                            </div>
+                          </div>
+                          <div style="display:flex;gap:10px;align-items:flex-start;">
+                            <span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;background:#EAF2EE;color:#2E5A44;font-size:11px;font-weight:900;flex-shrink:0;margin-top:1px;">05</span>
+                            <div>
+                              <div style="font-size:14px;font-weight:800;color:#1B3328;margin-bottom:2px;">등급 차이는 집단 관측률</div>
+                              <div style="font-size:13.2px;line-height:1.55;color:#3E5248;">29.0% 대 1.0%는 등급별 관측 비율이며, 개별 창업자의 인과적 위험 감소를 보장하지 않습니다(상권 선택 편향 포함).</div>
+                            </div>
+                          </div>
                         </div>
                       </div>
-                      <div style="margin-top:16px;padding-top:14px;border-top:1px solid #E8F0EC;">
-                        <div style="font-size:14.2px;font-weight:900;color:#1B3328;margin-bottom:10px;">다음 분석 과제 (후속 분석 3가지)</div>
-                        <div class="mob-stack" style="display:grid;grid-template-columns:repeat(3, 1fr);gap:12px;">
-                          <div style="background:#F7FAF8;border:1px solid #DDE8E2;border-radius:8px;padding:10px 13px;font-size:13px;color:#2B4538;line-height:1.55;">
-                            <strong style="color:#1B3328;">① 2026 상반기 사후 검증</strong><br>실제 2026Q1~Q2 데이터 공개 시 TOP 5 예측 적중률을 검증하고 재학습
-                          </div>
-                          <div style="background:#F7FAF8;border:1px solid #DDE8E2;border-radius:8px;padding:10px 13px;font-size:13px;color:#2B4538;line-height:1.55;">
-                            <strong style="color:#1B3328;">② 현장 외부 데이터 결합</strong><br>상가 실임대료·권리금 시세, 배달 앱 비중, 재개발 구역 정보를 추가 결합
-                          </div>
-                          <div style="background:#F7FAF8;border:1px solid #DDE8E2;border-radius:8px;padding:10px 13px;font-size:13px;color:#2B4538;line-height:1.55;">
-                            <strong style="color:#1B3328;">③ 적용 범위 확장</strong><br>점포 5개 미만 소규모 업종과 연도별 상권 경계 변경 이력까지 추적 확대
+                      <div class="t3-ext-div" style="border-left:1px solid #E8F0EC;padding-left:22px;display:flex;flex-direction:column;justify-content:space-between;height:100%;">
+                        <div>
+                          <div style="font-size:14.5px;font-weight:900;color:#1B3328;margin-bottom:10px;padding-bottom:8px;border-bottom:1.5px solid #DCE7E1;">다음 분석 과제 (후속 3가지)</div>
+                          <div style="display:flex;flex-direction:column;gap:10px;">
+                            <div style="background:#F7FAF8;border:1px solid #E2EAE5;border-radius:10px;padding:12px 14px;font-size:13.2px;color:#3E5248;line-height:1.55;">
+                              <div style="font-weight:800;color:#1B3328;margin-bottom:3px;"><span style="color:#2E5A44;margin-right:6px;">01</span>2026 상반기 사후 검증</div>
+                              실제 2026Q1~Q2 데이터 공개 시 TOP 5 예측 적중률을 검증하고 재학습
+                            </div>
+                            <div style="background:#F7FAF8;border:1px solid #E2EAE5;border-radius:10px;padding:12px 14px;font-size:13.2px;color:#3E5248;line-height:1.55;">
+                              <div style="font-weight:800;color:#1B3328;margin-bottom:3px;"><span style="color:#2E5A44;margin-right:6px;">02</span>현장 외부 데이터 결합</div>
+                              상가 실임대료·권리금 시세, 배달 앱 비중, 재개발 구역 정보를 추가 결합
+                            </div>
+                            <div style="background:#F7FAF8;border:1px solid #E2EAE5;border-radius:10px;padding:12px 14px;font-size:13.2px;color:#3E5248;line-height:1.55;">
+                              <div style="font-weight:800;color:#1B3328;margin-bottom:3px;"><span style="color:#2E5A44;margin-right:6px;">03</span>적용 범위 확장</div>
+                              점포 5개 미만 소규모 업종과 연도별 상권 경계 변경 이력까지 추적 확대
+                            </div>
                           </div>
                         </div>
+                        <div style="font-size:12px;color:#6B7F74;margin-top:14px;text-align:right;">출처: 서울열린데이터광장 「서울시 상권분석서비스」</div>
                       </div>
                     </div>
                     """
