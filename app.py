@@ -96,7 +96,13 @@ st.markdown(
         overflow-y: auto !important;
     }
     @media (min-width: 769px) {
-        div[class*="st-key-card_top5"] { min-height: 624px !important; }
+        div[class*="st-key-card_kpi_"] {
+            min-height: 176px !important;
+            display: flex !important;
+            flex-direction: column !important;
+            justify-content: center !important;
+        }
+        div[class*="st-key-card_top5"] { min-height: 752px !important; }
         div[class*="st-key-card_cmp_a"],
         div[class*="st-key-card_cmp_b"] { min-height: 320px !important; }
     }
@@ -798,7 +804,7 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
         r1_l, r1_r = st.columns([1, 3])
 
         with r1_l:
-            with st.container(border=True, key="card_kpi_1", height=144):
+            with st.container(border=True, key="card_kpi_1"):
                 render_html(
                     f"""<div class="kpi-wrap" title="2025년 4분기 기준(실제 결과 미확인): 주요 {n_tot:,}곳 중 위험(상위 5%, {risk_cut_95:.1f}점↑) {n_risk_d}곳, 경계+위험(상위 20%) {n_warn_plus}곳">
                       <div>
@@ -809,7 +815,7 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
                       {svg_ring(pct_risk_d, "#DC2626", f"{pct_risk_d:.0f}%", size=64)}
                     </div>"""
                 )
-            with st.container(border=True, key="card_kpi_2", height=144):
+            with st.container(border=True, key="card_kpi_2"):
                 render_html(
                     f"""<div class="kpi-wrap" title="전체 TOP 5 중 3위(64.9점)이나, 외형 매출이 플러스(+)로 유지되는 상권 중에서는 위험 1위">
                       <div>
@@ -820,7 +826,7 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
                       {svg_ring(64.9, "#EA580C", "64.9", size=64)}
                     </div>"""
                 )
-            with st.container(border=True, key="card_kpi_3", height=144):
+            with st.container(border=True, key="card_kpi_3"):
                 render_html(
                     f"""<div class="kpi-wrap" title="최종 테스트(2024Q4~2025Q2, 상위 20% 경보 기준): 실제 쇠퇴의 68.9% 사전 포착 · 경보 적중률(정밀도) 13.1%(평균 3.8%의 3.4배)">
                       <div>
@@ -831,7 +837,7 @@ with st.container(key=f"tab_panel_{active_tab_idx}"):
                       {svg_ring(68.9, "#0D9488", "68.9%", size=64)}
                     </div>"""
                 )
-            with st.container(border=True, key="card_kpi_4", height=144):
+            with st.container(border=True, key="card_kpi_4"):
                 render_html(
                     f"""<div class="kpi-wrap" title="최종 테스트(2024Q4~2025Q2): 위험 등급 실제 쇠퇴율 29.04% vs 안정 등급 1.02%(28.5배), 매출 버티던 곳은 29.66% vs 0.95%(31.4배)">
                       <div>
